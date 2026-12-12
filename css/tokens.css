@@ -1,131 +1,133 @@
 /* ==========================================================================
-   BidVault — Design Tokens & Luxury Visual System
-   Palette: Midnight Sapphire, Antique Champagne Gold, Deep Burgundy,
-            Warm Ivory & Polished Bronze
+   BidVault — Redesigned Design Tokens (Obsidian Champagne & Parian Alabaster)
+   Typography: Euclid Flex (Outfit) + Sofia Pro (Plus Jakarta Sans)
    ========================================================================== */
 
 :root {
-  /* Typography */
-  --font-display: 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  /* Reference-Matched Geometric Typography */
+  --font-display: 'Euclid Flex', 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Sofia Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Fluid Type Scale */
-  --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
-  --text-sm: clamp(0.84rem, 0.8rem + 0.18vw, 0.92rem);
-  --text-base: clamp(0.96rem, 0.92rem + 0.22vw, 1.05rem);
-  --text-lg: clamp(1.1rem, 1.04rem + 0.35vw, 1.28rem);
-  --text-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
-  --text-2xl: clamp(1.8rem, 1.45rem + 1.5vw, 2.65rem);
-  --text-3xl: clamp(2.35rem, 1.8rem + 2.5vw, 3.85rem);
-  --text-hero: clamp(2.85rem, 2rem + 4.2vw, 5.5rem);
+  --text-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.81rem + 0.15vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.18vw, 1.02rem);
+  --text-lg: clamp(1.08rem, 1.02rem + 0.3vw, 1.24rem);
+  --text-xl: clamp(1.3rem, 1.18rem + 0.55vw, 1.68rem);
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.35vw, 2.55rem);
+  --text-3xl: clamp(2.25rem, 1.75rem + 2.2vw, 3.5rem);
+  --text-hero: clamp(2.75rem, 1.95rem + 3.8vw, 4.75rem);
 
-  /* Spacing & Layout */
-  --container-max: 1380px;
-  --container-narrow: 1060px;
-  --gutter: clamp(1.15rem, 3vw, 2.75rem);
-  --section-py: clamp(4.5rem, 8vw, 8.5rem);
-  --header-h: 82px;
+  /* Layout & Spacing */
+  --container-max: 1360px;
+  --container-narrow: 1020px;
+  --gutter: clamp(1.25rem, 3.5vw, 3.25rem);
+  --section-py: clamp(4.75rem, 8vw, 8.25rem);
+  --header-h: 84px;
 
-  /* Radii */
+  /* Radii — Architectural Bevel & Pill System */
   --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 10px;
-  --radius-lg: 18px;
+  --radius-sm: 8px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-bevel: 42px 0 42px 0;
+  --radius-bevel-soft: 38px 12px 38px 12px;
   --radius-pill: 999px;
 
-  /* Motion Curves */
+  /* Motion */
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 220ms;
   --dur-med: 460ms;
-  --dur-slow: 820ms;
+  --dur-slow: 840ms;
 
-  /* Default Theme: Midnight Vault (Dark) */
-  --bg-primary: #070d1b;
-  --bg-secondary: #0b1427;
-  --bg-elevated: #101b33;
-  --bg-surface: #15223e;
-  --bg-glass: rgba(11, 20, 39, 0.74);
-  --bg-glass-strong: rgba(8, 15, 30, 0.9);
-  --bg-marble-tint: rgba(212, 175, 106, 0.045);
+  /* ------------------------------------------------------------------------
+     DARK THEME: Obsidian Charcoal & Warm Bronze Nocturne (Refs 1 & 2 Dark)
+     ------------------------------------------------------------------------ */
+  --bg-primary: #1f1e1c;
+  --bg-secondary: #171615;
+  --bg-elevated: #272522;
+  --bg-surface: #2f2c28;
+  --bg-glass: rgba(31, 30, 28, 0.72);
+  --bg-glass-strong: rgba(23, 22, 21, 0.9);
+  --bg-grid-line: rgba(255, 255, 255, 0.04);
 
-  --text-primary: #f5efe4;
-  --text-secondary: #cabfa9;
-  --text-muted: #8b877d;
-  --text-inverse: #070d1b;
+  --text-primary: #f4f2ed;
+  --text-secondary: #c4bfb5;
+  --text-muted: #8b867d;
+  --text-inverse: #1c1a17;
 
-  --gold: #d4af6a;
-  --gold-bright: #ebd094;
-  --gold-dim: rgba(212, 175, 106, 0.16);
-  --bronze: #a17441;
-  --bronze-deep: #6b4b27;
-  --burgundy: #5c1826;
-  --burgundy-bright: #8b283d;
-  --burgundy-glow: rgba(139, 40, 61, 0.28);
-  --sapphire: #112247;
-  --ivory: #f5efe4;
+  /* Reference Champagne Gold (#DEC18E / #DEC495) & Warm Bronze Glow */
+  --gold: #dec18e;
+  --gold-bright: #ebd4aa;
+  --gold-deep: #b89864;
+  --gold-dim: rgba(222, 193, 142, 0.14);
+  --bronze: #9e7e50;
+  --burgundy: #5e232c;
+  --burgundy-bright: #8a3441;
 
-  --border-subtle: rgba(212, 175, 106, 0.17);
-  --border-strong: rgba(212, 175, 106, 0.44);
-  --border-ivory: rgba(245, 239, 228, 0.11);
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(222, 193, 142, 0.38);
+  --ring-track: rgba(255, 255, 255, 0.03);
 
-  --status-success: #4f9d76;
-  --status-warning: #d4a44f;
-  --status-danger: #c6535d;
-  --status-info: #628ec9;
+  --status-success: #5ea37c;
+  --status-warning: #dec18e;
+  --status-danger: #cf636c;
+  --status-info: #83a2c4;
 
-  --shadow-ambient: 0 24px 70px rgba(2, 5, 12, 0.68);
-  --shadow-card: 0 18px 46px rgba(3, 7, 16, 0.54);
-  --shadow-gold-glow: 0 0 42px rgba(212, 175, 106, 0.18);
+  --shadow-ambient: 0 28px 72px rgba(8, 7, 6, 0.62);
+  --shadow-card: 0 18px 46px rgba(10, 9, 8, 0.44);
+  --shadow-gold-glow: 0 14px 40px rgba(222, 193, 142, 0.22);
 
-  --gradient-gold: linear-gradient(135deg, #b58842 0%, #ebd094 46%, #c69a50 75%, #8a602c 100%);
-  --gradient-sapphire: radial-gradient(circle at 25% 15%, rgba(28, 52, 102, 0.45), transparent 60%),
-                       radial-gradient(circle at 80% 75%, rgba(92, 24, 38, 0.25), transparent 55%),
-                       linear-gradient(180deg, #070d1b 0%, #091224 100%);
+  --gradient-gold: linear-gradient(135deg, #e7d0a6 0%, #dec18e 52%, #c2a06b 100%);
+  --gradient-canvas:
+    radial-gradient(circle at 14% 12%, rgba(222, 193, 142, 0.16), transparent 44%),
+    radial-gradient(circle at 82% 38%, rgba(184, 152, 100, 0.12), transparent 48%),
+    radial-gradient(circle at 22% 85%, rgba(94, 35, 44, 0.1), transparent 50%),
+    linear-gradient(180deg, #1f1e1c 0%, #1a1917 55%, #161513 100%);
 }
 
 [data-theme="light"] {
-  /* Warm Ivory Salon (Light) */
-  --bg-primary: #f6f1e7;
-  --bg-secondary: #ede6d8;
-  --bg-elevated: #fbf8f2;
+  /* ------------------------------------------------------------------------
+     LIGHT THEME: Parian Alabaster Marble & Charcoal Stone (Ref 1 Light Layer)
+     ------------------------------------------------------------------------ */
+  --bg-primary: #f2f0eb;
+  --bg-secondary: #e8e4dc;
+  --bg-elevated: #faf9f6;
   --bg-surface: #ffffff;
-  --bg-glass: rgba(246, 241, 231, 0.84);
-  --bg-glass-strong: rgba(251, 248, 242, 0.94);
-  --bg-marble-tint: rgba(155, 118, 52, 0.045);
+  --bg-glass: rgba(250, 249, 246, 0.84);
+  --bg-glass-strong: rgba(250, 249, 246, 0.94);
+  --bg-grid-line: rgba(34, 33, 30, 0.055);
 
-  --text-primary: #0b1426;
-  --text-secondary: #374056;
-  --text-muted: #656a75;
-  --text-inverse: #f6f1e7;
+  --text-primary: #262523;
+  --text-secondary: #53504b;
+  --text-muted: #7c7770;
+  --text-inverse: #faf9f6;
 
-  --gold: #9a712c;
-  --gold-bright: #bd9042;
-  --gold-dim: rgba(154, 113, 44, 0.12);
-  --bronze: #795228;
-  --bronze-deep: #56391b;
-  --burgundy: #641929;
-  --burgundy-bright: #8a263b;
-  --burgundy-glow: rgba(100, 25, 41, 0.14);
-  --sapphire: #132347;
-  --ivory: #fbf8f2;
+  --gold: #a68550;
+  --gold-bright: #c5a46d;
+  --gold-deep: #7f6237;
+  --gold-dim: rgba(166, 133, 80, 0.13);
+  --bronze: #85663b;
+  --burgundy: #6e2934;
+  --burgundy-bright: #8f3946;
 
-  --border-subtle: rgba(11, 20, 38, 0.12);
-  --border-strong: rgba(154, 113, 44, 0.44);
-  --border-ivory: rgba(11, 20, 38, 0.08);
+  --border-subtle: rgba(38, 37, 35, 0.1);
+  --border-strong: rgba(166, 133, 80, 0.42);
+  --ring-track: rgba(38, 37, 35, 0.038);
 
-  --status-success: #286e4b;
-  --status-warning: #9c6f1c;
-  --status-danger: #a5343f;
-  --status-info: #2d5d99;
+  --status-success: #2f7551;
+  --status-warning: #9e7633;
+  --status-danger: #a83c47;
+  --status-info: #3f648d;
 
-  --shadow-ambient: 0 24px 60px rgba(11, 20, 38, 0.12);
-  --shadow-card: 0 14px 36px rgba(11, 20, 38, 0.08);
-  --shadow-gold-glow: 0 0 36px rgba(154, 113, 44, 0.16);
+  --shadow-ambient: 0 24px 60px rgba(38, 37, 35, 0.11);
+  --shadow-card: 0 14px 34px rgba(38, 37, 35, 0.06);
+  --shadow-gold-glow: 0 12px 32px rgba(166, 133, 80, 0.22);
 
-  --gradient-gold: linear-gradient(135deg, #875f21 0%, #c99d4f 48%, #9a712c 80%, #6d4b19 100%);
-  --gradient-sapphire: radial-gradient(circle at 20% 15%, rgba(196, 154, 75, 0.12), transparent 55%),
-                       radial-gradient(circle at 85% 80%, rgba(100, 25, 41, 0.07), transparent 55%),
-                       linear-gradient(180deg, #f6f1e7 0%, #ede6d8 100%);
+  --gradient-gold: linear-gradient(135deg, #dec495 0%, #c8a872 52%, #a68550 100%);
+  --gradient-canvas:
+    radial-gradient(circle at 12% 14%, rgba(222, 193, 142, 0.28), transparent 46%),
+    radial-gradient(circle at 86% 42%, rgba(200, 174, 132, 0.18), transparent 50%),
+    linear-gradient(180deg, #f2f0eb 0%, #eae6de 100%);
 }

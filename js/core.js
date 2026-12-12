@@ -239,8 +239,52 @@
       global.BidVaultState.setTheme(next);
       applyIcon(next);
       document.dispatchEvent(new CustomEvent("bidvault:themeChanged", { detail: { theme: next } }));
-      showToast(`Switched to ${next === "light" ? "Warm Ivory Salon" : "Midnight Vault"} palette`);
+      showToast(`Switched to ${next === "light" ? "Parian Alabaster (Light)" : "Obsidian Atelier (Dark)"} palette`);
     });
+  }
+
+  function initSectionDotRail() {
+    const sections = Array.from(document.querySelectorAll("main > section"));
+    if (sections.length < 2) return;
+    let rail = document.getElementById("sectionDotRail");
+    if (!rail) {
+      rail = document.createElement("nav");
+      rail.id = "sectionDotRail";
+      rail.className = "section-dot-rail";
+      rail.setAttribute("aria-label", "Page section indicator");
+      document.body.appendChild(rail);
+    }
+
+    rail.innerHTML = sections
+      .map(
+        (_, i) =>
+          `<button type="button" class="rail-dot ${i === 0 ? "is-active" : ""}" data-rail-idx="${i}" aria-label="Scroll to section ${i + 1}"></button>`
+      )
+      .join("");
+
+    const dots = Array.from(rail.querySelectorAll(".rail-dot"));
+    rail.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-rail-idx]");
+      if (!btn) return;
+      const target = sections[Number(btn.dataset.railIdx)];
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const idx = sections.indexOf(entry.target);
+            if (idx >= 0) {
+              dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      sections.forEach((s) => io.observe(s));
+    }
   }
 
   function initStickyHeaderAndBackToTop() {
@@ -518,6 +562,7 @@
     renderHeader();
     renderFooter();
     initStickyHeaderAndBackToTop();
+    initSectionDotRail();
     initPageTransitions();
     initRevealAndCounters();
     initMagneticAndTilt();

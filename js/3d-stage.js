@@ -48,7 +48,8 @@
 
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(235, 208, 148, ${m.alpha})`;
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        ctx.fillStyle = isLight ? `rgba(166, 133, 80, ${m.alpha * 0.72})` : `rgba(222, 193, 142, ${m.alpha})`;
         ctx.fill();
       }
       rafId = requestAnimationFrame(draw);

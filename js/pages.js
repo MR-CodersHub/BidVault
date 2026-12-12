@@ -280,9 +280,9 @@
     const pts = seriesMap[seriesKey] || seriesMap.all;
 
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const gridColor = isLight ? "rgba(11,20,38,0.1)" : "rgba(212,175,106,0.14)";
-    const textColor = isLight ? "#374056" : "#cabfa9";
-    const lineColor = isLight ? "#9a712c" : "#ebd094";
+    const gridColor = isLight ? "rgba(38,37,35,0.09)" : "rgba(222,193,142,0.12)";
+    const textColor = isLight ? "#53504b" : "#c4bfb5";
+    const lineColor = isLight ? "#a68550" : "#dec18e";
 
     ctx.clearRect(0, 0, w, h);
     const padL = 48;
@@ -314,8 +314,8 @@
     }));
 
     const grad = ctx.createLinearGradient(0, padT, 0, h - padB);
-    grad.addColorStop(0, isLight ? "rgba(154,113,44,0.28)" : "rgba(212,175,106,0.34)");
-    grad.addColorStop(1, "rgba(212,175,106,0)");
+    grad.addColorStop(0, isLight ? "rgba(166,133,80,0.26)" : "rgba(222,193,142,0.28)");
+    grad.addColorStop(1, "rgba(222,193,142,0)");
 
     ctx.beginPath();
     ctx.moveTo(coords[0].x, h - padB);
@@ -1086,9 +1086,9 @@
     const maxVal = Math.max(...totals, 1000000);
 
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const textColor = isLight ? "#374056" : "#cabfa9";
-    const barGold = isLight ? "#9a712c" : "#d4af6a";
-    const barBurg = "#7a2034";
+    const textColor = isLight ? "#53504b" : "#c4bfb5";
+    const barGold = isLight ? "#a68550" : "#dec18e";
+    const barBurg = isLight ? "#7f6237" : "#9e7e50";
 
     ctx.clearRect(0, 0, w, h);
     const padX = 36;
@@ -1105,8 +1105,8 @@
       const y = padT + plotH - barH;
 
       const grad = ctx.createLinearGradient(0, y, 0, y + barH);
-      grad.addColorStop(0, i % 2 === 0 ? barGold : "#ebd094");
-      grad.addColorStop(1, i % 2 === 0 ? "#8a602c" : barBurg);
+      grad.addColorStop(0, i % 2 === 0 ? barGold : "#ebd4aa");
+      grad.addColorStop(1, i % 2 === 0 ? "#85663b" : barBurg);
 
       ctx.fillStyle = grad;
       ctx.fillRect(x, y, barW, barH);
