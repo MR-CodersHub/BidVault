@@ -1,0 +1,131 @@
+/* ==========================================================================
+   BidVault — Design Tokens & Luxury Visual System
+   Palette: Midnight Sapphire, Antique Champagne Gold, Deep Burgundy,
+            Warm Ivory & Polished Bronze
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.8rem + 0.18vw, 0.92rem);
+  --text-base: clamp(0.96rem, 0.92rem + 0.22vw, 1.05rem);
+  --text-lg: clamp(1.1rem, 1.04rem + 0.35vw, 1.28rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-2xl: clamp(1.8rem, 1.45rem + 1.5vw, 2.65rem);
+  --text-3xl: clamp(2.35rem, 1.8rem + 2.5vw, 3.85rem);
+  --text-hero: clamp(2.85rem, 2rem + 4.2vw, 5.5rem);
+
+  /* Spacing & Layout */
+  --container-max: 1380px;
+  --container-narrow: 1060px;
+  --gutter: clamp(1.15rem, 3vw, 2.75rem);
+  --section-py: clamp(4.5rem, 8vw, 8.5rem);
+  --header-h: 82px;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Motion Curves */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-med: 460ms;
+  --dur-slow: 820ms;
+
+  /* Default Theme: Midnight Vault (Dark) */
+  --bg-primary: #070d1b;
+  --bg-secondary: #0b1427;
+  --bg-elevated: #101b33;
+  --bg-surface: #15223e;
+  --bg-glass: rgba(11, 20, 39, 0.74);
+  --bg-glass-strong: rgba(8, 15, 30, 0.9);
+  --bg-marble-tint: rgba(212, 175, 106, 0.045);
+
+  --text-primary: #f5efe4;
+  --text-secondary: #cabfa9;
+  --text-muted: #8b877d;
+  --text-inverse: #070d1b;
+
+  --gold: #d4af6a;
+  --gold-bright: #ebd094;
+  --gold-dim: rgba(212, 175, 106, 0.16);
+  --bronze: #a17441;
+  --bronze-deep: #6b4b27;
+  --burgundy: #5c1826;
+  --burgundy-bright: #8b283d;
+  --burgundy-glow: rgba(139, 40, 61, 0.28);
+  --sapphire: #112247;
+  --ivory: #f5efe4;
+
+  --border-subtle: rgba(212, 175, 106, 0.17);
+  --border-strong: rgba(212, 175, 106, 0.44);
+  --border-ivory: rgba(245, 239, 228, 0.11);
+
+  --status-success: #4f9d76;
+  --status-warning: #d4a44f;
+  --status-danger: #c6535d;
+  --status-info: #628ec9;
+
+  --shadow-ambient: 0 24px 70px rgba(2, 5, 12, 0.68);
+  --shadow-card: 0 18px 46px rgba(3, 7, 16, 0.54);
+  --shadow-gold-glow: 0 0 42px rgba(212, 175, 106, 0.18);
+
+  --gradient-gold: linear-gradient(135deg, #b58842 0%, #ebd094 46%, #c69a50 75%, #8a602c 100%);
+  --gradient-sapphire: radial-gradient(circle at 25% 15%, rgba(28, 52, 102, 0.45), transparent 60%),
+                       radial-gradient(circle at 80% 75%, rgba(92, 24, 38, 0.25), transparent 55%),
+                       linear-gradient(180deg, #070d1b 0%, #091224 100%);
+}
+
+[data-theme="light"] {
+  /* Warm Ivory Salon (Light) */
+  --bg-primary: #f6f1e7;
+  --bg-secondary: #ede6d8;
+  --bg-elevated: #fbf8f2;
+  --bg-surface: #ffffff;
+  --bg-glass: rgba(246, 241, 231, 0.84);
+  --bg-glass-strong: rgba(251, 248, 242, 0.94);
+  --bg-marble-tint: rgba(155, 118, 52, 0.045);
+
+  --text-primary: #0b1426;
+  --text-secondary: #374056;
+  --text-muted: #656a75;
+  --text-inverse: #f6f1e7;
+
+  --gold: #9a712c;
+  --gold-bright: #bd9042;
+  --gold-dim: rgba(154, 113, 44, 0.12);
+  --bronze: #795228;
+  --bronze-deep: #56391b;
+  --burgundy: #641929;
+  --burgundy-bright: #8a263b;
+  --burgundy-glow: rgba(100, 25, 41, 0.14);
+  --sapphire: #132347;
+  --ivory: #fbf8f2;
+
+  --border-subtle: rgba(11, 20, 38, 0.12);
+  --border-strong: rgba(154, 113, 44, 0.44);
+  --border-ivory: rgba(11, 20, 38, 0.08);
+
+  --status-success: #286e4b;
+  --status-warning: #9c6f1c;
+  --status-danger: #a5343f;
+  --status-info: #2d5d99;
+
+  --shadow-ambient: 0 24px 60px rgba(11, 20, 38, 0.12);
+  --shadow-card: 0 14px 36px rgba(11, 20, 38, 0.08);
+  --shadow-gold-glow: 0 0 36px rgba(154, 113, 44, 0.16);
+
+  --gradient-gold: linear-gradient(135deg, #875f21 0%, #c99d4f 48%, #9a712c 80%, #6d4b19 100%);
+  --gradient-sapphire: radial-gradient(circle at 20% 15%, rgba(196, 154, 75, 0.12), transparent 55%),
+                       radial-gradient(circle at 85% 80%, rgba(100, 25, 41, 0.07), transparent 55%),
+                       linear-gradient(180deg, #f6f1e7 0%, #ede6d8 100%);
+}

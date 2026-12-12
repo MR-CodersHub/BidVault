@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction Listings — Live, Upcoming &amp; Realized Lots | BidVault</title>
+  <meta name="description" content="Explore BidVault's live auctions, upcoming sovereign collections, realized hammer prices, category filters, and global saleroom schedule.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/3d-gallery.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="auctions">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="mainContent">
+    <!-- SECTION 1 / 06: Immersive Auction Discovery Hero -->
+    <section class="page-hero-editorial" aria-labelledby="auctionsHeroTitle">
+      <div class="container">
+        <div class="breadcrumb-line"><a href="index.html">Saleroom</a> / <span>Auction Catalog</span></div>
+        <div class="page-hero-grid">
+          <div>
+            <span class="badge badge-live">Autumn / Winter Curated Sales Live</span>
+            <h1 id="auctionsHeroTitle" class="display-hero mt-2">
+              The Curated <span class="serif-italic">Saleroom</span> Catalog
+            </h1>
+            <p class="lead-copy mt-2">
+              Browse active museum-grade lots across Geneva, Monaco, Paris, London, Milan, New York, and Hong Kong. Every bid placed here operates in our simulated interactive room.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalogDirectorySection" class="btn btn-primary">Filter Full Catalog</a>
+              <a href="registration.html" class="btn btn-outline">Obtain Bidding Paddle</a>
+            </div>
+          </div>
+          <div class="art-frame aspect-landscape luxe-card" data-tilt>
+            <img src="assets/images/galleries/gallery_garnier_foyer.jpg" alt="Gilded architectural grand salon interior at twilight">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 / 06: Live Auction Showcase with Real-Time-Style Countdowns -->
+    <section aria-labelledby="liveShowcaseTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">02 · Bidding Open Now</span>
+          <span class="chapter-index">SECTION 02 / 06</span>
+        </div>
+        <div class="section-header-split">
+          <h2 id="liveShowcaseTitle" class="display-lg">Live Saleroom <span class="serif-italic">Highlights</span></h2>
+          <span class="badge badge-sim">Simulated Live Countdowns &amp; Bid Validation</span>
+        </div>
+        <div class="grid-3" id="liveShowcaseGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 / 06: Upcoming Auction Collections -->
+    <section aria-labelledby="upcomingTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">03 · Preview Exhibition</span>
+          <span class="chapter-index">SECTION 03 / 06</span>
+        </div>
+        <div class="section-header-split">
+          <h2 id="upcomingTitle" class="display-lg">Upcoming <span class="serif-italic">Collections</span></h2>
+          <p class="muted-copy">Preview lots opening for advance absentee &amp; simulated room bids over the coming fortnight.</p>
+        </div>
+        <div class="grid-3" id="upcomingCollectionsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 / 06: Recently Completed Auctions -->
+    <section aria-labelledby="completedTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">04 · Hammer Realizations</span>
+          <span class="chapter-index">SECTION 04 / 06</span>
+        </div>
+        <div class="section-header-split">
+          <h2 id="completedTitle" class="display-lg">Recently <span class="serif-italic">Completed</span> Sales</h2>
+          <p class="muted-copy">Archived hammer benchmarks demonstrating strong institutional demand across categories.</p>
+        </div>
+        <div class="grid-3" id="completedAuctionsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 / 06: Search, Category Filters & Sorting -->
+    <section id="catalogDirectorySection" aria-labelledby="directoryTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">05 · Interactive Discovery Engine</span>
+          <span class="chapter-index">SECTION 05 / 06</span>
+        </div>
+        <div class="flex-between mb-2">
+          <h2 id="directoryTitle" class="display-lg">Search &amp; Filter <span class="serif-italic">All Lots</span></h2>
+          <span id="catalogResultsCount" class="badge badge-upcoming num-mono">18 Lots Catalogued</span>
+        </div>
+
+        <div class="filter-bar" role="search" aria-label="Filter Auction Lots">
+          <div class="field-group">
+            <label class="field-label" for="auctionSearchInput">Keyword / Lot Code / City</label>
+            <input id="auctionSearchInput" type="search" class="field-control" placeholder="e.g. Sapphire, Ferrari, Geneva, LOT-101">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auctionCategoryFilter">Asset Category</label>
+            <select id="auctionCategoryFilter" class="field-control">
+              <option value="All">All Disciplines</option>
+              <option value="Luxury Estates">Luxury Estates</option>
+              <option value="Fine Art">Fine Art</option>
+              <option value="Haute Horlogerie &amp; Jewellery">Haute Horlogerie &amp; Jewellery</option>
+              <option value="Rare Antiques">Rare Antiques</option>
+              <option value="Collectible Motorcars">Collectible Motorcars</option>
+              <option value="Rare Collectibles">Rare Collectibles</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auctionStatusFilter">Sale Status</label>
+            <select id="auctionStatusFilter" class="field-control">
+              <option value="All">All Statuses</option>
+              <option value="Live">Live Saleroom</option>
+              <option value="Upcoming">Upcoming Preview</option>
+              <option value="Completed">Completed Archive</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auctionSortSelect">Sort By</label>
+            <select id="auctionSortSelect" class="field-control">
+              <option value="featured">Curatorial Order</option>
+              <option value="bid-desc">Highest Estimate / Bid</option>
+              <option value="bid-asc">Lowest Entry Bid</option>
+              <option value="ending">Ending Soonest</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" id="auctionFilterReset" class="btn btn-outline">Reset</button>
+          </div>
+        </div>
+
+        <div class="auction-catalog-grid" id="filteredCatalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 / 06: Auction Calendar & Registration CTA -->
+    <section aria-labelledby="calendarTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">06 · International Calendar</span>
+          <span class="chapter-index">SECTION 06 / 06</span>
+        </div>
+        <div class="section-header-split">
+          <h2 id="calendarTitle" class="display-lg">Saleroom <span class="serif-italic">Schedule</span> &amp; Registration</h2>
+          <a href="registration.html" class="btn btn-primary" style="justify-self:start;">Register Bidding Paddle →</a>
+        </div>
+
+        <div class="table-scroll">
+          <table class="luxe-table">
+            <thead>
+              <tr>
+                <th>Exhibition &amp; Sale</th>
+                <th>Saleroom</th>
+                <th>Date &amp; Time</th>
+                <th>Catalog Lots</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--text-primary);">Midnight Sapphire Evening Sale</strong></td>
+                <td>Geneva</td>
+                <td class="num-mono">Dec 18, 2026 · 19:00 CET</td>
+                <td class="num-mono">38 Lots</td>
+                <td><a href="registration.html" class="btn btn-outline btn-sm">Reserve Seat</a></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--text-primary);">Monaco Coachbuilt &amp; Concours Masters</strong></td>
+                <td>Monaco</td>
+                <td class="num-mono">Dec 21, 2026 · 17:30 CET</td>
+                <td class="num-mono">24 Lots</td>
+                <td><a href="registration.html" class="btn btn-outline btn-sm">Reserve Seat</a></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--text-primary);">Architectural Estates &amp; Sovereign Domains</strong></td>
+                <td>Milan / Paris</td>
+                <td class="num-mono">Jan 14, 2027 · 15:00 CET</td>
+                <td class="num-mono">16 Lots</td>
+                <td><a href="registration.html" class="btn btn-outline btn-sm">Request Dossier</a></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--text-primary);">Imperial Porcelain, Bronzes &amp; Old Masters</strong></td>
+                <td>London / Hong Kong</td>
+                <td class="num-mono">Jan 28, 2027 · 18:00 GMT</td>
+                <td class="num-mono">52 Lots</td>
+                <td><a href="valuation.html" class="btn btn-outline btn-sm">Consign Lot</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/3d-stage.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

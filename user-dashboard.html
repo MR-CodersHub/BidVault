@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collector Dashboard — Watchlist, Bids &amp; Vault Settings | BidVault</title>
+  <meta name="description" content="Personalized BidVault bidder dashboard showcasing active simulated bids, registered sales, private watchlist, demo invoices, and account settings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/3d-gallery.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="user-dashboard">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <nav class="dashboard-subnav" aria-label="Bidder Dashboard Sections">
+    <div class="container dashboard-subnav-inner">
+      <div class="dashboard-nav-pills">
+        <a href="#secOverview" class="dashboard-pill is-active">Overview</a>
+        <a href="#secRegistered" class="dashboard-pill">Registered Sales</a>
+        <a href="#secBids" class="dashboard-pill">Active Bids</a>
+        <a href="#secWatchlist" class="dashboard-pill">Watchlist</a>
+        <a href="#secWon" class="dashboard-pill">Won Lots</a>
+        <a href="#secSettings" class="dashboard-pill">Profile &amp; KYC</a>
+      </div>
+      <span class="badge badge-sim">Demo Collector Vault</span>
+    </div>
+  </nav>
+
+  <main id="mainContent">
+    <!-- SECTION 1 / 06: Personalized Bidder Overview -->
+    <section id="secOverview" aria-labelledby="userOverviewTitle" style="padding-top:3.5rem;">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">01 · Collector Vault Summary</span>
+          <span class="chapter-index">SECTION 01 / 06</span>
+        </div>
+        <div class="paddle-card-3d mb-3">
+          <div class="flex-between">
+            <div>
+              <span class="badge badge-completed" id="userPaddleBadge">Paddle BV-409 · Private Patron</span>
+              <h1 id="userOverviewTitle" class="display-lg mt-1" style="color:#f5efe4;">Welcome back, <span class="serif-italic" id="userWelcomeName">Julian Vance</span></h1>
+              <p class="muted-copy mt-1" style="color:#d6cbb8;">Simulated credit clearance $55,000,000 · Synchronized across Geneva, London, Monaco &amp; New York.</p>
+            </div>
+            <div class="flex-wrap-gap">
+              <a href="auctions.html" class="btn btn-primary btn-sm">Explore Live Salerooms</a>
+              <button type="button" id="userSignOutBtn" class="btn btn-outline btn-sm" style="color:#f5efe4;border-color:rgba(235,208,148,0.45);">Sign Out</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-ribbon">
+          <div class="kpi-tile"><span class="muted-copy">Active &amp; Logged Simulated Bids</span><div class="kpi-figure num-mono" id="userActiveBidCount">2</div></div>
+          <div class="kpi-tile"><span class="muted-copy">Saved Watchlist Lots</span><div class="kpi-figure num-mono" id="userWatchlistCount">3</div></div>
+          <div class="kpi-tile"><span class="muted-copy">Simulated Settled Acquisitions</span><div class="kpi-figure num-mono" id="userWonCount">2</div></div>
+          <div class="kpi-tile"><span class="muted-copy">Verification Clearance</span><div class="kpi-figure" style="font-size:1.5rem;">KYC Verified</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 / 06: Registered & Upcoming Auctions -->
+    <section id="secRegistered" aria-labelledby="userSalesTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">02 · Saleroom Seating</span>
+          <span class="chapter-index">SECTION 02 / 06</span>
+        </div>
+        <div class="flex-between mb-2">
+          <h2 id="userSalesTitle" class="display-md">Registered &amp; <span class="serif-italic">Upcoming</span> Auctions</h2>
+          <a href="registration.html" class="btn btn-outline btn-sm">Update Paddle Tier</a>
+        </div>
+        <div class="grid-2" id="userRegisteredSales"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 / 06: Active Bids & Bidding History -->
+    <section id="secBids" aria-labelledby="userBidsTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">03 · Saleroom Ledger</span>
+          <span class="chapter-index">SECTION 03 / 06</span>
+        </div>
+        <div class="flex-between mb-2">
+          <h2 id="userBidsTitle" class="display-md">Active Bids &amp; <span class="serif-italic">Bidding History</span></h2>
+          <span class="badge badge-sim">Simulated Bids Persisted Locally</span>
+        </div>
+        <div class="table-scroll">
+          <table class="luxe-table">
+            <thead>
+              <tr>
+                <th>Catalog Lot</th>
+                <th>Your Simulated Bid</th>
+                <th>Standing</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="userBidsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 / 06: Watchlist & Saved Assets -->
+    <section id="secWatchlist" aria-labelledby="userWatchlistTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">04 · Curated Watchlist</span>
+          <span class="chapter-index">SECTION 04 / 06</span>
+        </div>
+        <h2 id="userWatchlistTitle" class="display-md mb-2">Saved <span class="serif-italic">Lots</span> &amp; Alerts</h2>
+        <div class="grid-3" id="userWatchlistGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 / 06: Won Auctions & Transaction Records -->
+    <section id="secWon" aria-labelledby="userTxTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">05 · Settlement Archive</span>
+          <span class="chapter-index">SECTION 05 / 06</span>
+        </div>
+        <div class="flex-between mb-2">
+          <h2 id="userTxTitle" class="display-md">Won Lots &amp; <span class="serif-italic">Transaction</span> Records</h2>
+          <span class="badge badge-sim">Demo Ledger · No Real Payments Processed</span>
+        </div>
+        <div class="table-scroll">
+          <table class="luxe-table">
+            <thead>
+              <tr>
+                <th>Invoice Ref</th>
+                <th>Asset Title</th>
+                <th>Hammer Price</th>
+                <th>Total (Incl. 15% Premium)</th>
+                <th>Demo Status</th>
+                <th>Dossier</th>
+              </tr>
+            </thead>
+            <tbody id="userTransactionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 / 06: Profile, Verification & Account Settings -->
+    <section id="secSettings" aria-labelledby="userProfileTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">06 · Collector Preferences</span>
+          <span class="chapter-index">SECTION 06 / 06</span>
+        </div>
+        <form id="userProfileForm" class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1.15rem;">
+          <h2 id="userProfileTitle" class="display-md">Profile, Verification &amp; <span class="serif-italic">Settings</span></h2>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="profileName">Display / Paddle Name</label>
+              <input id="profileName" type="text" class="field-control">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="profileEmail">Notification Email</label>
+              <input id="profileEmail" type="email" class="field-control">
+            </div>
+          </div>
+          <div class="flex-between">
+            <span class="badge badge-completed">AML / KYC Identity Attested (Demo)</span>
+            <button type="submit" class="btn btn-primary btn-sm">Save Vault Profile</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Simulated Invoice Dossier Modal -->
+  <div id="userInvoiceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="userInvoiceHeading">
+    <div class="modal-dialog">
+      <div class="flex-between mb-2">
+        <h2 id="userInvoiceHeading" class="display-sm">Settlement Dossier</h2>
+        <button type="button" id="userInvoiceClose" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="userInvoiceBody"></div>
+    </div>
+  </div>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/3d-stage.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

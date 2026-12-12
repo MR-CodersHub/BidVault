@@ -1,0 +1,556 @@
+{
+  "estate_chambord": {
+    "path": "assets/images/estates/estate_chambord.jpg",
+    "category": "estates",
+    "title": "estate_chambord",
+    "source": "preserved",
+    "bytes": 931392
+  },
+  "estate_belvedere": {
+    "path": "assets/images/estates/estate_belvedere.jpg",
+    "category": "estates",
+    "title": "Belvedere, Vienna",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 616,
+    "bytes": 288460
+  },
+  "estate_blenheim": {
+    "path": "assets/images/estates/estate_blenheim.jpg",
+    "category": "estates",
+    "title": "Blenheim Palace",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Blenheim_Palace_North_Gate_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 820,
+    "bytes": 319190
+  },
+  "art_winged_victory": {
+    "path": "assets/images/fine-art/art_winged_victory.jpg",
+    "category": "fine-art",
+    "title": "Winged Victory of Samothrace",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Victoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1858,
+    "bytes": 1032600
+  },
+  "art_turner_temeraire": {
+    "path": "assets/images/fine-art/art_turner_temeraire.jpg",
+    "category": "fine-art",
+    "title": "The Fighting Temeraire",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Fighting_Temeraire%2C_JMW_Turner%2C_National_Gallery.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1040,
+    "bytes": 568386
+  },
+  "estate_vizcaya": {
+    "path": "assets/images/estates/estate_vizcaya.jpg",
+    "category": "estates",
+    "title": "Vizcaya Museum and Gardens",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Villa_Vizcaya_20110228.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 777,
+    "bytes": 862124
+  },
+  "art_monet_lilies": {
+    "path": "assets/images/fine-art/art_monet_lilies.jpg",
+    "category": "fine-art",
+    "title": "Water Lilies (Monet series)",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 800,
+    "bytes": 522934
+  },
+  "art_kandinsky": {
+    "path": "assets/images/fine-art/art_kandinsky.jpg",
+    "category": "fine-art",
+    "title": "Composition VII",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 930,
+    "bytes": 997907
+  },
+  "antique_faberge_egg": {
+    "path": "assets/images/antiques/antique_faberge_egg.jpg",
+    "category": "antiques",
+    "title": "antique_faberge_egg",
+    "source": "preserved",
+    "bytes": 379184
+  },
+  "estate_villa_como": {
+    "path": "assets/images/estates/estate_villa_como.jpg",
+    "category": "estates",
+    "title": "Villa del Balbianello",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Tremezzina_-_Villa_del_Balbianello_-_2024-09-08_16-26-39_007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 933,
+    "bytes": 773440
+  },
+  "art_rembrandt_watch": {
+    "path": "assets/images/fine-art/art_rembrandt_watch.jpg",
+    "category": "fine-art",
+    "title": "The Night Watch",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1139,
+    "bytes": 735866
+  },
+  "antique_ming_vase": {
+    "path": "assets/images/antiques/antique_ming_vase.jpg",
+    "category": "antiques",
+    "title": "David Vases",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/The_David_Vases.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1576,
+    "bytes": 1316738
+  },
+  "estate_villa_medici": {
+    "path": "assets/images/estates/estate_villa_medici.jpg",
+    "category": "estates",
+    "title": "Villa Medici",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Villa_Medici_Roma_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1776,
+    "height": 1176,
+    "bytes": 797821
+  },
+  "art_vermeer_pearl": {
+    "path": "assets/images/fine-art/art_vermeer_pearl.jpg",
+    "category": "fine-art",
+    "title": "Girl with a Pearl Earring",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/1665_Girl_with_a_Pearl_Earring.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1658,
+    "bytes": 1437752
+  },
+  "antique_astrolabe": {
+    "path": "assets/images/antiques/antique_astrolabe.jpg",
+    "category": "antiques",
+    "title": "Astrolabe",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Khalili_Collection_Islamic_Art_sci_0430_back.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1803,
+    "bytes": 690847
+  },
+  "antique_coronelli_globe": {
+    "path": "assets/images/antiques/antique_coronelli_globe.jpg",
+    "category": "antiques",
+    "title": "Globe",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/The_Great_Globe%2C_Guyot_Hall%2C_Princeton_University.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1867,
+    "bytes": 723406
+  },
+  "antique_mantel_clock": {
+    "path": "assets/images/antiques/antique_mantel_clock.jpg",
+    "category": "antiques",
+    "title": "French Empire mantel clock",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Clock_Thomire_Louvre_OA9511.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1163,
+    "bytes": 662682
+  },
+  "art_vangogh_irises": {
+    "path": "assets/images/fine-art/art_vangogh_irises.jpg",
+    "category": "fine-art",
+    "title": "Irises (painting)",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Irises-Vincent_van_Gogh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1070,
+    "bytes": 1273307
+  },
+  "art_canaletto_venice": {
+    "path": "assets/images/fine-art/art_canaletto_venice.jpg",
+    "category": "fine-art",
+    "title": "The Stonemason's Yard",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Canaletto_-_The_Stonemason%27s_Yard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1083,
+    "bytes": 818685
+  },
+  "watch_tourbillon": {
+    "path": "assets/images/jewellery/watch_tourbillon.jpg",
+    "category": "jewellery",
+    "title": "Tourbillon",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Stuhrling_Tourbillon_Movement.ogv?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 720,
+    "bytes": 91947
+  },
+  "watch_cartier_tank": {
+    "path": "assets/images/jewellery/watch_cartier_tank.jpg",
+    "category": "jewellery",
+    "title": "Cartier Tank",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Cartier_Tank.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 933,
+    "bytes": 344399
+  },
+  "jewel_emerald_brooch": {
+    "path": "assets/images/jewellery/jewel_emerald_brooch.jpg",
+    "category": "jewellery",
+    "title": "Hooker Emerald Brooch",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Hooker_Emerald_Brooch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 800,
+    "height": 800,
+    "bytes": 186299
+  },
+  "watch_henry_graves": {
+    "path": "assets/images/jewellery/watch_henry_graves.jpg",
+    "category": "jewellery",
+    "title": "Tiffany's Patek Philippe Watch Collection 06.jpg",
+    "source": "commons",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Tiffany%27s_Patek_Philippe_Watch_Collection_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 906,
+    "height": 768,
+    "bytes": 340655
+  },
+  "jewel_vladimir_tiara": {
+    "path": "assets/images/jewellery/jewel_vladimir_tiara.jpg",
+    "category": "jewellery",
+    "title": "Jewels of Elizabeth II",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/HM_Queen_Elizabeth_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 800,
+    "height": 1000,
+    "bytes": 659992
+  },
+  "art_cellini_perseus": {
+    "path": "assets/images/fine-art/art_cellini_perseus.jpg",
+    "category": "fine-art",
+    "title": "Perseus with the Head of Medusa",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Perseus_%28Benvenuto_Cellini%29_2013_February.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1707,
+    "height": 2560,
+    "bytes": 2348013
+  },
+  "car_ferrari_250": {
+    "path": "assets/images/collectibles/car_ferrari_250.jpg",
+    "category": "collectibles",
+    "title": "Ferrari 250 GTO",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/1962_Ferrari_250_GTO_SP25.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 781,
+    "bytes": 610675
+  },
+  "car_mercedes_300sl": {
+    "path": "assets/images/collectibles/car_mercedes_300sl.jpg",
+    "category": "collectibles",
+    "title": "Mercedes-Benz 300 SL",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Fox_Classic_Car_Collection%2C_2008_%2802%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 930,
+    "bytes": 595678
+  },
+  "car_bugatti_57": {
+    "path": "assets/images/collectibles/car_bugatti_57.jpg",
+    "category": "collectibles",
+    "title": "Bugatti Type 57",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Bugatti_Type_57_Atalante_1936.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1024,
+    "height": 768,
+    "bytes": 143044
+  },
+  "wine_bordeaux": {
+    "path": "assets/images/collectibles/wine_bordeaux.jpg",
+    "category": "collectibles",
+    "title": "Ch\u00e2teau Lafite Rothschild",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Ch%C3%A2teau_Lafite-Rothschild.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 937,
+    "bytes": 589836
+  },
+  "car_aston_db5": {
+    "path": "assets/images/collectibles/car_aston_db5.jpg",
+    "category": "collectibles",
+    "title": "Aston Martin DB5",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Aston_Martin_DB5_%28Skyfall%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 888,
+    "bytes": 674092
+  },
+  "gallery_garnier_foyer": {
+    "path": "assets/images/galleries/gallery_garnier_foyer.jpg",
+    "category": "galleries",
+    "title": "Palais Garnier",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Paris_Opera_full_frontal_architecture%2C_May_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 941,
+    "bytes": 564078
+  },
+  "gallery_christies": {
+    "path": "assets/images/galleries/gallery_christies.jpg",
+    "category": "galleries",
+    "title": "Christie's",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Christie%27s_King_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1266,
+    "height": 1862,
+    "bytes": 563225
+  },
+  "jewel_hope_diamond": {
+    "path": "assets/images/jewellery/jewel_hope_diamond.jpg",
+    "category": "jewellery",
+    "title": "Hope Diamond",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Hope_Diamond.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1130,
+    "height": 1143,
+    "bytes": 1455168
+  },
+  "gallery_morgan_library": {
+    "path": "assets/images/galleries/gallery_morgan_library.jpg",
+    "category": "galleries",
+    "title": "Morgan Library & Museum",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Morgan_Library_%26_Museum%2C_New_York_2017_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 908,
+    "bytes": 879159
+  },
+  "coin_double_eagle": {
+    "path": "assets/images/collectibles/coin_double_eagle.jpg",
+    "category": "collectibles",
+    "title": "1933 double eagle",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Specimen1Obv.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1400,
+    "bytes": 839624
+  },
+  "gallery_sothebys": {
+    "path": "assets/images/galleries/gallery_sothebys.jpg",
+    "category": "galleries",
+    "title": "Hall of Mirrors",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Chateau_Versailles_Galerie_des_Glaces.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 850,
+    "bytes": 434929
+  },
+  "gallery_va_museum": {
+    "path": "assets/images/galleries/gallery_va_museum.jpg",
+    "category": "galleries",
+    "title": "Cast Courts",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/The_V%26A_Renaissance-8670_copy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 1924,
+    "bytes": 1008080
+  },
+  "gallery_wallace": {
+    "path": "assets/images/galleries/gallery_wallace.jpg",
+    "category": "galleries",
+    "title": "Wallace Collection",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Front_entrance_to_the_Wallace_Collection%2C_Manchester_Square_-_geograph.org.uk_-_1600012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 640,
+    "height": 480,
+    "bytes": 111329
+  },
+  "violin_stradivarius": {
+    "path": "assets/images/collectibles/violin_stradivarius.jpg",
+    "category": "collectibles",
+    "title": "Messiah Stradivarius",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Messiah_Stradivarius_ashmolean.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 2991,
+    "bytes": 983241
+  },
+  "gallery_hermitage": {
+    "path": "assets/images/galleries/gallery_hermitage.jpg",
+    "category": "galleries",
+    "title": "Hermitage Museum",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/5174-3._St._Petersburg._Greater_Hermitage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 927,
+    "bytes": 769431
+  },
+  "gallery_borghese": {
+    "path": "assets/images/galleries/gallery_borghese.jpg",
+    "category": "galleries",
+    "title": "Villa Borghese gardens",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Ingresso_monumentale_di_Villa_Borghese_a_Roma_su_piazzale_Flaminio_2018-02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 960,
+    "bytes": 390134
+  },
+  "gallery_louvre_grand": {
+    "path": "assets/images/galleries/gallery_louvre_grand.jpg",
+    "category": "galleries",
+    "title": "Ceiling of the Grande Galerie, Louvre, Paris.jpg",
+    "source": "commons",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Ceiling_of_the_Grande_Galerie%2C_Louvre%2C_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 7405,
+    "height": 5311,
+    "bytes": 1287852
+  },
+  "specialist_conservation": {
+    "path": "assets/images/specialists/specialist_conservation.jpg",
+    "category": "specialists",
+    "title": "Conservation and restoration of paintings",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/The_%27Ann%27_off_Birkenhead_RMG_F9077-002.tiff?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 899,
+    "bytes": 682238
+  },
+  "specialist_gemology": {
+    "path": "assets/images/specialists/specialist_gemology.jpg",
+    "category": "specialists",
+    "title": "Gemology",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Gemmological_microscopic_examination.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1400,
+    "height": 1050,
+    "bytes": 1035235
+  },
+  "estate_villa_este": {
+    "path": "assets/images/estates/estate_villa_este.jpg",
+    "category": "estates",
+    "title": "Villa d'Este",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Villa_Deste_park_Rometta_2011_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 878,
+    "bytes": 537489
+  },
+  "estate_monaco_harbor": {
+    "path": "assets/images/estates/estate_monaco_harbor.jpg",
+    "category": "estates",
+    "title": "Monte Carlo",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Panorama_von_Monaco-La_Turbie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 654,
+    "bytes": 389129
+  },
+  "art_apollo_daphne": {
+    "path": "assets/images/fine-art/art_apollo_daphne.jpg",
+    "category": "fine-art",
+    "title": "Apollo and Daphne (Bernini)",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Apollo_and_Daphne_%28Bernini%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 2152,
+    "bytes": 479354
+  },
+  "antique_bureau_du_roi": {
+    "path": "assets/images/antiques/antique_bureau_du_roi.jpg",
+    "category": "antiques",
+    "title": "Bureau du Roi",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Bureau_du_Roi_vue_de_face_avec_pi%C3%A8ce.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 1166,
+    "bytes": 525369
+  },
+  "antique_tut_mask": {
+    "path": "assets/images/antiques/antique_tut_mask.jpg",
+    "category": "antiques",
+    "title": "Mask of Tutankhamun",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 520721
+  },
+  "antique_book_of_kells": {
+    "path": "assets/images/antiques/antique_book_of_kells.jpg",
+    "category": "antiques",
+    "title": "Book of Kells",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/KellsFol032vChristEnthroned.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 1668,
+    "bytes": 696048
+  },
+  "watch_marie_antoinette": {
+    "path": "assets/images/jewellery/watch_marie_antoinette.jpg",
+    "category": "jewellery",
+    "title": "Marie Antoinette (watch)",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/MarieAntoinetteWatch_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 1367,
+    "bytes": 393973
+  },
+  "jewel_star_india": {
+    "path": "assets/images/jewellery/jewel_star_india.jpg",
+    "category": "jewellery",
+    "title": "Logan Sapphire",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Logan_Sapphire_10956420_cropped.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 1727,
+    "bytes": 3008442
+  },
+  "jewel_imperial_crown": {
+    "path": "assets/images/jewellery/jewel_imperial_crown.jpg",
+    "category": "jewellery",
+    "title": "Imperial State Crown",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Imperial_State_Crown.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 600,
+    "height": 667,
+    "bytes": 581464
+  },
+  "gallery_kunsthistorisches": {
+    "path": "assets/images/galleries/gallery_kunsthistorisches.jpg",
+    "category": "galleries",
+    "title": "Grand staircase ceiling with Apotheosis of the Renaissance fresco (Kunsthistorischen Museum).jpg",
+    "source": "commons",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Grand_staircase_ceiling_with_Apotheosis_of_the_Renaissance_fresco_%28Kunsthistorischen_Museum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "width": 4370,
+    "height": 3305,
+    "bytes": 642778
+  },
+  "specialist_horology": {
+    "path": "assets/images/specialists/specialist_horology.jpg",
+    "category": "specialists",
+    "title": "Chronometry",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Clocks%3B_a_watch-maker_seated_at_his_workbench_with_a_long-ca_Wellcome_V0023855.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 1083,
+    "bytes": 1188628
+  },
+  "specialist_auctioneer": {
+    "path": "assets/images/specialists/specialist_auctioneer.jpg",
+    "category": "specialists",
+    "title": "Gavel",
+    "source": "wikipedia",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/CourtGavel.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "width": 1280,
+    "height": 1281,
+    "bytes": 641861
+  }
+}

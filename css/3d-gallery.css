@@ -1,0 +1,457 @@
+/* ==========================================================================
+   BidVault — 3D Luxury Auction Gallery, Interactive Stage & Sculptural Depth
+   ========================================================================== */
+
+.hero-3d-section {
+  position: relative;
+  min-height: calc(100vh - 0px);
+  padding-top: calc(var(--header-h) + 2.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Canvas Gold Dust Particles */
+.gold-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-layout {
+    grid-template-columns: 1.02fr 1.05fr;
+    gap: 3.5rem;
+  }
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 4;
+}
+
+.hero-title {
+  margin-top: 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.hero-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.telemetry-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+  color: var(--gold-bright);
+  line-height: 1;
+}
+
+.telemetry-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.45rem;
+}
+
+/* ==========================================================================
+   3D Luxury Auction Gallery Viewport
+   ========================================================================== */
+.gallery-3d-viewport {
+  position: relative;
+  height: clamp(430px, 56vw, 620px);
+  perspective: 1400px;
+  display: grid;
+  place-items: center;
+}
+
+.gallery-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 260ms cubic-bezier(0.18, 0.89, 0.32, 1.15);
+  will-change: transform;
+}
+
+/* Architectural Vault Archways & Spotlight Beams */
+.vault-arch-outer,
+.vault-arch-inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50% 50% 6px 6px / 34% 34% 6px 6px;
+  border: 1px solid var(--border-strong);
+  pointer-events: none;
+}
+
+.vault-arch-outer {
+  width: min(86%, 450px);
+  height: 88%;
+  transform: translate(-50%, -50%) translateZ(-90px);
+  background: radial-gradient(circle at 50% 25%, rgba(212, 175, 106, 0.14), rgba(11, 20, 39, 0.4) 72%);
+  box-shadow: inset 0 0 60px rgba(212, 175, 106, 0.1), var(--shadow-ambient);
+}
+
+.vault-arch-inner {
+  width: min(74%, 380px);
+  height: 76%;
+  transform: translate(-50%, -48%) translateZ(-45px);
+  border-color: rgba(212, 175, 106, 0.25);
+  background: conic-gradient(from 180deg at 50% 0%, transparent 150deg, rgba(235, 208, 148, 0.15) 180deg, transparent 210deg);
+}
+
+/* Perspective Marble Gallery Floor */
+.vault-marble-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(94%, 510px);
+  height: 150px;
+  transform: translateX(-50%) rotateX(74deg) translateZ(-28px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(212, 175, 106, 0.32) 0%, rgba(17, 34, 71, 0.35) 48%, transparent 74%),
+    repeating-linear-gradient(90deg, rgba(212, 175, 106, 0.12) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(212, 175, 106, 0.1) 0 1px, transparent 1px 44px);
+  border: 1px solid var(--border-subtle);
+  pointer-events: none;
+}
+
+/* Centerpiece Sculptural Artifact Frame in 3D Space */
+.vault-pedestal-wrap {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(68%, 330px);
+  transform: translate(-50%, -50%) translateZ(42px);
+  transform-style: preserve-3d;
+}
+
+.vault-showcase-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-glass-strong);
+  padding: 0.75rem;
+  box-shadow: 0 32px 65px rgba(2, 6, 15, 0.65), var(--shadow-gold-glow);
+  transform-style: preserve-3d;
+}
+
+.vault-showcase-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.vault-showcase-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 420ms ease, transform 900ms var(--ease-luxury);
+}
+
+.vault-showcase-caption {
+  padding: 0.95rem 0.5rem 0.45rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vault-lot-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.vault-lot-bid {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+/* Floating 3D Golden Medallions & Holographic Lot Badges */
+.floating-token {
+  position: absolute;
+  transform-style: preserve-3d;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-ambient);
+  padding: 0.85rem 1.1rem;
+  pointer-events: auto;
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.floating-token--top-left {
+  top: 8%;
+  left: 2%;
+  transform: translateZ(95px);
+  max-width: 205px;
+}
+
+.floating-token--right {
+  top: 32%;
+  right: 0;
+  transform: translateZ(120px);
+  max-width: 215px;
+  animation-delay: -2.1s;
+}
+
+.floating-token--coin {
+  bottom: 11%;
+  left: 5%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 28%, #f6e2ae, #c89d50 58%, #775320 100%);
+  color: #140e04;
+  border: 2px solid #fbe8b8;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(255, 255, 255, 0.45);
+  transform: translateZ(135px);
+  animation: coinOrbit 8s ease-in-out infinite;
+}
+
+.floating-token--bottom-right {
+  bottom: 8%;
+  right: 4%;
+  transform: translateZ(85px);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation-delay: -3.8s;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateZ(95px) translateY(0px); }
+  50% { transform: translateZ(110px) translateY(-11px); }
+}
+
+@keyframes coinOrbit {
+  0%, 100% { transform: translateZ(135px) rotateY(-14deg) translateY(0); }
+  50% { transform: translateZ(150px) rotateY(16deg) translateY(-10px); }
+}
+
+/* Hero Stage Lot Switcher Dock */
+.stage-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+}
+
+.stage-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stage-dot-btn {
+  padding: 0.42rem 0.82rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  transition: all var(--dur-fast) ease;
+}
+
+.stage-dot-btn.is-active,
+.stage-dot-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   3D Tilt Cards & Sculptural Category Prism
+   ========================================================================== */
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 320ms var(--ease-luxury);
+  will-change: transform;
+}
+
+.prism-stage {
+  perspective: 1200px;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+}
+
+.prism-carousel {
+  position: relative;
+  width: min(82vw, 310px);
+  height: 350px;
+  transform-style: preserve-3d;
+  transition: transform 900ms var(--ease-luxury);
+}
+
+.prism-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-ambient);
+  backface-visibility: hidden;
+}
+
+.prism-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prism-face-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 1.35rem 1.25rem;
+  background: linear-gradient(180deg, transparent, rgba(7, 13, 27, 0.92) 65%);
+  color: #f5efe4;
+}
+
+/* 3D Asset Detail Inspector with Zoom Loupe */
+.inspector-3d-wrap {
+  position: relative;
+  perspective: 1300px;
+}
+
+.inspector-3d-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-ambient);
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  transition: transform 360ms var(--ease-luxury);
+  cursor: crosshair;
+}
+
+.inspector-3d-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-luxury);
+}
+
+.inspector-3d-frame.is-zoomed img {
+  transform: scale(1.75);
+}
+
+.inspector-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.inspector-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.inspector-thumb {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border-subtle);
+  opacity: 0.65;
+  transition: opacity var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.inspector-thumb.is-active,
+.inspector-thumb:hover {
+  opacity: 1;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.inspector-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile Simplification of 3D Overlays */
+@media (max-width: 767px) {
+  .floating-token--top-left,
+  .floating-token--right,
+  .floating-token--bottom-right {
+    display: none;
+  }
+  .floating-token--coin {
+    width: 58px;
+    height: 58px;
+    bottom: 6%;
+    left: 4%;
+  }
+  .gallery-3d-viewport {
+    height: 440px;
+  }
+  .vault-pedestal-wrap {
+    width: min(84%, 310px);
+  }
+  .hero-telemetry {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-telemetry {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}

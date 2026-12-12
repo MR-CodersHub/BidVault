@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bidder Paddle Registration — Verification &amp; Clearance | BidVault</title>
+  <meta name="description" content="Complete BidVault's tiered bidder paddle registration, collector KYC documentation preview, and saleroom terms verification.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/3d-gallery.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="registration">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="mainContent">
+    <!-- SECTION 1 / 06: Exclusive Bidder Registration Introduction -->
+    <section class="page-hero-editorial" aria-labelledby="regHeroTitle">
+      <div class="container">
+        <div class="breadcrumb-line"><a href="index.html">Saleroom</a> / <span>Bidder Registration</span></div>
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow">01 · Saleroom Accreditation</span>
+            <h1 id="regHeroTitle" class="display-hero mt-2">
+              Exclusive <span class="serif-italic">Bidder</span> Paddle Registration
+            </h1>
+            <p class="lead-copy mt-2">
+              Accredited paddles grant priority access to live simulated salerooms, telephone specialist seating, and bespoke condition dossiers across all four BidVault capitals.
+            </p>
+            <div class="grid-3 mt-2">
+              <div class="glass-panel" style="padding:1rem;"><strong style="color:var(--gold);">Collector Tier</strong><p class="muted-copy">Up to $1M limit</p></div>
+              <div class="glass-panel" style="padding:1rem;"><strong style="color:var(--gold);">Private Patron</strong><p class="muted-copy">Up to $15M limit</p></div>
+              <div class="glass-panel" style="padding:1rem;"><strong style="color:var(--gold);">Institutional</strong><p class="muted-copy">Unlimited Mandate</p></div>
+            </div>
+          </div>
+          <div class="art-frame aspect-portrait luxe-card" data-tilt>
+            <img src="assets/images/galleries/gallery_va_museum.jpg" alt="Monumental skylit Victorian cast courts gallery sculpture hall">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 / 06: Personal Information Registration Form -->
+    <section aria-labelledby="regPersonalTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">02 · Identity Dossier</span>
+          <span class="chapter-index">SECTION 02 / 06</span>
+        </div>
+        <div class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1.15rem;">
+          <h2 id="regPersonalTitle" class="display-md">Personal <span class="serif-italic">Information</span></h2>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="regFullName">Full Legal Name</label>
+              <input id="regFullName" form="bidderRegistrationForm" type="text" class="field-control" placeholder="e.g. Julian Alexander Vance" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="regNationality">Country of Residence / Passport</label>
+              <input id="regNationality" form="bidderRegistrationForm" type="text" class="field-control" placeholder="e.g. Switzerland" required>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="regSaleroom">Preferred Home Saleroom</label>
+              <select id="regSaleroom" form="bidderRegistrationForm" class="field-control">
+                <option>Geneva</option>
+                <option>London</option>
+                <option>New York</option>
+                <option>Hong Kong</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="regTier">Requested Paddle Tier</label>
+              <select id="regTier" form="bidderRegistrationForm" class="field-control">
+                <option>Private Collector</option>
+                <option>Private Patron</option>
+                <option>Institutional Mandate</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 / 06: Account & Contact Information -->
+    <section aria-labelledby="regContactTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">03 · Correspondence &amp; Settlement</span>
+          <span class="chapter-index">SECTION 03 / 06</span>
+        </div>
+        <div class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1.15rem;">
+          <h2 id="regContactTitle" class="display-md">Account &amp; <span class="serif-italic">Contact</span> Coordinates</h2>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="regEmail">Primary Correspondence Email</label>
+              <input id="regEmail" form="bidderRegistrationForm" type="email" class="field-control" placeholder="collector@office.example" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="regPhone">Direct Telephone (For Live Bidding)</label>
+              <input id="regPhone" form="bidderRegistrationForm" type="tel" class="field-control" placeholder="+41 22 000 0000" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="regAddress">Registered Delivery / Fiduciary Address</label>
+            <input id="regAddress" form="bidderRegistrationForm" type="text" class="field-control" placeholder="Street, Postal Code, City, Country">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 / 06: Bidder Verification & Documentation Interface -->
+    <section aria-labelledby="regKycTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">04 · AML / KYC Clearance</span>
+          <span class="chapter-index">SECTION 04 / 06</span>
+        </div>
+        <div class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1.15rem;">
+          <h2 id="regKycTitle" class="display-md">Verification &amp; <span class="serif-italic">Documentation</span></h2>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="regDocType">Government Identification Type</label>
+              <select id="regDocType" form="bidderRegistrationForm" class="field-control">
+                <option>International Passport</option>
+                <option>Corporate Signatory Charter</option>
+                <option>National Identity Card</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="regIdDocument">Upload Reference Document (Local Preview Only)</label>
+              <input id="regIdDocument" form="bidderRegistrationForm" type="file" class="field-control" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </div>
+          <p class="muted-copy" id="regDocPreview">No document attached yet. Files stay strictly on your local device and are never uploaded externally.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 / 06: Auction Participation Terms & Conditions -->
+    <section aria-labelledby="regTermsTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">05 · Compliance Agreement</span>
+          <span class="chapter-index">SECTION 05 / 06</span>
+        </div>
+        <form id="bidderRegistrationForm" class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1rem;" novalidate>
+          <h2 id="regTermsTitle" class="display-md">Participation <span class="serif-italic">Terms</span> &amp; Disclosure</h2>
+          <p class="muted-copy">By requesting a BidVault paddle, you acknowledge that all auctions, bidding rooms, and balances on this interactive portfolio interface operate in a browser-stored demonstration simulation with no binding financial obligations.</p>
+          <label style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
+            <input id="regTermsCheck" type="checkbox" style="margin-top:4px;accent-color:var(--gold);" required>
+            <span>I confirm the above details are accurate for demo paddle generation and accept BidVault's Conditions of Sale and simulated platform notice.</span>
+          </label>
+          <div class="mt-1">
+            <button type="submit" class="btn btn-primary" data-magnetic>Issue Provisional Bidder Paddle</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 6 / 06: Registration Confirmation & Next Steps -->
+    <section aria-labelledby="regConfirmTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">06 · Digital Credential Output</span>
+          <span class="chapter-index">SECTION 06 / 06</span>
+        </div>
+        <h2 id="regConfirmTitle" class="display-md mb-2">Confirmation &amp; <span class="serif-italic">Next Steps</span></h2>
+        <div id="regConfirmationOutput" aria-live="polite">
+          <div class="glass-panel" style="padding:2rem;">
+            <p class="muted-copy">Submit the four accreditation stages above to generate your provisional digital paddle card and sync your profile to the Demo Admin Bidder Ledger.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/3d-stage.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

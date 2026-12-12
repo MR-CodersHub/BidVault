@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lot Inspection &amp; Simulated Bidding Room | BidVault</title>
+  <meta name="description" content="Inspect museum-grade lot imagery in 3D perspective with magnifying loupe, provenance chronology, valuation benchmarks, and simulated interactive bidding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/3d-gallery.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="auction-detail">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="mainContent">
+    <!-- SECTION 1 / 06: Immersive Asset Presentation with 3D Gallery & Zoom Loupe -->
+    <section class="page-hero-editorial" aria-labelledby="detailTitle">
+      <div class="container">
+        <div class="breadcrumb-line">
+          <a href="index.html">Saleroom</a> / <a href="auctions.html">Auctions</a> / <span id="detailCrumbTitle">Curated Lot</span>
+        </div>
+
+        <div class="detail-bidding-grid">
+          <div class="inspector-3d-wrap">
+            <div class="inspector-3d-frame" id="detailInspectorFrame" title="Click to toggle 1.75x optical loupe">
+              <img id="detailMainImg" src="assets/images/antiques/antique_faberge_egg.jpg" alt="Curated BidVault Asset Presentation">
+            </div>
+            <div class="inspector-controls">
+              <div class="flex-wrap-gap">
+                <button type="button" class="btn btn-outline btn-sm" id="inspectorRotateLeft">⟲ Angle -12°</button>
+                <button type="button" class="btn btn-outline btn-sm" id="inspectorRotateRight">⟳ Angle +12°</button>
+                <button type="button" class="btn btn-outline btn-sm" id="inspectorResetView">Reset Frame</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="inspectorZoomToggle">Magnify 1.75×</button>
+            </div>
+            <div class="inspector-thumbs" id="detailThumbStrip"></div>
+          </div>
+
+          <div>
+            <div class="flex-between">
+              <span class="badge badge-upcoming num-mono" id="detailLotCode">LOT-101 · Geneva</span>
+              <span class="badge" id="detailCategoryBadge">Haute Horlogerie &amp; Jewellery</span>
+            </div>
+            <h1 id="detailTitle" class="display-lg mt-2">The Midnight Sovereign 423ct Ceylon Sapphire Brooch</h1>
+            <p class="lead-copy mt-1" id="detailSubtitle">Ceylon Imperial Lapidary · Circa 1928</p>
+
+            <div class="glass-panel mt-2" style="padding:1.5rem;">
+              <div class="flex-between">
+                <div>
+                  <span class="muted-copy" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.14em;">Current Simulated Bid</span>
+                  <div class="display-md num-mono text-gold-gradient" id="detailCurrentBid">$3,450,000</div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="badge badge-sim" id="detailBidCount">18 Simulated Bids</span>
+                </div>
+              </div>
+              <div class="mt-2" id="detailCountdown" data-countdown-style="boxes" data-countdown=""></div>
+              <div class="hero-actions mt-2">
+                <a href="#biddingChamberSection" class="btn btn-primary" data-magnetic>Enter Simulated Bid Room</a>
+                <button type="button" class="btn btn-outline" id="detailWatchlistBtn">♥ Save to Watchlist</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 / 06: Detailed Asset Descriptions & Provenance -->
+    <section aria-labelledby="provenanceSectionTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">02 · Curatorial Essay &amp; Lineage</span>
+          <span class="chapter-index">SECTION 02 / 06</span>
+        </div>
+        <div class="split-asymmetric">
+          <div>
+            <h2 id="provenanceSectionTitle" class="display-lg">Description &amp; <span class="serif-italic">Provenance</span></h2>
+            <p class="lead-copy mt-2" id="detailDescription"></p>
+            <div class="glass-panel mt-2" style="padding:1.5rem;display:grid;gap:0.9rem;">
+              <div><span class="field-label">Physical Dimensions &amp; Specifications</span><p class="mt-1" id="detailDimensions"></p></div>
+              <div><span class="field-label">Conservation &amp; Condition Report</span><p class="muted-copy mt-1" id="detailCondition"></p></div>
+            </div>
+          </div>
+          <div>
+            <h3 class="display-sm mb-2">Documented Chain of Ownership</h3>
+            <ul class="heritage-timeline" id="detailProvenanceList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 / 06: Estimated Market Value & Valuation Information -->
+    <section aria-labelledby="valuationBenchTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">03 · Appraisal Benchmark</span>
+          <span class="chapter-index">SECTION 03 / 06</span>
+        </div>
+        <h2 id="valuationBenchTitle" class="display-lg mb-2">Estimated Market <span class="serif-italic">Valuation</span></h2>
+        <div class="kpi-ribbon">
+          <div class="kpi-tile">
+            <span class="muted-copy">Auction Estimate Band</span>
+            <div class="kpi-figure num-mono" style="font-size:1.65rem;" id="detailEstimateRange">$3,200,000 — $4,600,000</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="muted-copy">Indicative Insurance Replacement</span>
+            <div class="kpi-figure num-mono" style="font-size:1.65rem;" id="detailInsuranceValue">$5,888,000</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="muted-copy">Minimum Bid Increment</span>
+            <div class="kpi-figure num-mono" style="font-size:1.65rem;" id="detailIncrement">$50,000</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="muted-copy">Reserve Threshold</span>
+            <div class="kpi-figure" style="font-size:1.45rem;" id="detailReserveStatus">Reserve Surpassed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 / 06: Interactive Bidding Interface & Simulated Bid History -->
+    <section id="biddingChamberSection" aria-labelledby="biddingRoomTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">04 · Interactive Saleroom Desk</span>
+          <span class="chapter-index">SECTION 04 / 06</span>
+        </div>
+        <div class="flex-between mb-2">
+          <h2 id="biddingRoomTitle" class="display-lg">Place a <span class="serif-italic">Simulated</span> Bid</h2>
+          <span class="badge badge-sim">Simulated Demo Bidding Only · No Live Financial Settlement</span>
+        </div>
+
+        <div class="detail-bidding-grid">
+          <form id="detailBidForm" class="glass-panel" style="padding:1.85rem;display:grid;gap:1.15rem;">
+            <p class="muted-copy">Select a standard saleroom increment or enter your custom simulated maximum bid below. Validation prevents sub-increment offers.</p>
+            <div class="flex-wrap-gap">
+              <button type="button" class="btn btn-outline btn-sm" data-quick-increment="1">+1 Increment</button>
+              <button type="button" class="btn btn-outline btn-sm" data-quick-increment="2">+2 Increments</button>
+              <button type="button" class="btn btn-outline btn-sm" data-quick-increment="4">+4 Increments</button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="detailBidAmount">Your Simulated Bid Amount (USD)</label>
+              <input id="detailBidAmount" type="number" class="field-control num-mono" required>
+            </div>
+            <button type="submit" class="btn btn-primary" data-magnetic>Submit Simulated Saleroom Bid</button>
+            <div id="detailBidFeedback" aria-live="polite" style="font-size:0.9rem;"></div>
+          </form>
+
+          <div class="glass-panel" style="padding:1.85rem;">
+            <h3 class="display-sm mb-2">Live Simulated Bid History Ledger</h3>
+            <div class="bid-ledger" id="detailBidLedger"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 / 06: Auction Schedule, Terms & Conditions -->
+    <section aria-labelledby="lotTermsTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">05 · Conditions of Sale</span>
+          <span class="chapter-index">SECTION 05 / 06</span>
+        </div>
+        <h2 id="lotTermsTitle" class="display-lg mb-2">Sale Schedule &amp; <span class="serif-italic">Terms</span></h2>
+        <div class="glass-panel" style="padding:0 1.75rem;">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Buyer's Premium &amp; Tax Schedule</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="accordion-panel"><div class="accordion-body">In BidVault's standard saleroom schedule, buyer's premium is structured at 20% up to $1,000,000, 15% from $1,000,001 to $5,000,000, and 12% above $5,000,000. All online dashboard figures remain simulated demonstrations.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Warranty of Authorship &amp; Provenance Guarantee</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="accordion-panel"><div class="accordion-body">BidVault backs all catalogued descriptions of authorship, epoch, and gemmological origin with a five-year archival guarantee supported by independent laboratory records.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Armored Vault Storage &amp; International Transit</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="accordion-panel"><div class="accordion-body">Successful bidders enjoy thirty days of complimentary climate-regulated bonded vault custody in Geneva, London, or New York while international customs clearance is finalized.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 / 06: Bidder Registration & Participation CTA -->
+    <section aria-labelledby="lotJoinCta">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">06 · Paddle Authorization</span>
+          <span class="chapter-index">SECTION 06 / 06</span>
+        </div>
+        <div class="paddle-card-3d flex-between">
+          <div>
+            <h2 id="lotJoinCta" class="display-md" style="color:#f5efe4;">Need High-Limit Saleroom Clearance?</h2>
+            <p class="muted-copy mt-1" style="color:#d6cbb8;">Register your private paddle or view all active lots inside your Bidder Dashboard.</p>
+          </div>
+          <div class="flex-wrap-gap">
+            <a href="registration.html" class="btn btn-primary" data-magnetic>Register Paddle</a>
+            <a href="user-dashboard.html" class="btn btn-outline" style="color:#f5efe4;border-color:rgba(235,208,148,0.5);">Open User Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/3d-stage.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

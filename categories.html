@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset Categories — Real Estate, Fine Art, Antiques &amp; Jewellery | BidVault</title>
+  <meta name="description" content="Discover BidVault's exclusive collecting departments: luxury properties, museum fine art, historical antiques, rare collectibles, haute horlogerie, and high jewellery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/3d-gallery.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="categories">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="mainContent">
+    <!-- SECTION 1 / 06: Luxury Asset Discovery Introduction (3D Category Prism) -->
+    <section class="page-hero-editorial" aria-labelledby="catHeroTitle">
+      <div class="container">
+        <div class="breadcrumb-line"><a href="index.html">Saleroom</a> / <span>Asset Categories</span></div>
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow">01 · Six Curatorial Chambers</span>
+            <h1 id="catHeroTitle" class="display-hero mt-2">
+              Disciplines of <span class="serif-italic">Rare</span> Acquisition
+            </h1>
+            <p class="lead-copy mt-2">
+              Rotate our 3D spatial prism to inspect the principal verticals stewarded by BidVault—each backed by specialist scholars, laboratory diagnostics, and international collector demand.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="prismPrev">← Rotate Left</button>
+              <button type="button" class="btn btn-primary btn-sm" id="prismNext">Rotate Right →</button>
+            </div>
+            <div class="flex-wrap-gap mt-2">
+              <button type="button" class="stage-dot-btn is-active" data-prism-target="0">Estates</button>
+              <button type="button" class="stage-dot-btn" data-prism-target="1">Fine Art</button>
+              <button type="button" class="stage-dot-btn" data-prism-target="2">Antiques</button>
+              <button type="button" class="stage-dot-btn" data-prism-target="3">Sculpture</button>
+            </div>
+          </div>
+
+          <div class="prism-stage">
+            <div class="prism-carousel" id="categoryPrismCarousel">
+              <figure class="prism-face">
+                <img src="assets/images/estates/estate_belvedere.jpg" alt="Baroque Belvedere architectural palace and landscaped gardens">
+                <figcaption class="prism-face-caption"><span class="badge badge-upcoming">01 · Estates</span><h3 class="display-sm mt-1">Palatial Properties</h3></figcaption>
+              </figure>
+              <figure class="prism-face">
+                <img src="assets/images/fine-art/art_vermeer_pearl.jpg" alt="Dutch Golden Age oil painting portrait with luminous pearl">
+                <figcaption class="prism-face-caption"><span class="badge badge-upcoming">02 · Old Masters</span><h3 class="display-sm mt-1">Museum Paintings</h3></figcaption>
+              </figure>
+              <figure class="prism-face">
+                <img src="assets/images/antiques/antique_astrolabe.jpg" alt="Engraved historical brass celestial astrolabe">
+                <figcaption class="prism-face-caption"><span class="badge badge-upcoming">03 · Scientific Antiques</span><h3 class="display-sm mt-1">Historical Artefacts</h3></figcaption>
+              </figure>
+              <figure class="prism-face">
+                <img src="assets/images/fine-art/art_cellini_perseus.jpg" alt="Renaissance bronze sculpture Perseus on carved marble pedestal">
+                <figcaption class="prism-face-caption"><span class="badge badge-upcoming">04 · Monumental Bronze</span><h3 class="display-sm mt-1">Sculptural Rarities</h3></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 / 06: Premium Real Estate & Properties -->
+    <section aria-labelledby="catEstatesTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">02 · Sovereign Real Estate</span>
+          <span class="chapter-index">SECTION 02 / 06</span>
+        </div>
+        <div class="split-asymmetric">
+          <div class="editorial-overlap">
+            <div class="art-frame aspect-landscape luxe-card" data-tilt>
+              <img src="assets/images/estates/estate_blenheim.jpg" alt="Monumental English country estate neoclassical facade" loading="lazy">
+            </div>
+            <div class="art-frame aspect-portrait luxe-card overlap-inset" data-tilt>
+              <img src="assets/images/estates/estate_vizcaya.jpg" alt="Gilded Age waterfront villa architecture and gardens" loading="lazy">
+            </div>
+          </div>
+          <div data-reveal="right">
+            <h2 id="catEstatesTitle" class="display-lg">Architectural Estates &amp; <span class="serif-italic">Historic Domains</span></h2>
+            <p class="lead-copy mt-1">
+              BidVault Estates conducts confidential live and sealed-mandate offerings of European châteaux, Lake Como villas, island compounds, and trophy urban residences.
+            </p>
+            <div class="grid-2 mt-2">
+              <div class="glass-panel" style="padding:1.25rem;"><strong class="num-mono text-gold-gradient">$18M – $95M</strong><p class="muted-copy mt-1">Typical Mandate Range</p></div>
+              <div class="glass-panel" style="padding:1.25rem;"><strong class="num-mono text-gold-gradient">Turnkey Legal</strong><p class="muted-copy mt-1">Heritage &amp; Title Due Diligence</p></div>
+            </div>
+            <div class="mt-2">
+              <a href="auctions.html?category=Luxury%20Estates" class="btn btn-primary">Explore Estate Lots</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 / 06: Fine Art & Historical Antiques -->
+    <section aria-labelledby="catFineArtTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">03 · Museum Fine Art &amp; Antiques</span>
+          <span class="chapter-index">SECTION 03 / 06</span>
+        </div>
+        <div class="split-asymmetric split-asymmetric--reverse">
+          <div data-reveal="left">
+            <h2 id="catFineArtTitle" class="display-lg">Fine Art &amp; <span class="serif-italic">Historical Antiques</span></h2>
+            <p class="lead-copy mt-1">
+              Spanning Dutch Golden Age canvases, Post-Impressionist landscapes, celestial globes, and royal marquetry cabinetry, every artwork receives pigment analysis and complete archival clearance.
+            </p>
+            <div class="hero-actions mt-2">
+              <a href="auctions.html?category=Fine%20Art" class="btn btn-primary">Browse Fine Art</a>
+              <a href="auctions.html?category=Rare%20Antiques" class="btn btn-outline">Browse Antiques</a>
+            </div>
+          </div>
+          <div class="grid-2" data-reveal="right">
+            <div class="art-frame aspect-portrait luxe-card" data-tilt>
+              <img src="assets/images/fine-art/art_rembrandt_watch.jpg" alt="Dutch Golden Age monumental canvas The Night Watch" loading="lazy">
+            </div>
+            <div class="art-frame aspect-portrait luxe-card" data-tilt>
+              <img src="assets/images/antiques/antique_coronelli_globe.jpg" alt="Historic terrestrial globe housed in wood paneled university library" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 / 06: Rare Collectibles & Memorabilia -->
+    <section aria-labelledby="catCollectiblesTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">04 · Iconic Collectibles</span>
+          <span class="chapter-index">SECTION 04 / 06</span>
+        </div>
+        <div class="split-asymmetric">
+          <div class="grid-2" data-reveal="left">
+            <div class="art-frame aspect-portrait luxe-card" data-tilt>
+              <img src="assets/images/antiques/antique_tut_mask.jpg" alt="Ancient gold funerary royal artefact with lapis inlay" loading="lazy">
+            </div>
+            <div class="art-frame aspect-landscape luxe-card" data-tilt>
+              <img src="assets/images/fine-art/art_vangogh_irises.jpg" alt="Post-Impressionist floral impasto oil painting Irises" loading="lazy">
+            </div>
+          </div>
+          <div data-reveal="right">
+            <h2 id="catCollectiblesTitle" class="display-lg">Rare Collectibles, Motors &amp; <span class="serif-italic">Memorabilia</span></h2>
+            <p class="lead-copy mt-1">
+              From Cremonese golden-period stringed instruments and 1933 high-relief gold sovereigns to coachbuilt Italian berlinettas and Grand Cru vineyard allocations.
+            </p>
+            <div class="hero-actions mt-2">
+              <a href="auctions.html?category=Collectible%20Motorcars" class="btn btn-primary">Coachbuilt Motors</a>
+              <a href="auctions.html?category=Rare%20Collectibles" class="btn btn-outline">Rare Collectibles</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 / 06: Jewellery, Luxury Items & Auctionable Assets -->
+    <section aria-labelledby="catJewelsTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">05 · Gems &amp; Haute Horlogerie</span>
+          <span class="chapter-index">SECTION 05 / 06</span>
+        </div>
+        <div class="split-asymmetric split-asymmetric--reverse">
+          <div data-reveal="left">
+            <h2 id="catJewelsTitle" class="display-lg">Jewellery &amp; <span class="serif-italic">Grand Complications</span></h2>
+            <p class="lead-copy mt-1">
+              Independent horological masterpieces, minute repeaters, Type IIa diamonds, and unheated Burmese rubies &amp; Kashmir sapphires vetted alongside Geneva gemmological institutes.
+            </p>
+            <div class="mt-2">
+              <a href="auctions.html?category=Haute%20Horlogerie%20%26%20Jewellery" class="btn btn-primary">Inspect Vault Jewels</a>
+            </div>
+          </div>
+          <div class="grid-2" data-reveal="right">
+            <div class="art-frame aspect-square luxe-card" data-tilt>
+              <img src="assets/images/jewellery/jewel_imperial_crown.jpg" alt="Sovereign sapphire emerald and diamond royal regalia crown" loading="lazy">
+            </div>
+            <div class="art-frame aspect-square luxe-card" data-tilt>
+              <img src="assets/images/specialists/specialist_horology.jpg" alt="Historical engraving of master horologist workshop and clockwork gears" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 / 06: Category-Based Exploration & Featured Collections -->
+    <section aria-labelledby="catCollectionSwitchTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">06 · Curated Exploration</span>
+          <span class="chapter-index">SECTION 06 / 06</span>
+        </div>
+        <div class="flex-between mb-2">
+          <h2 id="catCollectionSwitchTitle" class="display-lg">Explore Featured <span class="serif-italic">Lots by Category</span></h2>
+          <a href="valuation.html" class="btn btn-outline btn-sm">Consign Similar Asset</a>
+        </div>
+
+        <div class="luxury-tabs" role="tablist" aria-label="Filter Featured Collections">
+          <button type="button" class="luxury-tab-btn is-active" data-collection-filter="All">All Disciplines</button>
+          <button type="button" class="luxury-tab-btn" data-collection-filter="Luxury Estates">Luxury Estates</button>
+          <button type="button" class="luxury-tab-btn" data-collection-filter="Fine Art">Fine Art</button>
+          <button type="button" class="luxury-tab-btn" data-collection-filter="Haute Horlogerie & Jewellery">Jewellery &amp; Watches</button>
+          <button type="button" class="luxury-tab-btn" data-collection-filter="Rare Antiques">Rare Antiques</button>
+          <button type="button" class="luxury-tab-btn" data-collection-filter="Collectible Motorcars">Motorcars</button>
+        </div>
+
+        <div class="grid-3" id="categoryFeaturedLots"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/3d-stage.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

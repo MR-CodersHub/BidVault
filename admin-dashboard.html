@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Admin Dashboard — Catalog CRUD, Analytics &amp; Governance | BidVault</title>
+  <meta name="description" content="BidVault executive admin console featuring interactive hammer analytics charts, full auction lot CRUD, bidder KYC verification, valuation queue, and saleroom scheduling.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/3d-gallery.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="admin-dashboard">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <nav class="dashboard-subnav" aria-label="Executive Admin Navigation">
+    <div class="container dashboard-subnav-inner">
+      <div class="dashboard-nav-pills">
+        <a href="#adminSecAnalytics" class="dashboard-pill is-active">Analytics</a>
+        <a href="#adminSecCrud" class="dashboard-pill">Listings CRUD</a>
+        <a href="#adminSecInventory" class="dashboard-pill">Categories &amp; Vaults</a>
+        <a href="#adminSecBidders" class="dashboard-pill">Bidders &amp; KYC</a>
+        <a href="#adminSecValuations" class="dashboard-pill">Valuations</a>
+        <a href="#adminSecActivity" class="dashboard-pill">Audit &amp; Schedule</a>
+      </div>
+      <span class="badge badge-sim">Executive Demo Console</span>
+    </div>
+  </nav>
+
+  <main id="mainContent">
+    <!-- SECTION 1 / 06: Executive Auction Analytics Overview -->
+    <section id="adminSecAnalytics" aria-labelledby="adminOverviewTitle" style="padding-top:3.5rem;">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">01 · House Executive Telemetry</span>
+          <span class="chapter-index">SECTION 01 / 06</span>
+        </div>
+        <div class="flex-between mb-2">
+          <h1 id="adminOverviewTitle" class="display-lg">Executive Saleroom <span class="serif-italic">Analytics</span></h1>
+          <button type="button" id="adminNewLotBtn" class="btn btn-primary btn-sm">+ Catalogue New Lot</button>
+        </div>
+
+        <div class="kpi-ribbon mb-3">
+          <div class="kpi-tile"><span class="muted-copy">Simulated Catalog Volume</span><div class="kpi-figure num-mono" id="adminTotalVolume">$0</div></div>
+          <div class="kpi-tile"><span class="muted-copy">Active &amp; Archived Lots</span><div class="kpi-figure num-mono" id="adminTotalLots">18</div></div>
+          <div class="kpi-tile"><span class="muted-copy">Registered Bidders</span><div class="kpi-figure num-mono" id="adminTotalBidders">3</div></div>
+          <div class="kpi-tile"><span class="muted-copy">Valuation Dossiers</span><div class="kpi-figure num-mono" id="adminTotalVals">3</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-surface">
+            <div class="flex-between mb-1">
+              <h2 class="display-sm">Volume by Asset Discipline</h2>
+              <span class="badge">Live Catalog Sum</span>
+            </div>
+            <canvas id="adminCategoryChart" class="chart-canvas" aria-label="Volume by Category Chart"></canvas>
+          </div>
+          <div class="chart-surface">
+            <div class="flex-between mb-1">
+              <h2 class="display-sm">Multi-Year Appreciation Trajectory</h2>
+              <span class="badge badge-upcoming">Indexed 2020 = 100</span>
+            </div>
+            <canvas id="adminTrendChart" class="chart-canvas" aria-label="Appreciation Trajectory Line Chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 / 06: Auction Listings CRUD Management -->
+    <section id="adminSecCrud" aria-labelledby="adminCrudTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">02 · Catalog Operations (CRUD)</span>
+          <span class="chapter-index">SECTION 02 / 06</span>
+        </div>
+        <div class="flex-between mb-2">
+          <h2 id="adminCrudTitle" class="display-md">Auction Listings <span class="serif-italic">Management</span></h2>
+          <input id="adminLotSearch" type="search" class="field-control" style="max-width:300px;" placeholder="Filter lots by title or code...">
+        </div>
+        <div class="table-scroll">
+          <table class="luxe-table">
+            <thead>
+              <tr>
+                <th>Lot Code</th>
+                <th>Title &amp; Discipline</th>
+                <th>Current Simulated Bid</th>
+                <th>Status</th>
+                <th>Operations</th>
+              </tr>
+            </thead>
+            <tbody id="adminLotsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 / 06: Asset Categories & Vault Inventory Management -->
+    <section id="adminSecInventory" aria-labelledby="adminInventoryTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">03 · Bonded Vault Custody</span>
+          <span class="chapter-index">SECTION 03 / 06</span>
+        </div>
+        <h2 id="adminInventoryTitle" class="display-md mb-2">Asset Categories &amp; <span class="serif-italic">Vault Inventory</span></h2>
+        <div class="grid-3">
+          <article class="glass-panel" style="padding:1.5rem;">
+            <span class="badge badge-completed">Geneva Bonded Vault A</span>
+            <h3 class="display-sm mt-1">Haute Horlogerie &amp; Gems</h3>
+            <p class="muted-copy mt-1">Humidity 42% · Biometric twin-custody · SSEF lab annex online.</p>
+          </article>
+          <article class="glass-panel" style="padding:1.5rem;">
+            <span class="badge badge-completed">London &amp; Paris Salons</span>
+            <h3 class="display-sm mt-1">Fine Art &amp; Imperial Antiques</h3>
+            <p class="muted-copy mt-1">Museum climate bay · Active XRF &amp; UV spectroscopy inspection bench.</p>
+          </article>
+          <article class="glass-panel" style="padding:1.5rem;">
+            <span class="badge badge-upcoming">Monaco &amp; New York</span>
+            <h3 class="display-sm mt-1">Estates &amp; Coachbuilt Motors</h3>
+            <p class="muted-copy mt-1">Concours climate hangars · Cross-border fiduciary title desk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 / 06: Registered Bidder & Customer Management -->
+    <section id="adminSecBidders" aria-labelledby="adminBiddersTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">04 · AML &amp; Paddle Governance</span>
+          <span class="chapter-index">SECTION 04 / 06</span>
+        </div>
+        <h2 id="adminBiddersTitle" class="display-md mb-2">Registered <span class="serif-italic">Bidders</span> &amp; KYC</h2>
+        <div class="table-scroll">
+          <table class="luxe-table">
+            <thead>
+              <tr>
+                <th>Paddle ID</th>
+                <th>Collector / Mandate</th>
+                <th>Tier</th>
+                <th>Credit Limit</th>
+                <th>KYC Status</th>
+                <th>Toggle</th>
+              </tr>
+            </thead>
+            <tbody id="adminBiddersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 / 06: Professional Asset Valuation Management -->
+    <section id="adminSecValuations" aria-labelledby="adminValsTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">05 · Appraisal Queue</span>
+          <span class="chapter-index">SECTION 05 / 06</span>
+        </div>
+        <h2 id="adminValsTitle" class="display-md mb-2">Valuation <span class="serif-italic">Requests</span> &amp; Dossiers</h2>
+        <div class="table-scroll">
+          <table class="luxe-table">
+            <thead>
+              <tr>
+                <th>Dossier ID</th>
+                <th>Asset &amp; Owner</th>
+                <th>Assigned Specialist</th>
+                <th>Appraised Estimate</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminValuationsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 / 06: Bidding Activities, Scheduling & Transaction Records -->
+    <section id="adminSecActivity" aria-labelledby="adminAuditTitle">
+      <div class="container">
+        <div class="section-chapter">
+          <span class="eyebrow">06 · Audit &amp; Scheduling</span>
+          <span class="chapter-index">SECTION 06 / 06</span>
+        </div>
+        <h2 id="adminAuditTitle" class="display-md mb-2">Simulated Bid <span class="serif-italic">Audit</span> &amp; Saleroom Calendar</h2>
+
+        <div class="grid-2">
+          <div class="table-scroll">
+            <table class="luxe-table" style="min-width:520px;">
+              <thead>
+                <tr>
+                  <th>Lot</th>
+                  <th>Title</th>
+                  <th>Bidder</th>
+                  <th>Bid</th>
+                  <th>State</th>
+                </tr>
+              </thead>
+              <tbody id="adminActivityTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table class="luxe-table" style="min-width:520px;">
+              <thead>
+                <tr>
+                  <th>Sale Title</th>
+                  <th>City</th>
+                  <th>Schedule</th>
+                  <th>Lots</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminScheduleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create / Edit Lot CRUD Modal -->
+  <div id="adminLotModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-dialog">
+      <div class="flex-between mb-2">
+        <h2 id="adminModalTitle" class="display-md">Catalogue New Auction Lot</h2>
+        <button type="button" id="adminModalClose" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="adminLotForm" style="display:grid;gap:1rem;">
+        <input type="hidden" id="modalLotId">
+        <div class="field-group">
+          <label class="field-label" for="modalLotTitle">Asset Title</label>
+          <input id="modalLotTitle" type="text" class="field-control" required>
+        </div>
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="modalLotCategory">Discipline</label>
+            <select id="modalLotCategory" class="field-control">
+              <option>Fine Art</option>
+              <option>Luxury Estates</option>
+              <option>Haute Horlogerie &amp; Jewellery</option>
+              <option>Rare Antiques</option>
+              <option>Collectible Motorcars</option>
+              <option>Rare Collectibles</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="modalLotStatus">Status</label>
+            <select id="modalLotStatus" class="field-control">
+              <option>Live</option>
+              <option>Upcoming</option>
+              <option>Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field-group">
+            <label class="field-label" for="modalLotBid">Current Bid (USD)</label>
+            <input id="modalLotBid" type="number" class="field-control num-mono" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="modalLotEstHigh">High Estimate (USD)</label>
+            <input id="modalLotEstHigh" type="number" class="field-control num-mono" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="modalLotSaleroom">Saleroom</label>
+            <input id="modalLotSaleroom" type="text" class="field-control" value="Geneva">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Lot to Catalog</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/3d-stage.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

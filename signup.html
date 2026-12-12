@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collector Account Signup — Membership Creation | BidVault</title>
+  <meta name="description" content="Create your BidVault collector profile with live contact verification simulation, passphrase entropy meter, and immediate digital vault onboarding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/3d-gallery.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="signup">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="mainContent">
+    <!-- SECTION 1 / 06: Premium Bidder Account Creation -->
+    <section class="page-hero-editorial" aria-labelledby="signupHeroTitle">
+      <div class="container">
+        <div class="breadcrumb-line"><a href="index.html">Saleroom</a> / <span>Collector Signup</span></div>
+        <div class="page-hero-grid">
+          <div>
+            <span class="eyebrow">01 · Digital Collector Membership</span>
+            <h1 id="signupHeroTitle" class="display-hero mt-2">
+              Establish Your <span class="serif-italic">Collector</span> Identity
+            </h1>
+            <p class="lead-copy mt-2">
+              Open a personalized BidVault membership to synchronize private watchlists, preserve appraisal histories, and participate in simulated live bidding rooms.
+            </p>
+          </div>
+          <div class="art-frame aspect-landscape luxe-card" data-tilt>
+            <img src="assets/images/galleries/gallery_borghese.jpg" alt="Classical portico gates of Villa Borghese gardens Rome">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 / 06: Personal & Professional Information -->
+    <section aria-labelledby="signupInfoTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">02 · Collector Profile</span>
+          <span class="chapter-index">SECTION 02 / 06</span>
+        </div>
+        <div class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1.15rem;">
+          <h2 id="signupInfoTitle" class="display-md">Personal &amp; <span class="serif-italic">Professional</span> Profile</h2>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="signupFullName">Full Name</label>
+              <input id="signupFullName" form="signupForm" type="text" class="field-control" placeholder="e.g. Sebastian Sterling" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="signupAffiliation">Collection / Family Office (Optional)</label>
+              <input id="signupAffiliation" form="signupForm" type="text" class="field-control" placeholder="e.g. Sterling Heritage Trust">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="signupInterest">Primary Collecting Interest</label>
+            <select id="signupInterest" form="signupForm" class="field-control">
+              <option>Haute Horlogerie &amp; High Jewellery</option>
+              <option>Old Masters &amp; Modern Art</option>
+              <option>Architectural Estates</option>
+              <option>Rare Antiques &amp; Motorcars</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 / 06: Contact Verification Interface -->
+    <section aria-labelledby="signupVerifyTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">03 · Two-Step Contact Check</span>
+          <span class="chapter-index">SECTION 03 / 06</span>
+        </div>
+        <div class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1.15rem;">
+          <h2 id="signupVerifyTitle" class="display-md">Contact <span class="serif-italic">Verification</span> Interface</h2>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="signupEmail">Email Address</label>
+              <input id="signupEmail" form="signupForm" type="email" class="field-control" placeholder="collector@domain.example" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="signupVerifyCode">Demo Security Code</label>
+              <div class="flex-wrap-gap">
+                <input id="signupVerifyCode" form="signupForm" type="text" class="field-control num-mono" placeholder="6-digit code" style="flex:1;">
+                <button type="button" id="signupSendCodeBtn" class="btn btn-outline btn-sm">Generate Code</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 / 06: Password Strength Indicator -->
+    <section aria-labelledby="signupSecurityTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">04 · Vault Key Strength</span>
+          <span class="chapter-index">SECTION 04 / 06</span>
+        </div>
+        <div class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1.15rem;">
+          <h2 id="signupSecurityTitle" class="display-md">Passphrase &amp; <span class="serif-italic">Strength</span> Meter</h2>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="signupPassword">Create Passphrase</label>
+              <div class="input-with-action">
+                <input id="signupPassword" form="signupForm" type="password" class="field-control" placeholder="Use upper, number &amp; symbol" required>
+                <button type="button" id="signupPassToggle" class="input-action-btn" aria-label="Show password">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="signupConfirm">Confirm Passphrase</label>
+              <input id="signupConfirm" form="signupForm" type="password" class="field-control" placeholder="Re-enter passphrase" required>
+            </div>
+          </div>
+          <div class="password-meter"><div id="passwordMeterFill" class="password-meter-fill"></div></div>
+          <div class="flex-between">
+            <span id="passwordStrengthLabel" class="muted-copy">Awaiting passphrase</span>
+            <div class="flex-wrap-gap" style="font-size:0.78rem;">
+              <span data-pw-rule="len">8+ chars</span>
+              <span data-pw-rule="upper">Uppercase</span>
+              <span data-pw-rule="num">Number</span>
+              <span data-pw-rule="sym">Symbol</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 / 06: Terms Acceptance & Validation -->
+    <section aria-labelledby="signupTermsTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">05 · Charter Acceptance</span>
+          <span class="chapter-index">SECTION 05 / 06</span>
+        </div>
+        <form id="signupForm" class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1rem;" novalidate>
+          <h2 id="signupTermsTitle" class="display-md">Terms <span class="serif-italic">Acceptance</span> &amp; Activation</h2>
+          <label style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
+            <input id="signupTerms" type="checkbox" style="margin-top:4px;accent-color:var(--gold);" required>
+            <span>I accept BidVault's Privacy Charter, Collector Terms, and acknowledge that account activity operates strictly as a client-side demonstration.</span>
+          </label>
+          <div class="flex-wrap-gap">
+            <button type="submit" class="btn btn-primary" data-magnetic>Create Collector Vault</button>
+            <a href="login.html" class="btn btn-outline">Already Registered? Sign In</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 6 / 06: Successful Registration Feedback -->
+    <section aria-labelledby="signupResultTitle">
+      <div class="container-narrow">
+        <div class="section-chapter">
+          <span class="eyebrow">06 · Digital Membership Issuance</span>
+          <span class="chapter-index">SECTION 06 / 06</span>
+        </div>
+        <h2 id="signupResultTitle" class="display-md mb-2">Membership <span class="serif-italic">Confirmation</span></h2>
+        <div id="signupResultCard" aria-live="polite">
+          <div class="glass-panel" style="padding:2rem;">
+            <p class="muted-copy">Upon validation, your personalized BidVault digital collector credential appears here with immediate access to your User Dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/3d-stage.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
