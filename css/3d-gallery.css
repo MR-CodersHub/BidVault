@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BidVault — 3D Circular Spotlight Portal, Orbital Rings & Architectural Depth
+   BidVault — 3D Circular Spotlight Portal, Orbital Rings & Constellations
    ========================================================================== */
 
 .hero-3d-section {
@@ -23,6 +23,17 @@
   opacity: 0.72;
 }
 
+/* Signature Geometric Constellation SVG Layer (Matching Reference Lines + Star Dots) */
+.hero-constellation-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+}
+
 .hero-layout {
   position: relative;
   z-index: 3;
@@ -39,15 +50,8 @@
   }
 }
 
-.hero-copy {
-  position: relative;
-  z-index: 4;
-}
-
-.hero-title {
-  margin-top: 1.35rem;
-  margin-bottom: 1.4rem;
-}
+.hero-copy { position: relative; z-index: 4; }
+.hero-title { margin-top: 1.35rem; margin-bottom: 1.4rem; }
 
 .hero-actions {
   display: flex;
@@ -56,12 +60,40 @@
   margin-top: 2.2rem;
 }
 
+/* Bottom-left Circular Utility Links (Reference Motif) */
+.hero-quick-circles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.85rem;
+}
+
+.quick-circle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(222, 193, 142, 0.38);
+  background: rgba(255, 255, 255, 0.04);
+  display: grid;
+  place-items: center;
+  color: #dec18e;
+  font-size: 0.85rem;
+  transition: transform var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.quick-circle-btn:hover {
+  transform: translateY(-2px);
+  border-color: #f0dbb4;
+  background: rgba(222, 193, 142, 0.16);
+  color: #f5f4f0;
+}
+
 .hero-telemetry {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-top: 3rem;
-  padding-top: 2rem;
+  margin-top: 2.25rem;
+  padding-top: 1.85rem;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -74,19 +106,19 @@
 }
 
 .telemetry-label {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--hero-muted);
   margin-top: 0.4rem;
 }
 
 /* ==========================================================================
-   3D Orbital Gallery Viewport (Matching Reference Circular Portal + Nodes)
+   3D Orbital Gallery Viewport (Clean Reference Circular Portal + Halo + Nodes)
    ========================================================================== */
 .gallery-3d-viewport {
   position: relative;
-  height: clamp(440px, 55vw, 600px);
+  height: clamp(410px, 50vw, 530px);
   perspective: 1400px;
   display: grid;
   place-items: center;
@@ -106,79 +138,79 @@
 .vault-arch-inner {
   position: absolute;
   left: 50%;
-  top: 48%;
+  top: 50%;
   border-radius: 50%;
   pointer-events: none;
 }
 
 .vault-arch-outer {
-  width: min(90vw, 455px);
-  height: min(90vw, 455px);
-  transform: translate(-50%, -50%) translateZ(-70px);
-  border: 1px solid var(--border-strong);
-  background: radial-gradient(circle at 50% 45%, rgba(222, 193, 142, 0.16), transparent 64%);
-  animation: slowOrbit 42s linear infinite;
+  width: min(88vw, 450px);
+  height: min(88vw, 450px);
+  transform: translate(-50%, -50%) translateZ(-65px);
+  border: 1px solid rgba(222, 193, 142, 0.42);
+  background: radial-gradient(circle at 50% 45%, rgba(222, 193, 142, 0.2), transparent 64%);
+  animation: slowOrbit 44s linear infinite;
 }
 
-/* Tiny glowing celestial orbital dots on outer ring */
 .vault-arch-outer::before,
 .vault-arch-outer::after {
   content: "";
   position: absolute;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--gold-bright);
-  box-shadow: 0 0 12px var(--gold-bright);
+  background: #f5e5c7;
+  box-shadow: 0 0 14px #f5e5c7, 0 0 28px rgba(222, 193, 142, 0.78);
 }
 
 .vault-arch-outer::before { top: 14%; left: 12%; }
 .vault-arch-outer::after { bottom: 16%; right: 10%; }
 
 .vault-arch-inner {
-  width: min(76vw, 375px);
-  height: min(76vw, 375px);
+  width: min(74vw, 376px);
+  height: min(74vw, 376px);
   transform: translate(-50%, -50%) translateZ(-30px);
-  border: 22px solid var(--ring-track);
-  box-shadow: inset 0 0 42px rgba(222, 193, 142, 0.1);
+  border: 24px solid rgba(255, 255, 255, 0.048);
+  box-shadow: inset 0 0 48px rgba(222, 193, 142, 0.18);
 }
 
 @keyframes slowOrbit {
-  from { transform: translate(-50%, -50%) translateZ(-70px) rotate(0deg); }
-  to { transform: translate(-50%, -50%) translateZ(-70px) rotate(360deg); }
+  from { transform: translate(-50%, -50%) translateZ(-65px) rotate(0deg); }
+  to { transform: translate(-50%, -50%) translateZ(-65px) rotate(360deg); }
 }
 
 .vault-marble-floor {
   position: absolute;
   left: 50%;
-  bottom: 3%;
-  width: min(88%, 420px);
-  height: 110px;
+  bottom: 4%;
+  width: min(80%, 380px);
+  height: 92px;
   transform: translateX(-50%) rotateX(75deg) translateZ(-28px);
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(222, 193, 142, 0.24) 0%, transparent 72%);
-  border: 1px solid var(--border-subtle);
+  background: radial-gradient(circle at center, rgba(222, 193, 142, 0.26) 0%, transparent 72%);
+  border: 1px solid rgba(222, 193, 142, 0.2);
   pointer-events: none;
 }
 
-/* Circular 3D Hero Showcase Medallion */
+/* True Clean Circular Spotlight Portal (No Clunky Square Box Attached) */
 .vault-pedestal-wrap {
   position: absolute;
   left: 50%;
-  top: 48%;
-  width: min(70vw, 326px);
+  top: 50%;
+  width: min(68vw, 326px);
   transform: translate(-50%, -50%) translateZ(42px);
   transform-style: preserve-3d;
 }
 
 .vault-showcase-card {
   position: relative;
-  border-radius: 50% 50% 24px 24px / 44% 44% 24px 24px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-glass-strong);
-  padding: 0.7rem;
-  box-shadow: var(--shadow-ambient), var(--shadow-gold-glow);
+  border-radius: 50%;
+  border: 2px solid rgba(222, 193, 142, 0.56);
+  background: radial-gradient(circle at 50% 42%, rgba(222, 193, 142, 0.26), #23201c 74%);
+  padding: 0;
+  box-shadow: var(--shadow-ambient), 0 0 56px rgba(222, 193, 142, 0.24);
   transform-style: preserve-3d;
+  overflow: hidden;
 }
 
 .vault-showcase-media {
@@ -186,8 +218,6 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 42%, rgba(222, 193, 142, 0.22), var(--bg-surface) 74%);
-  border: 1px solid var(--border-subtle);
 }
 
 .vault-showcase-media img {
@@ -197,84 +227,66 @@
   transition: opacity 420ms ease, transform 900ms var(--ease-luxury);
 }
 
-.vault-showcase-caption {
-  padding: 0.9rem 0.65rem 0.4rem;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.vault-lot-name {
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--text-primary);
-}
-
-.vault-lot-bid {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--gold-bright);
-  white-space: nowrap;
-}
-
-/* Floating 3D Constellation Badges */
+/* Minimalist Floating Plaque & Coin Along Circular Rim */
 .floating-token {
   position: absolute;
   transform-style: preserve-3d;
-  border-radius: var(--radius-md);
-  background: var(--bg-glass-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(24, 22, 19, 0.92);
   backdrop-filter: blur(18px);
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(222, 193, 142, 0.48);
   box-shadow: var(--shadow-ambient);
-  padding: 0.8rem 1.05rem;
+  color: #f7f5f0;
+  padding: 0.65rem 1.2rem;
   pointer-events: auto;
   animation: floatGentle 6.5s ease-in-out infinite;
 }
 
-.floating-token--top-left {
-  top: 7%;
-  left: 1%;
-  transform: translateZ(95px);
-  max-width: 210px;
-}
-
-.floating-token--right {
-  top: 28%;
-  right: 0;
-  transform: translateZ(120px);
-  max-width: 210px;
-  animation-delay: -2.1s;
-}
-
 .floating-token--coin {
-  bottom: 12%;
-  left: 4%;
-  width: 72px;
-  height: 72px;
+  bottom: 14%;
+  left: 8%;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   padding: 0;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 32% 28%, #f1dec0, #dec18e 58%, #9c7a49 100%);
-  color: #1c1a17;
+  background: radial-gradient(circle at 32% 28%, #f5e5c7, #dec18e 58%, #9b7a45 100%);
+  color: #161411;
   border: 2px solid #f7ebd4;
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42), inset 0 0 12px rgba(255, 255, 255, 0.45);
-  transform: translateZ(135px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.5);
+  transform: translateZ(120px);
   animation: coinOrbit 8.5s ease-in-out infinite;
 }
 
-.floating-token--bottom-right {
-  bottom: 7%;
+.floating-token--plaque {
+  bottom: 10%;
   right: 4%;
-  border-radius: var(--radius-pill);
-  transform: translateZ(85px);
+  transform: translateZ(95px);
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  animation-delay: -3.8s;
+  gap: 0.95rem;
+  animation-delay: -2.4s;
+}
+
+.vault-lot-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #f7f5f0;
+  max-width: 19ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vault-lot-bid {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f2dfb9;
+  white-space: nowrap;
 }
 
 @keyframes floatGentle {
@@ -296,34 +308,31 @@
   gap: 0.85rem;
   margin-top: 1.5rem;
   padding: 0.75rem 1.15rem;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(222, 193, 142, 0.28);
   border-radius: var(--radius-pill);
-  background: var(--bg-glass);
+  background: rgba(24, 22, 19, 0.78);
   backdrop-filter: blur(16px);
 }
 
-.stage-dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
+.stage-dots { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
 .stage-dot-btn {
-  padding: 0.38rem 0.85rem;
+  padding: 0.38rem 0.9rem;
   font-size: 0.72rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(222, 193, 142, 0.3);
   border-radius: var(--radius-pill);
-  color: var(--text-secondary);
+  color: #e6dfd3;
   transition: all var(--dur-fast) ease;
 }
 
 .stage-dot-btn.is-active,
 .stage-dot-btn:hover {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--text-inverse);
+  border-color: #ebd4ad;
+  background: var(--pill-gold-bg);
+  color: var(--pill-gold-ink);
 }
 
 /* ==========================================================================
@@ -355,32 +364,27 @@
   inset: 0;
   border-radius: var(--radius-bevel);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
+  border: 1px solid rgba(222, 193, 142, 0.55);
+  background: #23201c;
   box-shadow: var(--shadow-ambient);
   backface-visibility: hidden;
 }
 
-.prism-face img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.prism-face img { width: 100%; height: 100%; object-fit: cover; }
 
 .prism-face-caption {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
   padding: 1.35rem 1.25rem;
-  background: linear-gradient(180deg, transparent, rgba(22, 21, 19, 0.92) 68%);
-  color: #f4f2ed;
+  background: linear-gradient(180deg, transparent, rgba(18, 17, 15, 0.94) 68%);
+  color: #f5f4f0;
+  --accent-ink: #dec18e;
+  --text-primary: #f5f4f0;
 }
 
 /* 3D Asset Detail Inspector with Zoom Loupe */
-.inspector-3d-wrap {
-  position: relative;
-  perspective: 1300px;
-}
+.inspector-3d-wrap { position: relative; perspective: 1300px; }
 
 .inspector-3d-frame {
   position: relative;
@@ -432,36 +436,20 @@
 .inspector-thumb.is-active,
 .inspector-thumb:hover {
   opacity: 1;
-  border-color: var(--gold);
+  border-color: var(--accent-ink);
   transform: translateY(-2px);
 }
 
-.inspector-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.inspector-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 767px) {
-  .floating-token--top-left,
-  .floating-token--right,
-  .floating-token--bottom-right {
-    display: none;
-  }
-  .floating-token--coin {
-    width: 56px;
-    height: 56px;
-    bottom: 6%;
-    left: 4%;
-  }
-  .gallery-3d-viewport { height: 420px; }
-  .vault-pedestal-wrap { width: min(78vw, 290px); }
+  .floating-token--plaque { padding: 0.5rem 0.9rem; right: 2%; bottom: 6%; }
+  .floating-token--coin { width: 52px; height: 52px; bottom: 8%; left: 3%; }
+  .gallery-3d-viewport { height: 390px; }
+  .vault-pedestal-wrap { width: min(72vw, 275px); }
   .hero-telemetry { gap: 0.75rem; }
 }
 
 @media (max-width: 420px) {
-  .hero-telemetry {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-  }
+  .hero-telemetry { grid-template-columns: 1fr; gap: 0.9rem; }
 }

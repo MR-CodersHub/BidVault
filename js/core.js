@@ -3,8 +3,38 @@
    ========================================================================== */
 
 (function (global) {
+  function renderCrest(uid, size = 40) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bvGold-${uid}" x1="12%" y1="8%" x2="88%" y2="92%">
+          <stop offset="0%" stop-color="#F6E8CC"/>
+          <stop offset="50%" stop-color="#DEC18E"/>
+          <stop offset="100%" stop-color="#A88956"/>
+        </linearGradient>
+        <radialGradient id="bvBg-${uid}" cx="42%" cy="34%" r="74%">
+          <stop offset="0%" stop-color="#332E28"/>
+          <stop offset="60%" stop-color="#1A1714"/>
+          <stop offset="100%" stop-color="#0D0C0A"/>
+        </radialGradient>
+      </defs>
+      <circle cx="32" cy="32" r="29.5" fill="url(#bvBg-${uid})" stroke="url(#bvGold-${uid})" stroke-width="2.2"/>
+      <circle cx="32" cy="32" r="24" fill="none" stroke="url(#bvGold-${uid})" stroke-width="0.9" stroke-opacity="0.45"/>
+      <circle cx="32" cy="8" r="1.6" fill="#F6E8CC"/>
+      <circle cx="32" cy="56" r="1.6" fill="#F6E8CC"/>
+      <polygon points="27,13.5 37,13.5 40.5,18.2 32,25.5 23.5,18.2" fill="url(#bvGold-${uid})"/>
+      <path d="M23.5 18.2 H40.5 M27 13.5 L29.2 18.2 L32 25.5 L34.8 18.2 L37 13.5" stroke="#1A1714" stroke-width="1" stroke-linejoin="round" fill="none" opacity="0.7"/>
+      <g transform="translate(29.5, 34.5) rotate(-38)">
+        <rect x="-8" y="-4" width="16" height="8" rx="1.8" fill="url(#bvGold-${uid})"/>
+        <rect x="-10.2" y="-5" width="2.8" height="10" rx="1.1" fill="#F6E8CC"/>
+        <rect x="7.4" y="-5" width="2.8" height="10" rx="1.1" fill="#F6E8CC"/>
+        <rect x="-1.7" y="4" width="3.4" height="14.2" rx="1.7" fill="url(#bvGold-${uid})"/>
+      </g>
+      <rect x="17" y="44.8" width="15.5" height="2.8" rx="1.4" fill="url(#bvGold-${uid})"/>
+      <rect x="14.8" y="47.8" width="20" height="2.2" rx="1.1" fill="#A88956"/>
+    </svg>`;
+  }
+
   const ICONS = {
-    crest: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2L4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z"/><path d="M9 12l3-4 3 4-3 4-3-4z"/></svg>`,
     sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`,
     moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`,
     menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h12"/></svg>`,
@@ -42,9 +72,9 @@
     header.innerHTML = `
       <div class="header-inner">
         <a href="index.html" class="brand-mark" aria-label="BidVault Home">
-          <span class="brand-crest">${ICONS.crest}</span>
+          <span class="brand-crest">${renderCrest("header", 42)}</span>
           <span class="brand-wordmark">
-            <span class="brand-name">BidVault</span>
+            <span class="brand-name">Bid<span class="brand-name-accent">Vault</span></span>
             <span class="brand-sub">Geneva · London · New York</span>
           </span>
         </a>
@@ -111,7 +141,13 @@
         ${ICONS.close}
       </button>
       <div>
-        <span class="eyebrow">Private Saleroom Directory</span>
+        <a href="index.html" class="brand-mark mb-2" aria-label="BidVault Home">
+          <span class="brand-crest">${renderCrest("drawer", 42)}</span>
+          <span class="brand-wordmark">
+            <span class="brand-name">Bid<span class="brand-name-accent">Vault</span></span>
+            <span class="brand-sub">Private Saleroom Directory</span>
+          </span>
+        </a>
         <nav class="mobile-nav-list mt-2">
           ${mobileLinks
             .map(
@@ -166,10 +202,10 @@
         <div class="footer-grid">
           <div>
             <a href="index.html" class="brand-mark">
-              <span class="brand-crest">${ICONS.crest}</span>
+              <span class="brand-crest brand-crest--lg">${renderCrest("footer", 48)}</span>
               <span class="brand-wordmark">
-                <span class="brand-name">BidVault</span>
-                <span class="brand-sub">Auction & Valuation House</span>
+                <span class="brand-name">Bid<span class="brand-name-accent">Vault</span></span>
+                <span class="brand-sub">Auction &amp; Valuation House</span>
               </span>
             </a>
             <p class="muted-copy mt-2" style="max-width: 34ch;">
@@ -289,6 +325,15 @@
 
   function initStickyHeaderAndBackToTop() {
     const header = document.getElementById("siteHeader");
+    let progress = document.getElementById("scrollProgressBar");
+    if (!progress) {
+      progress = document.createElement("div");
+      progress.id = "scrollProgressBar";
+      progress.className = "scroll-progress-bar";
+      progress.setAttribute("aria-hidden", "true");
+      document.body.appendChild(progress);
+    }
+
     let btt = document.getElementById("backToTopBtn");
     if (!btt) {
       btt = document.createElement("button");
@@ -303,6 +348,8 @@
       const y = window.scrollY;
       header?.classList.toggle("is-scrolled", y > 28);
       btt.classList.toggle("is-visible", y > 420);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progress.style.width = Math.min(100, (y / maxScroll) * 100).toFixed(1) + "%";
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -440,6 +487,14 @@
         card.style.transform = "";
       });
     });
+
+    document.addEventListener("mousemove", (e) => {
+      const card = e.target.closest(".luxe-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--foil-x", `${e.clientX - r.left}px`);
+      card.style.setProperty("--foil-y", `${e.clientY - r.top}px`);
+    });
   }
 
   function initAccordions() {
@@ -557,12 +612,40 @@
     });
   }
 
+  function initHeroConstellations() {
+    const firstSec = document.querySelector("main > section:first-of-type");
+    if (!firstSec || firstSec.querySelector(".hero-constellation-svg")) return;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "hero-constellation-svg");
+    svg.setAttribute("viewBox", "0 0 1440 760");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = `
+      <g stroke="rgba(222,193,142,0.22)" stroke-width="1">
+        <path d="M90 610 L260 660 L410 540" />
+        <path d="M960 110 L1140 80 L1320 205 L1360 400" />
+        <circle cx="1100" cy="370" r="265" stroke-dasharray="3 8" opacity="0.5" />
+      </g>
+      <g fill="#f2dfb9">
+        <circle cx="90" cy="610" r="2.8" />
+        <circle cx="260" cy="660" r="2.2" />
+        <circle cx="410" cy="540" r="3.2" />
+        <circle cx="960" cy="110" r="2.4" />
+        <circle cx="1140" cy="80" r="3.2" />
+        <circle cx="1320" cy="205" r="2.8" />
+        <circle cx="1360" cy="400" r="2.2" />
+      </g>
+    `;
+    firstSec.insertBefore(svg, firstSec.firstChild);
+  }
+
   function boot() {
     global.BidVaultState.init();
     renderHeader();
     renderFooter();
     initStickyHeaderAndBackToTop();
     initSectionDotRail();
+    initHeroConstellations();
     initPageTransitions();
     initRevealAndCounters();
     initMagneticAndTilt();

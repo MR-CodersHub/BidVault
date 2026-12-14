@@ -280,9 +280,10 @@
     const pts = seriesMap[seriesKey] || seriesMap.all;
 
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const gridColor = isLight ? "rgba(38,37,35,0.09)" : "rgba(222,193,142,0.12)";
-    const textColor = isLight ? "#53504b" : "#c4bfb5";
-    const lineColor = isLight ? "#a68550" : "#dec18e";
+    const useDarkCanvasPalette = !isLight || Boolean(canvas.closest("main > section:first-of-type"));
+    const gridColor = useDarkCanvasPalette ? "rgba(222,193,142,0.14)" : "rgba(49,49,51,0.09)";
+    const textColor = useDarkCanvasPalette ? "#d4d3cf" : "#535356";
+    const lineColor = useDarkCanvasPalette ? "#dec18e" : "#8d7b59";
 
     ctx.clearRect(0, 0, w, h);
     const padL = 48;
@@ -314,7 +315,7 @@
     }));
 
     const grad = ctx.createLinearGradient(0, padT, 0, h - padB);
-    grad.addColorStop(0, isLight ? "rgba(166,133,80,0.26)" : "rgba(222,193,142,0.28)");
+    grad.addColorStop(0, useDarkCanvasPalette ? "rgba(222,193,142,0.28)" : "rgba(177,163,130,0.28)");
     grad.addColorStop(1, "rgba(222,193,142,0)");
 
     ctx.beginPath();
@@ -572,7 +573,7 @@
                   <span class="muted-copy">${new Date(b.timestamp).toLocaleString()} · Simulated Entry</span>
                 </div>
                 <div style="text-align:right;">
-                  <span class="num-mono" style="color:var(--gold-bright);font-weight:600;">${fmt(b.amount)}</span>
+                  <span class="num-mono" style="color:var(--accent-ink);font-weight:600;">${fmt(b.amount)}</span>
                   <span class="muted-copy" style="display:block;font-size:0.72rem;">${escapeHtml(b.status)}</span>
                 </div>
               </div>`
@@ -961,7 +962,7 @@
                 (b) => `
               <tr>
                 <td><strong style="color:var(--text-primary);">${escapeHtml(b.lotTitle)}</strong><br><span class="num-mono muted-copy">${escapeHtml(b.lotCode)}</span></td>
-                <td class="num-mono" style="color:var(--gold-bright);">${fmt(b.amount)}</td>
+                <td class="num-mono" style="color:var(--accent-ink);font-weight:600;">${fmt(b.amount)}</td>
                 <td><span class="badge ${b.status.startsWith("Leading") ? "badge-completed" : "badge-live"}">${escapeHtml(b.status)}</span></td>
                 <td><a href="auction-detail.html?lot=${encodeURIComponent(b.lotId)}" class="btn btn-outline btn-sm">Open Lot</a></td>
               </tr>`
@@ -987,7 +988,7 @@
               <td class="num-mono">${escapeHtml(t.id)}</td>
               <td><strong style="color:var(--text-primary);">${escapeHtml(t.lotTitle)}</strong></td>
               <td class="num-mono">${fmt(t.hammerPrice)}</td>
-              <td class="num-mono" style="color:var(--gold-bright);">${fmt(t.total)}</td>
+              <td class="num-mono" style="color:var(--accent-ink);font-weight:600;">${fmt(t.total)}</td>
               <td><span class="badge badge-sim">${escapeHtml(t.status)}</span></td>
               <td><button type="button" class="btn btn-outline btn-sm" data-invoice-id="${escapeHtml(t.id)}">Dossier</button></td>
             </tr>`
@@ -1086,9 +1087,10 @@
     const maxVal = Math.max(...totals, 1000000);
 
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const textColor = isLight ? "#53504b" : "#c4bfb5";
-    const barGold = isLight ? "#a68550" : "#dec18e";
-    const barBurg = isLight ? "#7f6237" : "#9e7e50";
+    const useDarkCanvasPalette = !isLight || Boolean(canvas.closest("main > section:first-of-type"));
+    const textColor = useDarkCanvasPalette ? "#d4d3cf" : "#535356";
+    const barGold = useDarkCanvasPalette ? "#dec18e" : "#8d7b59";
+    const barBurg = useDarkCanvasPalette ? "#9b8560" : "#b1a382";
 
     ctx.clearRect(0, 0, w, h);
     const padX = 36;
@@ -1161,7 +1163,7 @@
             <tr>
               <td class="num-mono">${escapeHtml(l.lotCode)}</td>
               <td><strong style="color:var(--text-primary);">${escapeHtml(l.title)}</strong><br><span class="muted-copy">${escapeHtml(l.category)}</span></td>
-              <td class="num-mono" style="color:var(--gold-bright);">${fmt(l.currentBid)}</td>
+              <td class="num-mono" style="color:var(--accent-ink);font-weight:600;">${fmt(l.currentBid)}</td>
               <td><span class="badge ${l.status === "Live" ? "badge-live" : l.status === "Completed" ? "badge-completed" : "badge-upcoming"}">${escapeHtml(l.status)}</span></td>
               <td>
                 <div class="flex-wrap-gap">
@@ -1224,7 +1226,7 @@
               <td class="num-mono">${escapeHtml(b.lotCode)}</td>
               <td>${escapeHtml(b.lotTitle)}</td>
               <td>${escapeHtml(b.bidderName)} (${escapeHtml(b.paddleId)})</td>
-              <td class="num-mono" style="color:var(--gold-bright);">${fmt(b.amount)}</td>
+              <td class="num-mono" style="color:var(--accent-ink);font-weight:600;">${fmt(b.amount)}</td>
               <td><span class="badge badge-sim">${escapeHtml(b.status)}</span></td>
             </tr>`
           )

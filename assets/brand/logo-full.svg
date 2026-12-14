@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" role="img" aria-label="BidVault Auction House &amp; Asset Valuation Logo">
+  <defs>
+    <linearGradient id="bvFullGold" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#F6E8CC"/>
+      <stop offset="50%" stop-color="#DEC18E"/>
+      <stop offset="100%" stop-color="#A88956"/>
+    </linearGradient>
+    <radialGradient id="bvFullBg" cx="42%" cy="34%" r="74%">
+      <stop offset="0%" stop-color="#332E28"/>
+      <stop offset="60%" stop-color="#1A1714"/>
+      <stop offset="100%" stop-color="#0D0C0A"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <circle cx="32" cy="32" r="28" fill="url(#bvFullBg)" stroke="url(#bvFullGold)" stroke-width="2"/>
+    <circle cx="32" cy="32" r="22.5" fill="none" stroke="url(#bvFullGold)" stroke-width="0.85" stroke-opacity="0.45"/>
+    <circle cx="32" cy="9.5" r="1.5" fill="#F6E8CC"/>
+    <circle cx="32" cy="54.5" r="1.5" fill="#F6E8CC"/>
+
+    <polygon points="27,14 37,14 40.2,18.4 32,25.2 23.8,18.4" fill="url(#bvFullGold)"/>
+    <path d="M23.8 18.4 H40.2 M27 14 L29.2 18.4 L32 25.2 L34.8 18.4 L37 14" stroke="#1A1714" stroke-width="0.95" stroke-linejoin="round" fill="none" opacity="0.7"/>
+
+    <g transform="translate(29.5, 34.5) rotate(-38) scale(0.94)">
+      <rect x="-8" y="-4" width="16" height="8" rx="1.8" fill="url(#bvFullGold)"/>
+      <rect x="-10.2" y="-5" width="2.8" height="10" rx="1.1" fill="#F6E8CC"/>
+      <rect x="7.4" y="-5" width="2.8" height="10" rx="1.1" fill="#F6E8CC"/>
+      <rect x="-1.7" y="4" width="3.4" height="14.2" rx="1.7" fill="url(#bvFullGold)"/>
+    </g>
+
+    <rect x="17.5" y="44.2" width="15" height="2.7" rx="1.35" fill="url(#bvFullGold)"/>
+    <rect x="15.2" y="47.2" width="19.5" height="2.1" rx="1.05" fill="#A88956"/>
+  </g>
+  <text x="74" y="34" font-family="'Euclid Flex', 'Plus Jakarta Sans', sans-serif" font-size="25" font-weight="500" letter-spacing="1.2" fill="#F7F5F0">Bid<tspan fill="#DEC18E">Vault</tspan></text>
+  <text x="75" y="49" font-family="'Sofia Pro', 'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="500" letter-spacing="2.4" fill="#BFB4A4">AUCTION &amp; VALUATION</text>
+</svg>

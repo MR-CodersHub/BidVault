@@ -1,0 +1,215 @@
+/* BidVault Local & Fallback Font Declarations: Euclid Flex & Sofia Pro */
+
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-0.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 400;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-1.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 250;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-2.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 250;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-3.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 275;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-4.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 275;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-5.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-6.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 300;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-7.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-8.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 500;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-9.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-10.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 600;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-11.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-12.woff') format('woff');
+}
+@font-face {
+    font-family: 'Euclid Flex';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 700;
+    src: local('Euclid Flex'), url('../assets/fonts/euclid-flex-13.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-0.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 400;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-1.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 250;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-2.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 250;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-3.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 250;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-4.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 250;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-5.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-6.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 300;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-7.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-8.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 500;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-9.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-10.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 600;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-11.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-12.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 700;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-13.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 900;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-14.woff') format('woff');
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 900;
+    src: local('Sofia Pro'), url('../assets/fonts/sofia-pro-15.woff') format('woff');
+}
+
+

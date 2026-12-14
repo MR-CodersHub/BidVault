@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BidVault — International Auction House &amp; Asset Valuation Atelier</title>
   <meta name="description" content="BidVault is an exclusive international auction institution presenting architectural estates, museum-grade fine art, haute horlogerie, rare antiques, and USPAP-aligned asset valuations.">
+    <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/3d-gallery.css">
@@ -21,6 +26,22 @@
     <!-- SECTION 1 / 06: Cinematic 3D Luxury Auction Hero -->
     <section class="hero-3d-section" aria-label="3D Luxury Auction Gallery" data-watermark="BidVault">
       <canvas id="heroParticles" class="gold-particles-canvas" aria-hidden="true"></canvas>
+      <svg class="hero-constellation-svg" viewBox="0 0 1440 820" fill="none" aria-hidden="true">
+        <g stroke="rgba(222,193,142,0.22)" stroke-width="1">
+          <path d="M120 690 L310 740 L480 610 L620 680" />
+          <path d="M890 140 L1080 95 L1260 220 L1320 430" />
+          <circle cx="1060" cy="410" r="310" stroke-dasharray="4 8" opacity="0.55" />
+        </g>
+        <g fill="#f0dbb4">
+          <circle cx="120" cy="690" r="3" />
+          <circle cx="310" cy="740" r="2.5" />
+          <circle cx="480" cy="610" r="3.5" />
+          <circle cx="890" cy="140" r="2.5" />
+          <circle cx="1080" cy="95" r="3.5" />
+          <circle cx="1260" cy="220" r="3" />
+          <circle cx="1320" cy="430" r="2.5" />
+        </g>
+      </svg>
       <div class="container">
         <div class="hero-layout">
           <div class="hero-copy">
@@ -36,6 +57,12 @@
             <div class="hero-actions">
               <a href="auctions.html" class="btn btn-primary" data-magnetic>Enter Live Saleroom</a>
               <a href="valuation.html" class="btn btn-outline" data-magnetic>Request Appraisal</a>
+            </div>
+            <div class="hero-quick-circles" aria-label="Quick Vault Links">
+              <a href="user-dashboard.html" class="quick-circle-btn" title="Private Watchlist &amp; Vault" aria-label="Open Private Watchlist">♥</a>
+              <a href="categories.html" class="quick-circle-btn" title="Explore 6 Asset Disciplines" aria-label="Explore Asset Categories">◈</a>
+              <a href="contact.html" class="quick-circle-btn" title="Speak with a Specialist" aria-label="Contact Specialist Concierge">✦</a>
+              <span class="muted-copy" style="font-size:0.74rem;letter-spacing:0.08em;">Private Client Shortcuts</span>
             </div>
             <div class="hero-telemetry">
               <div>
@@ -53,7 +80,7 @@
             </div>
           </div>
 
-          <!-- Interactive 3D Gallery Pedestal Stage -->
+          <!-- Interactive 3D Circular Gallery Portal Stage (Clean Reference Composition) -->
           <div>
             <div class="gallery-3d-viewport" id="heroGalleryViewport">
               <div class="gallery-3d-stage" id="heroGalleryStage">
@@ -66,38 +93,34 @@
                     <div class="vault-showcase-media">
                       <img id="heroStageImg" src="assets/images/jewellery/jewel_star_india.jpg" alt="423ct Ceylon Sapphire Brooch">
                     </div>
-                    <div class="vault-showcase-caption">
-                      <div>
-                        <span class="muted-copy num-mono" id="heroStageCode" style="font-size:0.7rem;">LOT-101 · Geneva</span>
-                        <h2 class="vault-lot-name" id="heroStageTitle">The Midnight Sovereign Sapphire</h2>
-                      </div>
-                      <div class="vault-lot-bid num-mono" id="heroStageBid">$3,450,000</div>
-                    </div>
                   </div>
                 </div>
 
-                <div class="floating-token floating-token--top-left">
-                  <span class="badge badge-live">Live Simulated Room</span>
-                  <p class="muted-copy mt-1" style="font-size:0.76rem;">USPAP &amp; SSEF Verified Dossier Attached</p>
-                </div>
-
-                <div class="floating-token floating-token--right">
-                  <span class="muted-copy" style="font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;display:block;">Provenance Index</span>
-                  <strong class="num-mono" style="color:var(--gold-bright);font-size:1.15rem;">AA+ Sovereign</strong>
-                </div>
-
                 <div class="floating-token floating-token--coin" aria-hidden="true">
-                  <span style="font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:0.06em;">BV</span>
+                  <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                    <polygon points="27,12 37,12 41,17 32,25 23,17" fill="#171512"/>
+                    <g transform="translate(29.5, 35) rotate(-38)">
+                      <rect x="-8.5" y="-4.2" width="17" height="8.4" rx="1.8" fill="#171512"/>
+                      <rect x="-11" y="-5.2" width="3" height="10.4" rx="1.2" fill="#171512"/>
+                      <rect x="8" y="-5.2" width="3" height="10.4" rx="1.2" fill="#171512"/>
+                      <rect x="-1.8" y="4.2" width="3.6" height="14.5" rx="1.8" fill="#171512"/>
+                    </g>
+                    <rect x="16" y="46.5" width="18" height="3.2" rx="1.6" fill="#171512"/>
+                  </svg>
                 </div>
 
-                <a href="auction-detail.html" id="heroStageLink" class="floating-token floating-token--bottom-right">
-                  <span style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-bright);">Inspect 3D Lot →</span>
+                <a href="auction-detail.html" id="heroStageLink" class="floating-token floating-token--plaque">
+                  <div>
+                    <span class="muted-copy num-mono" id="heroStageCode" style="font-size:0.68rem;display:block;">LOT-101 · Geneva</span>
+                    <div class="vault-lot-name" id="heroStageTitle">The Midnight Sovereign Sapphire</div>
+                  </div>
+                  <div class="vault-lot-bid num-mono" id="heroStageBid">$3,450,000</div>
                 </a>
               </div>
             </div>
 
             <div class="stage-dock" aria-label="Switch 3D Showcase Lot">
-              <span class="muted-copy" style="font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;">Select Pedestal Lot</span>
+              <span class="muted-copy" style="font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;">Pedestal Showcase</span>
               <div class="stage-dots" id="heroStageDock"></div>
             </div>
           </div>
@@ -116,6 +139,7 @@
           <div data-reveal="left">
             <div class="art-frame art-frame--bevel aspect-landscape luxe-card" data-tilt>
               <img src="assets/images/galleries/gallery_sothebys.jpg" alt="Gilded architectural grand gallery exhibition hall" loading="lazy">
+              <span class="frame-swatch-tag">GENEVA · EST. 1924</span>
             </div>
           </div>
           <div data-reveal="right">
@@ -329,9 +353,9 @@
                 <a href="contact.html" class="btn btn-outline" style="color:#f5efe4;border-color:rgba(235,208,148,0.5);">Consult a Specialist</a>
               </div>
             </div>
-            <div class="glass-panel" style="padding:1.75rem;background:rgba(7,13,27,0.72);">
+            <div class="glass-panel" style="padding:1.75rem;">
               <span class="eyebrow">Member Privileges</span>
-              <ul class="mt-2" style="display:grid;gap:0.85rem;color:#e4dac7;">
+              <ul class="mt-2" style="display:grid;gap:0.85rem;color:var(--text-secondary);">
                 <li>✦ Provisional simulated paddle issuance &amp; private watchlist sync</li>
                 <li>✦ Private viewing appointments at all four international vaults</li>
                 <li>✦ Dedicated condition spectroscopy &amp; armored escrow coordination</li>
