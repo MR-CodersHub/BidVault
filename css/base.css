@@ -17,7 +17,7 @@ html {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -29,7 +29,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--dur-med) var(--ease-luxury),
               color var(--dur-med) var(--ease-luxury);
 }
@@ -45,9 +45,9 @@ body::before {
     repeating-linear-gradient(
       90deg,
       transparent 0,
-      transparent calc(20vw - 1px),
-      var(--bg-grid-line) calc(20vw - 1px),
-      var(--bg-grid-line) 20vw
+      transparent calc(20% - 1px),
+      var(--bg-grid-line) calc(20% - 1px),
+      var(--bg-grid-line) 20%
     );
 }
 
@@ -205,8 +205,12 @@ main > section {
 /* Exact Hero Section Variables (Always High-Contrast Dark Charcoal/Obsidian + Atmospheric Stone Veil) */
 main > section:first-of-type {
   position: relative;
-  overflow: hidden;
+  width: 100%;
+  overflow: clip;
+  isolation: isolate;
+  contain: layout paint;
   background: var(--bg-hero);
+  background-color: #151411;
   color: var(--hero-text);
   border-bottom-color: rgba(222, 193, 142, 0.22);
   --text-primary: var(--hero-text);
@@ -237,12 +241,24 @@ main > section:first-of-type::before {
   background-image: url('../assets/images/galleries/gallery_louvre_grand.jpg');
   background-size: cover;
   background-position: center;
-  opacity: 0.085;
-  filter: grayscale(100%) contrast(1.15);
-  mix-blend-mode: luminosity;
+  opacity: 0.095;
+  filter: grayscale(100%) contrast(1.16);
   pointer-events: none;
   z-index: 0;
 }
+
+/* Distinct Museum & Fine-Art Hero Relief Textures Per Page */
+[data-page="about"] main > section:first-of-type::before { background-image: url('../assets/images/galleries/gallery_hermitage.jpg'); }
+[data-page="auctions"] main > section:first-of-type::before { background-image: url('../assets/images/galleries/gallery_apollon.jpg'); }
+[data-page="categories"] main > section:first-of-type::before { background-image: url('../assets/images/fine-art/art_apollo_daphne.jpg'); }
+[data-page="valuation"] main > section:first-of-type::before { background-image: url('../assets/images/fine-art/art_rembrandt_watch.jpg'); }
+[data-page="contact"] main > section:first-of-type::before { background-image: url('../assets/images/galleries/gallery_borghese.jpg'); }
+[data-page="registration"] main > section:first-of-type::before { background-image: url('../assets/images/galleries/gallery_kunsthistorisches.jpg'); }
+[data-page="auction-detail"] main > section:first-of-type::before { background-image: url('../assets/images/galleries/gallery_wallace.jpg'); }
+[data-page="404"] main > section:first-of-type::before { background-image: url('../assets/images/fine-art/art_winged_victory.jpg'); }
+[data-page="maintenance"] main > section:first-of-type::before { background-image: url('../assets/images/fine-art/art_turner_temeraire.jpg'); }
+[data-page="user-dashboard"] main > section:first-of-type::before { background-image: url('../assets/images/galleries/gallery_sothebys.jpg'); }
+[data-page="admin-dashboard"] main > section:first-of-type::before { background-image: url('../assets/images/fine-art/art_canaletto_venice.jpg'); }
 
 /* Alternating Row Backgrounds for Sections 2..6 */
 main > section:nth-of-type(even) {

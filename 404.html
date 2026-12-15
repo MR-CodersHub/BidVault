@@ -24,30 +24,32 @@
 
   <main id="mainContent">
     <!-- SECTION 1 / 06: Luxury Auction-Gallery-Inspired 3D Environment -->
-    <section class="hero-3d-section" style="min-height:76vh;" aria-labelledby="err404EnvTitle" data-watermark="Chamber">
+    <section class="page-hero-editorial" aria-labelledby="err404EnvTitle" data-watermark="Chamber">
       <canvas id="errorParticles" class="gold-particles-canvas" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="hero-layout">
+        <div class="page-hero-grid">
           <div>
-            <span class="eyebrow">01 · Uncatalogued Gallery Chamber</span>
-            <h2 id="err404EnvTitle" class="display-lg mt-2">An Unoccupied Pedestal in the <span class="serif-italic">East Wing</span></h2>
-            <p class="lead-copy mt-1">The catalog folio or private exhibition URL you requested is no longer stationed on this gallery plinth or has moved into sealed archival storage.</p>
+            <span class="eyebrow">Uncatalogued Gallery Chamber</span>
+            <h2 id="err404EnvTitle" class="display-hero mt-2">An Unoccupied Pedestal in the <span class="serif-italic">East Wing</span></h2>
+            <p class="lead-copy mt-2">The catalog folio or private exhibition URL you requested is no longer stationed on this gallery plinth or has moved into sealed archival storage.</p>
+            <div class="hero-actions">
+              <a href="auctions.html" class="btn btn-primary" data-magnetic>Browse Active Lots</a>
+              <a href="index.html" class="btn btn-outline">Return to Saleroom</a>
+            </div>
           </div>
-          <div class="gallery-3d-viewport" style="height:390px;">
-            <div class="gallery-3d-stage">
-              <div class="vault-arch-outer" aria-hidden="true"></div>
-              <div class="vault-arch-inner" aria-hidden="true"></div>
-              <div class="vault-marble-floor" aria-hidden="true"></div>
-              <div class="vault-pedestal-wrap">
-                <div class="vault-showcase-card">
-                  <div class="vault-showcase-media">
-                    <img src="assets/images/galleries/gallery_wallace.jpg" alt="Historic Manchester Square gallery residence entrance">
-                  </div>
-                </div>
+
+          <div class="hero-kinetic-viewport" data-hero-gimbal>
+            <div class="hero-kinetic-stage">
+              <div class="kinetic-halo" aria-hidden="true"></div>
+              <div class="kinetic-orbit" aria-hidden="true"></div>
+              <div class="kinetic-orbit--dashed" aria-hidden="true"></div>
+              <div class="kinetic-card-main">
+                <img src="assets/images/galleries/gallery_wallace.jpg" alt="Historic Manchester Square gallery residence entrance">
+                <div class="kinetic-sheen" aria-hidden="true"></div>
               </div>
-              <div class="floating-token floating-token--plaque">
-                <span class="vault-lot-name">Vault Chamber 404</span>
-                <span class="vault-lot-bid num-mono">UNASSIGNED</span>
+              <div class="kinetic-chip kinetic-chip--bl">
+                <span class="beacon-dot" aria-hidden="true"></span>
+                <span>Vault Chamber 404 · Unassigned</span>
               </div>
             </div>
           </div>

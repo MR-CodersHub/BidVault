@@ -65,47 +65,47 @@
   const HERO_PEDESTAL_ITEMS = [
     {
       code: "LOT-01 · Acoustic Heritage",
-      title: "1908 Imperial Brass-Horn Gramophone",
+      title: "1908 Brass-Horn Gramophone",
       description:
-        "Hand-embossed floral brass morning-glory horn paired with a quarter-sawn mahogany case and original spring-driven governor.",
+        "Hand-embossed floral brass horn paired with a carved mahogany cabinet and original governor.",
       price: "$48,500",
       image: "assets/images/new/music.png",
       alt: "Vintage brass-horn gramophone on mahogany cabinet",
-      scale: 1,
-      offsetY: "0px",
+      scale: 1.12,
+      offsetY: "-6px",
     },
     {
       code: "LOT-02 · Haute Horlogerie",
-      title: "1894 Savoy Engraved Hunter Pocket Watch",
+      title: "1894 Savoy Hunter Pocket Watch",
       description:
-        "Deeply chased bronze-gilt hunter case opening to an ivory Roman numeral dial, scrollwork center, and original fob chain.",
+        "Deeply chased bronze-gilt hunter case with an ivory Roman dial and original fob chain.",
       price: "$125,000",
       image: "assets/images/new/pocket_watch.png",
       alt: "Antique engraved bronze hunter-case pocket watch with chain",
-      scale: 0.96,
-      offsetY: "0px",
+      scale: 1.08,
+      offsetY: "-8px",
     },
     {
       code: "LOT-03 · High Jewellery",
-      title: "14ct Colombian Emerald Filigree Ring",
+      title: "14ct Colombian Emerald Ring",
       description:
-        "Octagonal step-cut Muzo emerald haloed by brilliant-cut diamonds atop an 18k yellow gold botanical openwork gallery.",
+        "Octagonal Muzo emerald haloed by diamonds atop an 18k yellow gold botanical gallery.",
       price: "$680,000",
       image: "assets/images/new/ring.png",
       alt: "18k yellow gold filigree ring set with emerald-cut green emerald and diamonds",
-      scale: 1.38,
+      scale: 1.62,
       offsetY: "2px",
     },
     {
       code: "LOT-04 · Concours Motorcars",
-      title: "1911 Edwardian Brass-Era Tourer",
+      title: "1911 Edwardian Brass Tourer",
       description:
-        "Coachbuilt mahogany and brass-radiator open Phaeton featuring hickory artillery wheels, folding canvas hood, and period headlamps.",
+        "Coachbuilt mahogany open Phaeton featuring brass radiator, hickory wheels, and period lamps.",
       price: "$340,000",
       image: "assets/images/new/vehicle.png",
       alt: "Early 1910s mahogany and brass-radiator open tourer motorcar",
-      scale: 1.05,
-      offsetY: "4px",
+      scale: 1.16,
+      offsetY: "-4px",
     },
   ];
 
@@ -356,16 +356,26 @@
     const count = faces.length;
     if (!count) return;
     const angle = 360 / count;
-    const radius = Math.round(165 / Math.tan(Math.PI / count)) + 45;
+    const radius = Math.round(155 / Math.tan(Math.PI / count)) + 40;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(pointer: fine)").matches;
 
     faces.forEach((face, i) => {
       face.style.transform = `rotateY(${i * angle}deg) translateZ(${radius}px)`;
     });
 
     let currentIdx = 0;
+    let pitchX = 0;
+    let yawOffset = 0;
+    let isPaused = false;
+
+    const applyTransform = () => {
+      carousel.style.transform = `translateZ(-${radius}px) rotateX(${pitchX}deg) rotateY(${-currentIdx * angle + yawOffset}deg)`;
+    };
+
     const rotate = (idx) => {
       currentIdx = idx;
-      carousel.style.transform = `translateZ(-${radius}px) rotateY(${-currentIdx * angle}deg)`;
+      applyTransform();
       document.querySelectorAll("[data-prism-target]").forEach((btn, i) => {
         btn.classList.toggle("is-active", i === ((currentIdx % count) + count) % count);
       });
@@ -373,16 +383,110 @@
 
     rotate(0);
 
-    document.getElementById("prismPrev")?.addEventListener("click", () => rotate(currentIdx - 1));
-    document.getElementById("prismNext")?.addEventListener("click", () => rotate(currentIdx + 1));
+    document.getElementById("prismPrev")?.addEventListener("click", () => {
+      isPaused = true;
+      rotate(currentIdx - 1);
+    });
+    document.getElementById("prismNext")?.addEventListener("click", () => {
+      isPaused = true;
+      rotate(currentIdx + 1);
+    });
     document.querySelectorAll("[data-prism-target]").forEach((btn) => {
-      btn.addEventListener("click", () => rotate(Number(btn.dataset.prismTarget)));
+      btn.addEventListener("click", () => {
+        isPaused = true;
+        rotate(Number(btn.dataset.prismTarget));
+      });
+    });
+
+    const stage = carousel.closest(".prism-stage");
+    if (stage && fine && !reduced) {
+      stage.addEventListener("mouseenter", () => { isPaused = true; });
+      stage.addEventListener("mousemove", (e) => {
+        const r = stage.getBoundingClientRect();
+        yawOffset = ((e.clientX - r.left) / r.width - 0.5) * 14;
+        pitchX = ((e.clientY - r.top) / r.height - 0.5) * -10;
+        applyTransform();
+      });
+      stage.addEventListener("mouseleave", () => {
+        yawOffset = 0;
+        pitchX = 0;
+        isPaused = false;
+        applyTransform();
+      });
+    }
+
+    if (!reduced) {
+      setInterval(() => {
+        if (!document.hidden && !isPaused) rotate(currentIdx + 1);
+      }, 4200);
+    }
+  }
+
+  function initHeroGimbals() {
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduced) return;
+
+    document.querySelectorAll("[data-hero-gimbal]").forEach((viewport) => {
+      const stage = viewport.querySelector(".hero-kinetic-stage");
+      if (!stage) return;
+      viewport.addEventListener("mousemove", (e) => {
+        const r = viewport.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.transform = `rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(ny * -10).toFixed(2)}deg)`;
+      });
+      viewport.addEventListener("mouseleave", () => {
+        stage.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
     });
   }
+
+  function initAuctionHeroDeck() {
+    const deck = document.getElementById("heroAuctionDeck");
+    if (!deck) return;
+    const cards = Array.from(deck.querySelectorAll(".deck-card"));
+    if (cards.length < 3) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stateClasses = ["is-front", "is-mid", "is-back"];
+
+    let frontIdx = 0;
+    const applyOrder = () => {
+      cards.forEach((card, i) => {
+        card.classList.remove(...stateClasses);
+        const rel = (i - frontIdx + cards.length) % cards.length;
+        card.classList.add(stateClasses[Math.min(rel, 2)]);
+      });
+    };
+
+    const advance = () => {
+      frontIdx = (frontIdx + 1) % cards.length;
+      applyOrder();
+    };
+
+    applyOrder();
+    deck.addEventListener("click", advance);
+
+    if (!reduced) {
+      let paused = false;
+      deck.addEventListener("mouseenter", () => { paused = true; });
+      deck.addEventListener("mouseleave", () => { paused = false; });
+      setInterval(() => {
+        if (!document.hidden && !paused) advance();
+      }, 3800);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initHeroGimbals();
+    initAuctionHeroDeck();
+  });
 
   global.BidVault3D = {
     initGoldParticles,
     initHero3DGallery,
     initCategoryPrism,
+    initHeroGimbals,
+    initAuctionHeroDeck,
   };
 })(window);

@@ -4,12 +4,13 @@
 
 .hero-3d-section {
   position: relative;
+  width: 100%;
   min-height: 100vh;
   padding-top: calc(var(--header-h) + 2.5rem);
   padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
   display: flex;
   align-items: center;
-  overflow: hidden;
+  overflow: clip;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -63,8 +64,15 @@
   }
 }
 
-.hero-copy { position: relative; z-index: 4; }
-.hero-title { margin-top: 1.35rem; margin-bottom: 1.4rem; }
+.hero-copy {
+  position: relative;
+  z-index: 4;
+}
+
+.hero-title {
+  margin-top: 1.35rem;
+  margin-bottom: 1.4rem;
+}
 
 .hero-3d-section--home .hero-title {
   font-size: clamp(2.1rem, 2.1vw + 1.5vh, 3.8rem);
@@ -136,9 +144,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.55rem, 1.2vh, 0.9rem);
+  gap: clamp(0.4rem, 0.9vh, 0.7rem);
   width: 100%;
-  max-width: 490px;
+  max-width: 500px;
   margin-inline: auto;
   z-index: 4;
 }
@@ -146,7 +154,7 @@
 .pedestal-3d-viewport {
   position: relative;
   width: 100%;
-  height: clamp(248px, 39vh, 360px);
+  height: clamp(290px, 45vh, 420px);
   perspective: 1200px;
   display: grid;
   place-items: center;
@@ -158,15 +166,14 @@
   height: 100%;
   transform-style: preserve-3d;
   transition: transform 280ms cubic-bezier(0.18, 0.89, 0.32, 1.15);
-  will-change: transform;
 }
 
 .pedestal-ambient-halo {
   position: absolute;
   left: 50%;
-  top: 42%;
-  width: min(74vw, 310px);
-  height: min(74vw, 310px);
+  top: 40%;
+  width: min(82vw, 370px);
+  height: min(82vw, 370px);
   transform: translate(-50%, -50%) translateZ(-45px);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(222, 193, 142, 0.22) 0%, rgba(222, 193, 142, 0.06) 46%, transparent 72%);
@@ -183,19 +190,24 @@
 }
 
 @keyframes haloSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .pedestal-beam-glow {
   position: absolute;
   left: 50%;
-  bottom: 64px;
-  width: 210px;
-  height: clamp(145px, 23vh, 220px);
+  bottom: 68px;
+  width: 236px;
+  height: clamp(190px, 31vh, 280px);
   transform: translateX(-50%) translateZ(-12px);
   background: linear-gradient(180deg, transparent 0%, rgba(222, 193, 142, 0.08) 54%, rgba(242, 223, 185, 0.24) 100%);
-  clip-path: polygon(16% 0%, 84% 0%, 98% 100%, 2% 100%);
+  clip-path: polygon(14% 0%, 86% 0%, 98% 100%, 2% 100%);
   filter: blur(8px);
   pointer-events: none;
 }
@@ -204,9 +216,9 @@
 .artifact-levitation-wrap {
   position: absolute;
   left: 50%;
-  top: 6px;
-  bottom: 84px;
-  width: clamp(185px, 23vw, 260px);
+  top: -8px;
+  bottom: 78px;
+  width: clamp(255px, 31vw, 365px);
   transform: translateX(-50%) translateZ(24px);
   perspective: 1100px;
   display: flex;
@@ -218,8 +230,15 @@
 }
 
 @keyframes artifactHoverBob {
-  0%, 100% { transform: translateX(-50%) translateZ(24px) translateY(4px); }
-  50% { transform: translateX(-50%) translateZ(24px) translateY(-12px); }
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateZ(24px) translateY(4px);
+  }
+
+  50% {
+    transform: translateX(-50%) translateZ(24px) translateY(-12px);
+  }
 }
 
 .artifact-flipper {
@@ -249,15 +268,20 @@
 }
 
 .artifact-face img {
-  max-width: 92%;
-  max-height: 92%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   transform: translateY(var(--item-offset-y, 0px)) scale(var(--item-scale, 1));
   filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 18px rgba(222, 193, 142, 0.16));
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.artifact-face--back img {
+  transform: scaleX(-1) translateY(var(--item-offset-y, 0px)) scale(var(--item-scale, 1));
+  filter: brightness(0.92) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 18px rgba(222, 193, 142, 0.14));
 }
 
 /* Small Rotating 3D Cylindrical Base */
@@ -336,11 +360,9 @@
   border-radius: 50%;
   border: 1px solid rgba(222, 193, 142, 0.42);
   background:
-    repeating-conic-gradient(
-      from 0deg,
+    repeating-conic-gradient(from 0deg,
       rgba(242, 223, 185, 0.34) 0deg 2deg,
-      transparent 2deg 15deg
-    );
+      transparent 2deg 15deg);
   -webkit-mask-image: radial-gradient(circle, transparent 0 58%, #000 60% 100%);
   mask-image: radial-gradient(circle, transparent 0 58%, #000 60% 100%);
 }
@@ -397,8 +419,17 @@
 }
 
 @keyframes hoverShadowPulse {
-  0%, 100% { transform: rotateX(90deg) translateZ(17px) scale(1); opacity: 0.85; }
-  50% { transform: rotateX(90deg) translateZ(17px) scale(0.8); opacity: 0.45; }
+
+  0%,
+  100% {
+    transform: rotateX(90deg) translateZ(17px) scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: rotateX(90deg) translateZ(17px) scale(0.8);
+    opacity: 0.45;
+  }
 }
 
 .cylinder-lighting-veil {
@@ -412,14 +443,17 @@
   pointer-events: none;
 }
 
-/* Showcase Info Card (Description, Price & Slider Controls — No Redirect) */
+/* Showcase Info Card (Compact Overall Size, Uniform Unclipped Height Across All 4 Slides) */
 .showcase-info-card {
-  width: 100%;
-  padding: clamp(0.85rem, 1.5vh, 1.15rem) clamp(1rem, 1.8vw, 1.35rem);
+  width: min(100%, 346px);
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.28rem;
+  padding: 0.68rem 0.94rem;
   border-radius: var(--radius-md);
-  background: rgba(20, 18, 15, 0.84);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(20, 18, 15, 0.92);
   border: 1px solid rgba(222, 193, 142, 0.34);
   box-shadow: 0 18px 44px rgba(6, 5, 4, 0.45);
   color: #f7f5f0;
@@ -436,6 +470,7 @@
 .showcase-card-top,
 .showcase-title,
 .showcase-desc {
+  flex-shrink: 0;
   transition: opacity 220ms ease, transform 220ms ease;
 }
 
@@ -443,20 +478,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.6rem;
+  line-height: 1.25;
 }
 
 .showcase-lot-tag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #dec18e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .showcase-price {
   font-family: var(--font-sans);
-  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  font-size: 0.95rem;
   font-weight: 600;
   font-variant-numeric: lining-nums tabular-nums;
   color: #f2dfb9;
@@ -465,46 +504,51 @@
 
 .showcase-title {
   font-family: var(--font-display);
-  font-size: clamp(1.02rem, 1.2vw, 1.18rem);
+  font-size: 0.91rem;
   font-weight: 500;
-  line-height: 1.22;
+  line-height: 1.32;
   color: #f7f5f0;
-  margin-top: 0.35rem;
+  margin-top: 0.06rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .showcase-desc {
-  font-size: clamp(0.78rem, 0.74rem + 0.12vw, 0.84rem);
-  line-height: 1.48;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  min-height: 2.9em;
   color: #d6cfc3;
-  margin-top: 0.3rem;
+  margin-top: 0.02rem;
 }
 
 .showcase-slider-bar {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-  padding-top: 0.65rem;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  padding-top: 0.46rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .showcase-nav-group {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.42rem;
 }
 
 .showcase-nav-btn {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 1px solid rgba(222, 193, 142, 0.36);
   background: rgba(255, 255, 255, 0.04);
   color: #f2dfb9;
   display: grid;
   place-items: center;
-  font-size: 0.85rem;
+  font-size: 0.74rem;
   line-height: 1;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
@@ -555,7 +599,7 @@
 }
 
 .showcase-progress-track {
-  width: 54px;
+  width: 44px;
   height: 3px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.12);
@@ -620,8 +664,15 @@
   box-shadow: 0 0 14px #f5e5c7, 0 0 28px rgba(222, 193, 142, 0.78);
 }
 
-.vault-arch-outer::before { top: 14%; left: 12%; }
-.vault-arch-outer::after { bottom: 16%; right: 10%; }
+.vault-arch-outer::before {
+  top: 14%;
+  left: 12%;
+}
+
+.vault-arch-outer::after {
+  bottom: 16%;
+  right: 10%;
+}
 
 .vault-arch-inner {
   width: min(74vw, 376px);
@@ -632,8 +683,13 @@
 }
 
 @keyframes slowOrbit {
-  from { transform: translate(-50%, -50%) translateZ(-65px) rotate(0deg); }
-  to { transform: translate(-50%, -50%) translateZ(-65px) rotate(360deg); }
+  from {
+    transform: translate(-50%, -50%) translateZ(-65px) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) translateZ(-65px) rotate(360deg);
+  }
 }
 
 .vault-marble-floor {
@@ -747,13 +803,27 @@
 }
 
 @keyframes floatGentle {
-  0%, 100% { transform: translateZ(95px) translateY(0px); }
-  50% { transform: translateZ(110px) translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateZ(95px) translateY(0px);
+  }
+
+  50% {
+    transform: translateZ(110px) translateY(-10px);
+  }
 }
 
 @keyframes coinOrbit {
-  0%, 100% { transform: translateZ(135px) rotateY(-14deg) translateY(0); }
-  50% { transform: translateZ(150px) rotateY(16deg) translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateZ(135px) rotateY(-14deg) translateY(0);
+  }
+
+  50% {
+    transform: translateZ(150px) rotateY(16deg) translateY(-10px);
+  }
 }
 
 /* Hero Stage Lot Switcher Dock */
@@ -771,7 +841,11 @@
   backdrop-filter: blur(16px);
 }
 
-.stage-dots { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.stage-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
 
 .stage-dot-btn {
   padding: 0.38rem 0.9rem;
@@ -802,16 +876,42 @@
 }
 
 .prism-stage {
+  position: relative;
   perspective: 1200px;
   display: grid;
   place-items: center;
-  min-height: 360px;
+  min-height: clamp(300px, 44vh, 380px);
+}
+
+.prism-stage::before {
+  content: "";
+  position: absolute;
+  width: min(80vw, 370px);
+  height: min(80vw, 370px);
+  border-radius: 50%;
+  border: 1px dashed rgba(222, 193, 142, 0.34);
+  background: radial-gradient(circle, rgba(222, 193, 142, 0.16) 0%, transparent 66%);
+  pointer-events: none;
+  animation: haloSpin 34s linear infinite;
+}
+
+.prism-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: min(74vw, 310px);
+  height: 76px;
+  border-radius: 50%;
+  transform: rotateX(75deg);
+  background: radial-gradient(circle, rgba(222, 193, 142, 0.25) 0%, transparent 72%);
+  border: 1px solid rgba(222, 193, 142, 0.22);
+  pointer-events: none;
 }
 
 .prism-carousel {
   position: relative;
-  width: min(82vw, 310px);
-  height: 350px;
+  width: min(78vw, 290px);
+  height: clamp(275px, 40vh, 336px);
   transform-style: preserve-3d;
   transition: transform 900ms var(--ease-luxury);
 }
@@ -827,7 +927,11 @@
   backface-visibility: hidden;
 }
 
-.prism-face img { width: 100%; height: 100%; object-fit: cover; }
+.prism-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .prism-face-caption {
   position: absolute;
@@ -841,19 +945,580 @@
 }
 
 /* 3D Asset Detail Inspector with Zoom Loupe */
-.inspector-3d-wrap { position: relative; perspective: 1300px; }
+.inspector-3d-wrap {
+  position: relative;
+  perspective: 1300px;
+}
+
+.inspector-3d-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: var(--radius-bevel);
+  background: radial-gradient(circle at 50% 45%, rgba(222, 193, 142, 0.16), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
 
 .inspector-3d-frame {
   position: relative;
+  z-index: 1;
   border-radius: var(--radius-bevel);
   overflow: hidden;
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   box-shadow: var(--shadow-ambient);
   aspect-ratio: 4 / 3;
+  max-height: clamp(240px, 42vh, 370px);
+  width: 100%;
   transform-style: preserve-3d;
   transition: transform 360ms var(--ease-luxury);
   cursor: crosshair;
+}
+
+/* ==========================================================================
+   Universal Animated 3D Kinetic Hero Showcase (All Inner Pages)
+   ========================================================================== */
+.hero-kinetic-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(310px, 49vh, 440px);
+  perspective: 1300px;
+  display: grid;
+  place-items: center;
+}
+
+.hero-kinetic-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.18, 0.89, 0.32, 1.15);
+}
+
+.kinetic-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(82vw, 390px);
+  height: min(82vw, 390px);
+  transform: translate(-50%, -50%) translateZ(-60px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(222, 193, 142, 0.24) 0%, rgba(222, 193, 142, 0.06) 46%, transparent 72%);
+  pointer-events: none;
+  animation: haloBreathe 6s ease-in-out infinite;
+}
+
+@keyframes haloBreathe {
+  0%, 100% { opacity: 0.78; transform: translate(-50%, -50%) translateZ(-60px) scale(0.96); }
+  50% { opacity: 1; transform: translate(-50%, -50%) translateZ(-60px) scale(1.04); }
+}
+
+.kinetic-orbit,
+.kinetic-orbit--dashed {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.kinetic-orbit {
+  width: min(82vw, 396px);
+  height: min(82vw, 396px);
+  transform: translate(-50%, -50%) translateZ(-45px);
+  border: 1px solid rgba(222, 193, 142, 0.35);
+  animation: kineticOrbitSpin 32s linear infinite;
+}
+
+.kinetic-orbit::before,
+.kinetic-orbit::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f5e5c7;
+  box-shadow: 0 0 12px #f5e5c7, 0 0 24px rgba(222, 193, 142, 0.78);
+}
+
+.kinetic-orbit::before { top: 12%; left: 13%; }
+.kinetic-orbit::after { bottom: 12%; right: 13%; }
+
+.kinetic-orbit--dashed {
+  width: min(68vw, 324px);
+  height: min(68vw, 324px);
+  transform: translate(-50%, -50%) translateZ(-25px);
+  border: 1.5px dashed rgba(222, 193, 142, 0.42);
+  animation: kineticOrbitReverse 24s linear infinite;
+}
+
+@keyframes kineticOrbitSpin {
+  from { transform: translate(-50%, -50%) translateZ(-45px) rotate(0deg); }
+  to { transform: translate(-50%, -50%) translateZ(-45px) rotate(360deg); }
+}
+
+@keyframes kineticOrbitReverse {
+  from { transform: translate(-50%, -50%) translateZ(-25px) rotate(360deg); }
+  to { transform: translate(-50%, -50%) translateZ(-25px) rotate(0deg); }
+}
+
+/* Primary 3D Levitating Archival Frame */
+.kinetic-card-main {
+  position: relative;
+  width: min(78vw, 355px);
+  height: clamp(220px, 34vh, 290px);
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%) translateZ(24px);
+  border-radius: var(--radius-bevel);
+  overflow: hidden;
+  border: 1.5px solid rgba(222, 193, 142, 0.56);
+  background: #1d1a16;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62), 0 0 38px rgba(222, 193, 142, 0.16);
+  animation: mainCardFloat 5.6s ease-in-out infinite;
+}
+
+.kinetic-card-main--portrait {
+  width: min(68vw, 278px);
+  height: clamp(255px, 41vh, 350px);
+}
+
+@keyframes mainCardFloat {
+  0%, 100% { transform: translateY(-50%) translateZ(24px) translateY(0px); }
+  50% { transform: translateY(-50%) translateZ(34px) translateY(-10px); }
+}
+
+.kinetic-card-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: subtleKenBurns 14s ease-in-out infinite alternate;
+}
+
+@keyframes subtleKenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.075); }
+}
+
+.kinetic-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 28%, rgba(245, 229, 199, 0.22) 48%, rgba(255, 255, 255, 0.08) 52%, transparent 72%);
+  transform: translateX(-120%);
+  animation: kineticSheenSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes kineticSheenSweep {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+/* Secondary Offset 3D Floating Preview Plate */
+.kinetic-card-sub {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  width: clamp(104px, 12vw, 134px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-bevel-alt);
+  overflow: hidden;
+  border: 1.5px solid rgba(242, 223, 185, 0.65);
+  background: #1a1714;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+  transform: translateZ(62px);
+  animation: subPlateFloat 6.4s ease-in-out infinite;
+}
+
+.kinetic-card-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes subPlateFloat {
+  0%, 100% { transform: translateZ(62px) translateY(0px) rotate(2deg); }
+  50% { transform: translateZ(76px) translateY(-11px) rotate(-1deg); }
+}
+
+/* Floating 3D Glass Telemetry Chips */
+.kinetic-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 18, 15, 0.9);
+  border: 1px solid rgba(222, 193, 142, 0.48);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+  color: #f7f5f0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 6;
+  animation: chipFloat 5.2s ease-in-out infinite;
+}
+
+.kinetic-chip--tl { top: 8%; left: 3%; transform: translateZ(72px); }
+.kinetic-chip--tr { top: 8%; right: 3%; transform: translateZ(72px); animation-delay: -1.4s; }
+.kinetic-chip--bl { bottom: 8%; left: 3%; transform: translateZ(78px); animation-delay: -2.6s; }
+.kinetic-chip--br { bottom: 8%; right: 3%; transform: translateZ(78px); animation-delay: -3.4s; }
+
+@keyframes chipFloat {
+  0%, 100% { transform: translateZ(74px) translateY(0px); }
+  50% { transform: translateZ(88px) translateY(-8px); }
+}
+
+.beacon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f2dfb9;
+  box-shadow: 0 0 10px #f2dfb9, 0 0 20px rgba(222, 193, 142, 0.8);
+  animation: beaconPulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.beacon-dot--live {
+  background: #ff6b78;
+  box-shadow: 0 0 10px #ff6b78, 0 0 20px rgba(255, 107, 120, 0.75);
+}
+
+@keyframes beaconPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.55; }
+}
+
+/* Auctions: Auto-Shuffling 3D Stacked Lot Deck & Pulse Radar */
+.radar-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(74vw, 340px);
+  height: min(74vw, 340px);
+  border-radius: 50%;
+  border: 1px solid rgba(222, 193, 142, 0.4);
+  transform: translate(-50%, -50%) translateZ(-50px) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+  animation: radarRipple 4.2s ease-out infinite;
+}
+
+.radar-pulse--delay { animation-delay: -2.1s; }
+
+@keyframes radarRipple {
+  0% { transform: translate(-50%, -50%) translateZ(-50px) scale(0.68); opacity: 0.65; }
+  100% { transform: translate(-50%, -50%) translateZ(-50px) scale(1.22); opacity: 0; }
+}
+
+.hero-deck-stack {
+  position: relative;
+  width: min(78vw, 340px);
+  height: clamp(235px, 37vh, 315px);
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-bevel);
+  overflow: hidden;
+  border: 1.5px solid rgba(222, 193, 142, 0.52);
+  background: #1d1a16;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.58);
+  transition: transform 720ms var(--ease-luxury), opacity 580ms ease, filter 580ms ease;
+}
+
+.deck-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deck-card-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 1.15rem 1.25rem 0.95rem;
+  background: linear-gradient(180deg, transparent, rgba(16, 14, 12, 0.94) 68%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.deck-card-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #f7f5f0;
+  line-height: 1.2;
+}
+
+.deck-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #dec18e;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.deck-card-price {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #f2dfb9;
+  white-space: nowrap;
+}
+
+.deck-card.is-front {
+  transform: translate3d(0, 0, 36px) rotateZ(0deg) scale(1);
+  opacity: 1;
+  z-index: 4;
+}
+
+.deck-card.is-mid {
+  transform: translate3d(20px, -14px, -16px) rotateZ(4deg) scale(0.93);
+  opacity: 0.78;
+  filter: brightness(0.75);
+  z-index: 3;
+}
+
+.deck-card.is-back {
+  transform: translate3d(-18px, -24px, -64px) rotateZ(-5deg) scale(0.86);
+  opacity: 0.52;
+  filter: brightness(0.55);
+  z-index: 2;
+}
+
+/* Valuation: Forensic Spectroscopy Laser Scanner & Corner Reticles */
+.spectro-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 5%, #f5e5c7 50%, transparent 95%);
+  box-shadow: 0 0 18px #f2dfb9, 0 0 34px rgba(222, 193, 142, 0.85);
+  z-index: 4;
+  pointer-events: none;
+  animation: spectroScan 4.2s ease-in-out infinite;
+}
+
+@keyframes spectroScan {
+  0%, 100% { top: 8%; opacity: 0.55; }
+  50% { top: 88%; opacity: 1; }
+}
+
+.spectro-reticle {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  z-index: 4;
+  border: 1px dashed rgba(222, 193, 142, 0.35);
+  border-radius: calc(var(--radius-bevel) - 10px);
+  animation: reticlePulse 3.6s ease-in-out infinite;
+}
+
+@keyframes reticlePulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; }
+}
+
+.spectro-meter-bar {
+  width: 44px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+
+.spectro-meter-bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 65%;
+  background: var(--pill-gold-bg);
+  border-radius: var(--radius-pill);
+  animation: meterSweep 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes meterSweep {
+  from { width: 42%; }
+  to { width: 96%; }
+}
+
+/* Contact: Global Capitals Orbital Compass Nodes */
+.compass-node-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(84vw, 410px);
+  height: min(84vw, 410px);
+  transform: translate(-50%, -50%) translateZ(44px);
+  pointer-events: none;
+  animation: compassFloat 38s linear infinite;
+}
+
+@keyframes compassFloat {
+  from { transform: translate(-50%, -50%) translateZ(44px) rotate(0deg); }
+  to { transform: translate(-50%, -50%) translateZ(44px) rotate(360deg); }
+}
+
+.compass-city-pill {
+  position: absolute;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 18, 15, 0.9);
+  border: 1px solid rgba(222, 193, 142, 0.5);
+  color: #f2dfb9;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: compassCounterSpin 38s linear infinite;
+}
+
+@keyframes compassCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.compass-city-pill--gva { top: 2%; left: 42%; }
+.compass-city-pill--ldn { top: 46%; right: -2%; }
+.compass-city-pill--nyc { bottom: 2%; left: 40%; }
+.compass-city-pill--hkg { top: 46%; left: -3%; }
+
+/* Registration: 3D Holographic Sovereign Bidder Paddle Card */
+.paddle-backdrop-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(70vw, 275px);
+  height: clamp(210px, 32vh, 270px);
+  transform: translate(-42%, -56%) translateZ(-32px) rotate(-6deg);
+  border-radius: var(--radius-bevel);
+  overflow: hidden;
+  border: 1px solid rgba(222, 193, 142, 0.35);
+  opacity: 0.48;
+  filter: grayscale(40%);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.paddle-backdrop-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sovereign-paddle-3d {
+  position: relative;
+  width: min(80vw, 336px);
+  height: clamp(195px, 28vh, 218px);
+  margin: auto;
+  top: 50%;
+  padding: 1.35rem 1.5rem;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(242, 223, 185, 0.28), transparent 45%),
+    linear-gradient(135deg, #2b241c 0%, #151310 58%, #211c16 100%);
+  border: 1.5px solid rgba(242, 223, 185, 0.65);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.68), inset 0 0 36px rgba(222, 193, 142, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transform: translateY(-50%) translateZ(34px);
+  animation: paddleFloat3D 6.2s ease-in-out infinite;
+}
+
+@keyframes paddleFloat3D {
+  0%, 100% { transform: translateY(-50%) translateZ(34px) rotateY(-8deg) rotateX(4deg) translateY(0px); }
+  50% { transform: translateY(-50%) translateZ(52px) rotateY(9deg) rotateX(-3deg) translateY(-10px); }
+}
+
+.sovereign-paddle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sovereign-paddle-crest {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid #f2dfb9;
+  background: radial-gradient(circle at 30% 30%, #f5e5c7, #b89864 70%, #5c492d 100%);
+  color: #161411;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.sovereign-paddle-num {
+  font-family: var(--font-mono);
+  font-size: 1.38rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #f5e5c7;
+}
+
+.sovereign-paddle-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Maintenance: Precision Calibration Dial & Equalizer Bars */
+.kinetic-dial-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(82vw, 392px);
+  height: min(82vw, 392px);
+  transform: translate(-50%, -50%) translateZ(-35px);
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(242, 223, 185, 0.35) 0deg 1.5deg, transparent 1.5deg 10deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 64%, #000 65% 74%, transparent 75% 100%);
+  mask-image: radial-gradient(circle, transparent 0 64%, #000 65% 74%, transparent 75% 100%);
+  animation: kineticOrbitSpin 28s linear infinite;
+  pointer-events: none;
+}
+
+.calib-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.calib-bars span {
+  width: 3px;
+  border-radius: 2px;
+  background: #f2dfb9;
+  animation: calibBounce 1.1s ease-in-out infinite alternate;
+}
+
+.calib-bars span:nth-child(2) { animation-delay: 0.2s; }
+.calib-bars span:nth-child(3) { animation-delay: 0.45s; }
+.calib-bars span:nth-child(4) { animation-delay: 0.15s; }
+
+@keyframes calibBounce {
+  from { height: 4px; opacity: 0.5; }
+  to { height: 14px; opacity: 1; }
 }
 
 .inspector-3d-frame img {
@@ -863,7 +1528,9 @@
   transition: transform 420ms var(--ease-luxury);
 }
 
-.inspector-3d-frame.is-zoomed img { transform: scale(1.75); }
+.inspector-3d-frame.is-zoomed img {
+  transform: scale(1.75);
+}
 
 .inspector-controls {
   display: flex;
@@ -897,7 +1564,11 @@
   transform: translateY(-2px);
 }
 
-.inspector-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.inspector-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 @media (max-width: 1023px) {
   .hero-3d-section--home {
@@ -907,7 +1578,7 @@
   }
 
   .pedestal-3d-viewport {
-    height: 300px;
+    height: 360px;
   }
 }
 
@@ -916,18 +1587,36 @@
   .floating-token--coin { width: 52px; height: 52px; bottom: 8%; left: 3%; }
   .gallery-3d-viewport { height: 390px; }
   .vault-pedestal-wrap { width: min(72vw, 275px); }
-  .pedestal-3d-viewport { height: 268px; }
-  .artifact-levitation-wrap { width: 190px; bottom: 78px; }
+  .pedestal-3d-viewport { height: 320px; }
+  .artifact-levitation-wrap { width: 250px; bottom: 74px; }
   .cylinder-camera-rig { transform: translateX(-50%) translateZ(10px) scale(0.88); bottom: 4px; }
+  .showcase-info-card { width: min(100%, 346px); min-height: 140px; }
+  .hero-kinetic-viewport { height: 310px; }
+  .kinetic-chip { padding: 0.42rem 0.72rem; font-size: 0.62rem; }
+  .kinetic-card-sub { width: 92px; }
+  .compass-node-ring { transform: translate(-50%, -50%) translateZ(44px) scale(0.84); }
   .hero-telemetry { gap: 0.75rem; }
 }
 
 @media (max-width: 480px) {
-  .hero-telemetry { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-  .telemetry-value { font-size: 1.32rem; }
-  .telemetry-label { font-size: 0.64rem; letter-spacing: 0.08em; }
+  .hero-telemetry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .telemetry-value {
+    font-size: 1.32rem;
+  }
+
+  .telemetry-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
 }
 
 @media (max-width: 380px) {
-  .hero-telemetry { grid-template-columns: 1fr; gap: 0.9rem; }
+  .hero-telemetry {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
 }
