@@ -32,12 +32,12 @@
 }
 
 .page-hero-editorial .display-hero {
-  font-size: clamp(2.15rem, 2.25vw + 1.45vh, 3.85rem);
+  font-size: clamp(2.35rem, 1.45rem + 2.55vw, 4.25rem);
   line-height: 1.05;
 }
 
 .page-hero-editorial .display-lg {
-  font-size: clamp(1.95rem, 1.8vw + 1.15vh, 3.1rem);
+  font-size: clamp(2.05rem, 1.25rem + 1.85vw, 3.35rem);
   line-height: 1.08;
 }
 
@@ -395,6 +395,11 @@
   border-bottom: 1px solid var(--border-subtle);
   padding-block: 0.85rem;
   margin-top: var(--header-h);
+}
+
+body[data-page$="dashboard"] main > section:first-of-type h1.display-lg {
+  font-size: clamp(2.35rem, 1.65rem + 2.25vw, 3.75rem);
+  line-height: 1.06;
 }
 
 .dashboard-subnav-inner {

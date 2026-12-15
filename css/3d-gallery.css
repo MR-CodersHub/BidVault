@@ -75,10 +75,10 @@
 }
 
 .hero-3d-section--home .hero-title {
-  font-size: clamp(2.1rem, 2.1vw + 1.5vh, 3.8rem);
-  line-height: 1.05;
-  margin-top: clamp(0.55rem, 1.3vh, 1rem);
-  margin-bottom: clamp(0.55rem, 1.3vh, 1rem);
+  font-size: clamp(2.38rem, 1.45rem + 2.6vw, 4.35rem);
+  line-height: 1.04;
+  margin-top: clamp(0.45rem, 1vh, 0.85rem);
+  margin-bottom: clamp(0.45rem, 1vh, 0.85rem);
 }
 
 .hero-3d-section--home .hero-lead {
@@ -1010,8 +1010,17 @@
 }
 
 @keyframes haloBreathe {
-  0%, 100% { opacity: 0.78; transform: translate(-50%, -50%) translateZ(-60px) scale(0.96); }
-  50% { opacity: 1; transform: translate(-50%, -50%) translateZ(-60px) scale(1.04); }
+
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) translateZ(-60px) scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateZ(-60px) scale(1.04);
+  }
 }
 
 .kinetic-orbit,
@@ -1042,8 +1051,15 @@
   box-shadow: 0 0 12px #f5e5c7, 0 0 24px rgba(222, 193, 142, 0.78);
 }
 
-.kinetic-orbit::before { top: 12%; left: 13%; }
-.kinetic-orbit::after { bottom: 12%; right: 13%; }
+.kinetic-orbit::before {
+  top: 12%;
+  left: 13%;
+}
+
+.kinetic-orbit::after {
+  bottom: 12%;
+  right: 13%;
+}
 
 .kinetic-orbit--dashed {
   width: min(68vw, 324px);
@@ -1054,13 +1070,23 @@
 }
 
 @keyframes kineticOrbitSpin {
-  from { transform: translate(-50%, -50%) translateZ(-45px) rotate(0deg); }
-  to { transform: translate(-50%, -50%) translateZ(-45px) rotate(360deg); }
+  from {
+    transform: translate(-50%, -50%) translateZ(-45px) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) translateZ(-45px) rotate(360deg);
+  }
 }
 
 @keyframes kineticOrbitReverse {
-  from { transform: translate(-50%, -50%) translateZ(-25px) rotate(360deg); }
-  to { transform: translate(-50%, -50%) translateZ(-25px) rotate(0deg); }
+  from {
+    transform: translate(-50%, -50%) translateZ(-25px) rotate(360deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) translateZ(-25px) rotate(0deg);
+  }
 }
 
 /* Primary 3D Levitating Archival Frame */
@@ -1085,8 +1111,15 @@
 }
 
 @keyframes mainCardFloat {
-  0%, 100% { transform: translateY(-50%) translateZ(24px) translateY(0px); }
-  50% { transform: translateY(-50%) translateZ(34px) translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(-50%) translateZ(24px) translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-50%) translateZ(34px) translateY(-10px);
+  }
 }
 
 .kinetic-card-main img {
@@ -1097,8 +1130,13 @@
 }
 
 @keyframes subtleKenBurns {
-  from { transform: scale(1); }
-  to { transform: scale(1.075); }
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.075);
+  }
 }
 
 .kinetic-sheen {
@@ -1111,8 +1149,15 @@
 }
 
 @keyframes kineticSheenSweep {
-  0%, 55% { transform: translateX(-120%); }
-  100% { transform: translateX(130%); }
+
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
 }
 
 /* Secondary Offset 3D Floating Preview Plate */
@@ -1138,8 +1183,15 @@
 }
 
 @keyframes subPlateFloat {
-  0%, 100% { transform: translateZ(62px) translateY(0px) rotate(2deg); }
-  50% { transform: translateZ(76px) translateY(-11px) rotate(-1deg); }
+
+  0%,
+  100% {
+    transform: translateZ(62px) translateY(0px) rotate(2deg);
+  }
+
+  50% {
+    transform: translateZ(76px) translateY(-11px) rotate(-1deg);
+  }
 }
 
 /* Floating 3D Glass Telemetry Chips */
@@ -1162,14 +1214,43 @@
   animation: chipFloat 5.2s ease-in-out infinite;
 }
 
-.kinetic-chip--tl { top: 8%; left: 3%; transform: translateZ(72px); }
-.kinetic-chip--tr { top: 8%; right: 3%; transform: translateZ(72px); animation-delay: -1.4s; }
-.kinetic-chip--bl { bottom: 8%; left: 3%; transform: translateZ(78px); animation-delay: -2.6s; }
-.kinetic-chip--br { bottom: 8%; right: 3%; transform: translateZ(78px); animation-delay: -3.4s; }
+.kinetic-chip--tl {
+  top: 8%;
+  left: 3%;
+  transform: translateZ(72px);
+}
+
+.kinetic-chip--tr {
+  top: 8%;
+  right: 3%;
+  transform: translateZ(72px);
+  animation-delay: -1.4s;
+}
+
+.kinetic-chip--bl {
+  bottom: 8%;
+  left: 3%;
+  transform: translateZ(78px);
+  animation-delay: -2.6s;
+}
+
+.kinetic-chip--br {
+  bottom: 8%;
+  right: 3%;
+  transform: translateZ(78px);
+  animation-delay: -3.4s;
+}
 
 @keyframes chipFloat {
-  0%, 100% { transform: translateZ(74px) translateY(0px); }
-  50% { transform: translateZ(88px) translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateZ(74px) translateY(0px);
+  }
+
+  50% {
+    transform: translateZ(88px) translateY(-8px);
+  }
 }
 
 .beacon-dot {
@@ -1188,8 +1269,17 @@
 }
 
 @keyframes beaconPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.55; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.55;
+  }
 }
 
 /* Auctions: Auto-Shuffling 3D Stacked Lot Deck & Pulse Radar */
@@ -1207,11 +1297,20 @@
   animation: radarRipple 4.2s ease-out infinite;
 }
 
-.radar-pulse--delay { animation-delay: -2.1s; }
+.radar-pulse--delay {
+  animation-delay: -2.1s;
+}
 
 @keyframes radarRipple {
-  0% { transform: translate(-50%, -50%) translateZ(-50px) scale(0.68); opacity: 0.65; }
-  100% { transform: translate(-50%, -50%) translateZ(-50px) scale(1.22); opacity: 0; }
+  0% {
+    transform: translate(-50%, -50%) translateZ(-50px) scale(0.68);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) translateZ(-50px) scale(1.22);
+    opacity: 0;
+  }
 }
 
 .hero-deck-stack {
@@ -1314,8 +1413,17 @@
 }
 
 @keyframes spectroScan {
-  0%, 100% { top: 8%; opacity: 0.55; }
-  50% { top: 88%; opacity: 1; }
+
+  0%,
+  100% {
+    top: 8%;
+    opacity: 0.55;
+  }
+
+  50% {
+    top: 88%;
+    opacity: 1;
+  }
 }
 
 .spectro-reticle {
@@ -1329,8 +1437,15 @@
 }
 
 @keyframes reticlePulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 0.95; }
+
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
 }
 
 .spectro-meter-bar {
@@ -1354,8 +1469,13 @@
 }
 
 @keyframes meterSweep {
-  from { width: 42%; }
-  to { width: 96%; }
+  from {
+    width: 42%;
+  }
+
+  to {
+    width: 96%;
+  }
 }
 
 /* Contact: Global Capitals Orbital Compass Nodes */
@@ -1371,8 +1491,13 @@
 }
 
 @keyframes compassFloat {
-  from { transform: translate(-50%, -50%) translateZ(44px) rotate(0deg); }
-  to { transform: translate(-50%, -50%) translateZ(44px) rotate(360deg); }
+  from {
+    transform: translate(-50%, -50%) translateZ(44px) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) translateZ(44px) rotate(360deg);
+  }
 }
 
 .compass-city-pill {
@@ -1390,14 +1515,34 @@
 }
 
 @keyframes compassCounterSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
-.compass-city-pill--gva { top: 2%; left: 42%; }
-.compass-city-pill--ldn { top: 46%; right: -2%; }
-.compass-city-pill--nyc { bottom: 2%; left: 40%; }
-.compass-city-pill--hkg { top: 46%; left: -3%; }
+.compass-city-pill--gva {
+  top: 2%;
+  left: 42%;
+}
+
+.compass-city-pill--ldn {
+  top: 46%;
+  right: -2%;
+}
+
+.compass-city-pill--nyc {
+  bottom: 2%;
+  left: 40%;
+}
+
+.compass-city-pill--hkg {
+  top: 46%;
+  left: -3%;
+}
 
 /* Registration: 3D Holographic Sovereign Bidder Paddle Card */
 .paddle-backdrop-frame {
@@ -1443,8 +1588,15 @@
 }
 
 @keyframes paddleFloat3D {
-  0%, 100% { transform: translateY(-50%) translateZ(34px) rotateY(-8deg) rotateX(4deg) translateY(0px); }
-  50% { transform: translateY(-50%) translateZ(52px) rotateY(9deg) rotateX(-3deg) translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(-50%) translateZ(34px) rotateY(-8deg) rotateX(4deg) translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-50%) translateZ(52px) rotateY(9deg) rotateX(-3deg) translateY(-10px);
+  }
 }
 
 .sovereign-paddle-top {
@@ -1512,13 +1664,28 @@
   animation: calibBounce 1.1s ease-in-out infinite alternate;
 }
 
-.calib-bars span:nth-child(2) { animation-delay: 0.2s; }
-.calib-bars span:nth-child(3) { animation-delay: 0.45s; }
-.calib-bars span:nth-child(4) { animation-delay: 0.15s; }
+.calib-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.calib-bars span:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.calib-bars span:nth-child(4) {
+  animation-delay: 0.15s;
+}
 
 @keyframes calibBounce {
-  from { height: 4px; opacity: 0.5; }
-  to { height: 14px; opacity: 1; }
+  from {
+    height: 4px;
+    opacity: 0.5;
+  }
+
+  to {
+    height: 14px;
+    opacity: 1;
+  }
 }
 
 .inspector-3d-frame img {
@@ -1583,19 +1750,66 @@
 }
 
 @media (max-width: 767px) {
-  .floating-token--plaque { padding: 0.5rem 0.9rem; right: 2%; bottom: 6%; }
-  .floating-token--coin { width: 52px; height: 52px; bottom: 8%; left: 3%; }
-  .gallery-3d-viewport { height: 390px; }
-  .vault-pedestal-wrap { width: min(72vw, 275px); }
-  .pedestal-3d-viewport { height: 320px; }
-  .artifact-levitation-wrap { width: 250px; bottom: 74px; }
-  .cylinder-camera-rig { transform: translateX(-50%) translateZ(10px) scale(0.88); bottom: 4px; }
-  .showcase-info-card { width: min(100%, 346px); min-height: 140px; }
-  .hero-kinetic-viewport { height: 310px; }
-  .kinetic-chip { padding: 0.42rem 0.72rem; font-size: 0.62rem; }
-  .kinetic-card-sub { width: 92px; }
-  .compass-node-ring { transform: translate(-50%, -50%) translateZ(44px) scale(0.84); }
-  .hero-telemetry { gap: 0.75rem; }
+  .floating-token--plaque {
+    padding: 0.5rem 0.9rem;
+    right: 2%;
+    bottom: 6%;
+  }
+
+  .floating-token--coin {
+    width: 52px;
+    height: 52px;
+    bottom: 8%;
+    left: 3%;
+  }
+
+  .gallery-3d-viewport {
+    height: 390px;
+  }
+
+  .vault-pedestal-wrap {
+    width: min(72vw, 275px);
+  }
+
+  .pedestal-3d-viewport {
+    height: 320px;
+  }
+
+  .artifact-levitation-wrap {
+    width: 250px;
+    bottom: 74px;
+  }
+
+  .cylinder-camera-rig {
+    transform: translateX(-50%) translateZ(10px) scale(0.88);
+    bottom: 4px;
+  }
+
+  .showcase-info-card {
+    width: min(100%, 346px);
+    min-height: 140px;
+  }
+
+  .hero-kinetic-viewport {
+    height: 310px;
+  }
+
+  .kinetic-chip {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.62rem;
+  }
+
+  .kinetic-card-sub {
+    width: 92px;
+  }
+
+  .compass-node-ring {
+    transform: translate(-50%, -50%) translateZ(44px) scale(0.84);
+  }
+
+  .hero-telemetry {
+    gap: 0.75rem;
+  }
 }
 
 @media (max-width: 480px) {
