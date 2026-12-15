@@ -45,6 +45,15 @@
     eye: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
     eyeOff: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
     chevronDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`,
+    user: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0114 0"/></svg>`,
+    instagram: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>`,
+    facebook: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`,
+    x: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>`,
+    youtube: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+    location: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    phone: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>`,
+    mail: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>`,
+    clock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>`,
   };
 
   function getCurrentFile() {
@@ -56,15 +65,14 @@
     const header = document.getElementById("siteHeader");
     if (!header) return;
     const current = getCurrentFile();
-    const session = global.BidVaultState.getSession();
 
     const primaryLinks = [
-      { href: "index.html", label: "Saleroom" },
+      { href: "index.html", label: "Home" },
+      { href: "about.html", label: "About" },
       { href: "auctions.html", label: "Auctions" },
       { href: "categories.html", label: "Categories" },
       { href: "valuation.html", label: "Valuation" },
-      { href: "about.html", label: "Heritage" },
-      { href: "contact.html", label: "Concierge" },
+      { href: "contact.html", label: "Contact" },
     ];
 
     const isActive = (href) => (current === href ? "is-active" : "");
@@ -75,7 +83,7 @@
           <span class="brand-crest">${renderCrest("header", 42)}</span>
           <span class="brand-wordmark">
             <span class="brand-name">Bid<span class="brand-name-accent">Vault</span></span>
-            <span class="brand-sub">Geneva · London · New York</span>
+            <span class="brand-sub">Auction &amp; Valuation House</span>
           </span>
         </a>
 
@@ -86,31 +94,27 @@
                 `<a href="${l.href}" class="nav-link ${isActive(l.href)}">${l.label}</a>`
             )
             .join("")}
-          <div class="nav-dropdown" id="portalDropdown">
-            <button type="button" class="nav-link" aria-haspopup="true" aria-expanded="false">
-              Client Portal ${ICONS.chevronDown}
-            </button>
-            <div class="nav-dropdown-menu" role="menu">
-              <a href="user-dashboard.html" role="menuitem">Bidder Dashboard</a>
-              <a href="admin-dashboard.html" role="menuitem">Executive Admin</a>
-              <a href="registration.html" role="menuitem">Paddle Registration</a>
-              <a href="auction-detail.html" role="menuitem">Flagship Lot Room</a>
-              <a href="login.html" role="menuitem">${session ? "Switch Account" : "Sign In"}</a>
-              <a href="signup.html" role="menuitem">Create Account</a>
-            </div>
-          </div>
         </nav>
 
         <div class="header-actions">
           <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode" title="Toggle Theme">
-            <span id="themeIconSlot">${ICONS.sun}</span>
+            <span id="themeIconSlot" class="icon-btn-slot">${ICONS.sun}</span>
           </button>
-          <a href="${session ? (session.role === "admin" ? "admin-dashboard.html" : "user-dashboard.html") : "login.html"}" class="btn btn-outline btn-sm header-cta">
-            ${session ? (session.role === "admin" ? "Admin Vault" : "My Vault") : "Client Sign In"}
-          </a>
+
+          <div class="nav-dropdown" id="profileDropdown">
+            <button type="button" class="icon-btn" id="profileMenuBtn" aria-label="Account &amp; Dashboards" aria-haspopup="true" aria-expanded="false" title="Profile &amp; Dashboards">
+              <span class="icon-btn-slot">${ICONS.user}</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu" aria-label="Account Menu">
+              <a href="login.html" role="menuitem" class="${current === "login.html" || current === "signup.html" ? "is-active" : ""}">Login / Signup</a>
+              <a href="user-dashboard.html" role="menuitem" class="${current === "user-dashboard.html" ? "is-active" : ""}">User Dashboard</a>
+              <a href="admin-dashboard.html" role="menuitem" class="${current === "admin-dashboard.html" ? "is-active" : ""}">Admin Dashboard</a>
+            </div>
+          </div>
+
           <a href="registration.html" class="btn btn-primary btn-sm header-cta">Register Paddle</a>
           <button type="button" class="icon-btn mobile-menu-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false">
-            ${ICONS.menu}
+            <span class="icon-btn-slot">${ICONS.menu}</span>
           </button>
         </div>
       </div>
@@ -128,24 +132,22 @@
 
     const mobileLinks = [
       ...primaryLinks,
-      { href: "auction-detail.html", label: "Flagship Lot Detail" },
-      { href: "registration.html", label: "Bidder Registration" },
+      { href: "login.html", label: "Login / Signup" },
       { href: "user-dashboard.html", label: "User Dashboard" },
       { href: "admin-dashboard.html", label: "Admin Dashboard" },
-      { href: "login.html", label: "Client Sign In" },
-      { href: "signup.html", label: "Create Account" },
+      { href: "registration.html", label: "Register Paddle" },
     ];
 
     drawer.innerHTML = `
       <button type="button" class="icon-btn mobile-drawer-close" id="mobileCloseBtn" aria-label="Close Navigation Menu">
-        ${ICONS.close}
+        <span class="icon-btn-slot">${ICONS.close}</span>
       </button>
       <div>
         <a href="index.html" class="brand-mark mb-2" aria-label="BidVault Home">
           <span class="brand-crest">${renderCrest("drawer", 42)}</span>
           <span class="brand-wordmark">
             <span class="brand-name">Bid<span class="brand-name-accent">Vault</span></span>
-            <span class="brand-sub">Private Saleroom Directory</span>
+            <span class="brand-sub">Auction &amp; Valuation House</span>
           </span>
         </a>
         <nav class="mobile-nav-list mt-2">
@@ -179,8 +181,8 @@
     closeBtn?.addEventListener("click", closeDrawer);
     drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeDrawer));
 
-    const dropdown = document.getElementById("portalDropdown");
-    const dropBtn = dropdown?.querySelector("button");
+    const dropdown = document.getElementById("profileDropdown");
+    const dropBtn = document.getElementById("profileMenuBtn");
     dropBtn?.addEventListener("click", (e) => {
       e.stopPropagation();
       const open = dropdown.classList.toggle("is-open");
@@ -190,6 +192,13 @@
       dropdown?.classList.remove("is-open");
       dropBtn?.setAttribute("aria-expanded", "false");
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        dropdown?.classList.remove("is-open");
+        dropBtn?.setAttribute("aria-expanded", "false");
+        closeDrawer();
+      }
+    });
 
     initThemeToggle();
   }
@@ -197,68 +206,106 @@
   function renderFooter() {
     const footer = document.getElementById("siteFooter");
     if (!footer) return;
+
+    const quickLinks = [
+      { href: "index.html", label: "Home" },
+      { href: "about.html", label: "About" },
+      { href: "auctions.html", label: "Auctions" },
+      { href: "categories.html", label: "Categories" },
+      { href: "valuation.html", label: "Valuation" },
+      { href: "contact.html", label: "Contact" },
+    ];
+
+    const socialLinks = [
+      { href: "https://www.instagram.com/", label: "Instagram", icon: ICONS.instagram },
+      { href: "https://www.facebook.com/", label: "Facebook", icon: ICONS.facebook },
+      { href: "https://x.com/", label: "X", icon: ICONS.x },
+      { href: "https://www.youtube.com/", label: "YouTube", icon: ICONS.youtube },
+    ];
+
     footer.innerHTML = `
       <div class="container">
         <div class="footer-grid">
-          <div>
-            <a href="index.html" class="brand-mark">
+          <section class="footer-col footer-col--company" aria-labelledby="footerCompanyTitle">
+            <h2 id="footerCompanyTitle" class="sr-only">BidVault</h2>
+            <a href="index.html" class="brand-mark" aria-label="BidVault Home">
               <span class="brand-crest brand-crest--lg">${renderCrest("footer", 48)}</span>
               <span class="brand-wordmark">
                 <span class="brand-name">Bid<span class="brand-name-accent">Vault</span></span>
                 <span class="brand-sub">Auction &amp; Valuation House</span>
               </span>
             </a>
-            <p class="muted-copy mt-2" style="max-width: 34ch;">
-              An international auction institution & private valuation atelier dedicated to architectural estates, museum-grade fine art, haute horlogerie and sovereign rarities.
-            </p>
-            <div class="mt-2">
-              <span class="badge badge-sim">Simulated Demo Platform · No Real Financial Transactions</span>
-            </div>
-          </div>
-
-          <div>
-            <h3 class="footer-col-title">Auctions & Assets</h3>
-            <ul class="footer-links">
-              <li><a href="auctions.html">Live & Upcoming Lots</a></li>
-              <li><a href="categories.html">Asset Categories</a></li>
-              <li><a href="auction-detail.html">Flagship Lot Room</a></li>
-              <li><a href="valuation.html">Valuation Services</a></li>
+            <p class="footer-description">An international auction institution and private valuation atelier dedicated to architectural estates, museum-grade fine art, haute horlogerie and sovereign rarities.</p>
+            <ul class="footer-social" aria-label="BidVault on social media">
+              ${socialLinks
+                .map(
+                  (s) =>
+                    `<li><a href="${s.href}" class="footer-social-link" aria-label="BidVault on ${s.label}" target="_blank" rel="noopener noreferrer">${s.icon}</a></li>`
+                )
+                .join("")}
             </ul>
-          </div>
+          </section>
 
-          <div>
-            <h3 class="footer-col-title">The House</h3>
+          <nav class="footer-col" aria-labelledby="footerQuickLinksTitle">
+            <h3 id="footerQuickLinksTitle" class="footer-col-title">Quick Links</h3>
             <ul class="footer-links">
-              <li><a href="about.html">Heritage & Specialists</a></li>
-              <li><a href="contact.html">Global Salerooms</a></li>
-              <li><a href="registration.html">Paddle Registration</a></li>
-              <li><a href="maintenance.html">Vault Status Notice</a></li>
+              ${quickLinks.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <h3 class="footer-col-title">Client Vault</h3>
-            <ul class="footer-links">
-              <li><a href="login.html">Bidder Sign In</a></li>
-              <li><a href="signup.html">Collector Membership</a></li>
-              <li><a href="user-dashboard.html">User Dashboard</a></li>
-              <li><a href="admin-dashboard.html">Admin Console</a></li>
+          <section class="footer-col" aria-labelledby="footerContactTitle">
+            <h3 id="footerContactTitle" class="footer-col-title">Contact Us</h3>
+            <ul class="footer-contact-list">
+              <li class="footer-contact-item">
+                <span class="footer-contact-icon">${ICONS.location}</span>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Rue+du+Rh%C3%B4ne+42%2C+1204+Gen%C3%A8ve%2C+Switzerland" target="_blank" rel="noopener noreferrer">Rue du Rhône 42, 1204 Genève, Switzerland</a>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-icon">${ICONS.phone}</span>
+                <a href="tel:+41225180940">+41 22 518 0940</a>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-icon">${ICONS.mail}</span>
+                <a href="mailto:concierge@bidvault-vault.example">concierge@bidvault-vault.example</a>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-icon">${ICONS.clock}</span>
+                <span>Mon – Sat · 09:30 – 19:00 CET</span>
+              </li>
             </ul>
-          </div>
+          </section>
 
-          <div>
-            <h3 class="footer-col-title">Geneva Flagship</h3>
-            <p class="muted-copy">Rue du Rhône 42, 1204 Genève<br>concierge@bidvault-vault.example<br>+41 22 518 0940</p>
-            <p class="muted-copy mt-1"><a href="404.html" style="text-decoration: underline;">Archive Lookup (404 Demo)</a></p>
-          </div>
+          <section class="footer-col" aria-labelledby="footerNewsletterTitle">
+            <h3 id="footerNewsletterTitle" class="footer-col-title">Newsletter</h3>
+            <p class="footer-newsletter-copy">Subscribe for auction highlights, valuation insights and private-sale invitations from our Geneva saleroom.</p>
+            <form id="footerNewsletterForm" class="footer-newsletter-form">
+              <label for="footerNewsletterEmail" class="sr-only">Email address for newsletter subscription</label>
+              <input id="footerNewsletterEmail" type="email" name="email" class="footer-newsletter-input" placeholder="Your email address" autocomplete="email" required>
+              <button type="submit" class="footer-newsletter-btn">Subscribe</button>
+            </form>
+          </section>
         </div>
 
         <div class="footer-bottom">
-          <span>© ${new Date().getFullYear()} BidVault International Auction House. Portfolio Showcase Experience.</span>
-          <span>Simulated bids & demo valuations persist locally in your browser.</span>
+          <p class="footer-copyright">© ${new Date().getFullYear()} BidVault International Auction House. All rights reserved.</p>
+          <p class="footer-tagline">Geneva · London · New York · Hong Kong</p>
         </div>
       </div>
     `;
+
+    const newsletterForm = document.getElementById("footerNewsletterForm");
+    newsletterForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("footerNewsletterEmail");
+      const email = input?.value.trim();
+      if (!email || !email.includes("@")) {
+        showToast("Enter a valid email address to subscribe.", "error");
+        input?.focus();
+        return;
+      }
+      newsletterForm.reset();
+      showToast(`Subscribed ${email} to the BidVault newsletter.`, "success");
+    });
   }
 
   function initThemeToggle() {
