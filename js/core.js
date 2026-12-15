@@ -40,6 +40,7 @@
     menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h12"/></svg>`,
     close: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
     arrowUp: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>`,
+    arrowRight: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>`,
     heart: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
     plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
     eye: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
@@ -106,7 +107,7 @@
               <span class="icon-btn-slot">${ICONS.user}</span>
             </button>
             <div class="nav-dropdown-menu" role="menu" aria-label="Account Menu">
-              <a href="login.html" role="menuitem" class="${current === "login.html" || current === "signup.html" ? "is-active" : ""}">Login / Signup</a>
+              <a href="login.html" role="menuitem" class="${current === "login.html" || current === "signup.html" ? "is-active" : ""}">Login/Signup</a>
               <a href="user-dashboard.html" role="menuitem" class="${current === "user-dashboard.html" ? "is-active" : ""}">User Dashboard</a>
               <a href="admin-dashboard.html" role="menuitem" class="${current === "admin-dashboard.html" ? "is-active" : ""}">Admin Dashboard</a>
             </div>
@@ -132,7 +133,7 @@
 
     const mobileLinks = [
       ...primaryLinks,
-      { href: "login.html", label: "Login / Signup" },
+      { href: "login.html", label: "Login/Signup" },
       { href: "user-dashboard.html", label: "User Dashboard" },
       { href: "admin-dashboard.html", label: "Admin Dashboard" },
       { href: "registration.html", label: "Register Paddle" },
@@ -280,8 +281,10 @@
             <p class="footer-newsletter-copy">Subscribe for auction highlights, valuation insights and private-sale invitations from our Geneva saleroom.</p>
             <form id="footerNewsletterForm" class="footer-newsletter-form">
               <label for="footerNewsletterEmail" class="sr-only">Email address for newsletter subscription</label>
-              <input id="footerNewsletterEmail" type="email" name="email" class="footer-newsletter-input" placeholder="Your email address" autocomplete="email" required>
-              <button type="submit" class="footer-newsletter-btn">Subscribe</button>
+              <div class="footer-newsletter-field">
+                <input id="footerNewsletterEmail" type="email" name="email" class="footer-newsletter-input" placeholder="Your email address" autocomplete="email" required>
+                <button type="submit" class="footer-newsletter-submit" aria-label="Subscribe to the newsletter">${ICONS.arrowRight}</button>
+              </div>
             </form>
           </section>
         </div>
@@ -368,10 +371,33 @@
       );
       sections.forEach((s) => io.observe(s));
     }
+
+    const footer = document.getElementById("siteFooter");
+    let ticking = false;
+    const updateVisibility = () => {
+      const vh = window.innerHeight;
+      const hero = sections[0].getBoundingClientRect();
+      const heroInView = hero.bottom > vh * 0.35 && hero.top < vh * 0.35;
+      const footerRect = footer?.getBoundingClientRect();
+      const footerInView = !!footerRect && footerRect.top < vh * 0.75 && footerRect.bottom > 0;
+      const hidden = heroInView || footerInView;
+      rail.classList.toggle("is-hidden", hidden);
+      rail.setAttribute("aria-hidden", String(hidden));
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateVisibility);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    updateVisibility();
   }
 
   function initStickyHeaderAndBackToTop() {
     const header = document.getElementById("siteHeader");
+    if (!header) return;
     let progress = document.getElementById("scrollProgressBar");
     if (!progress) {
       progress = document.createElement("div");
@@ -688,6 +714,9 @@
 
   function boot() {
     global.BidVaultState.init();
+    if (!document.getElementById("siteHeader")) {
+      global.BidVaultState.setTheme(global.BidVaultState.getTheme());
+    }
     renderHeader();
     renderFooter();
     initStickyHeaderAndBackToTop();

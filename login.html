@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Client Sign In — Private Vault Access | BidVault</title>
-  <meta name="description" content="Sign in to your BidVault collector vault or executive admin console with password visibility, remember-me persistence, and account recovery.">
-    <link rel="icon" href="favicon.ico" sizes="any">
+  <title>Sign In | BidVault</title>
+  <meta name="description" content="Sign in to your BidVault collector account.">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
@@ -15,152 +15,71 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/3d-gallery.css">
-  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
-<body data-page="login">
-  <a href="#mainContent" class="skip-link">Skip to main content</a>
-  <header id="siteHeader" class="site-header"></header>
+<body data-page="login" class="auth-page">
+  <main class="auth-main">
+    <div class="auth-card">
+      <a href="index.html" class="auth-brand" aria-label="BidVault Home">
+        <img src="assets/brand/logo-mark.svg" alt="" class="auth-brand-mark" width="44" height="44">
+        <span class="auth-brand-wordmark">
+          <span class="auth-brand-name">Bid<span>Vault</span></span>
+          <span class="auth-brand-sub">Auction &amp; Valuation House</span>
+        </span>
+      </a>
 
-  <main id="mainContent">
-    <!-- SECTION 1 / 06: Luxury Authentication Experience -->
-    <section class="page-hero-editorial" aria-labelledby="loginHeroTitle" data-watermark="Vault">
-      <div class="container">
-        <div class="breadcrumb-line"><a href="index.html">Saleroom</a> / <span>Client Vault Sign In</span></div>
-        <div class="auth-split">
-          <div class="portal-circle-wrap">
-            <div class="portal-circle-frame luxe-card" data-tilt>
-              <img src="assets/images/galleries/gallery_kunsthistorisches.jpg" alt="Gilded fresco grand staircase dome inside Viennese museum gallery">
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;justify-content:center;">
-            <span class="eyebrow">01 · Vault Authentication</span>
-            <h1 id="loginHeroTitle" class="display-hero mt-2">
-              Enter Your <span class="serif-italic">Private</span> Vault
-            </h1>
-            <p class="lead-copy mt-2">
-              Access your active simulated bids, private lot watchlist, appraisal dossiers, or executive auction house controls.
-            </p>
-            <div class="flex-wrap-gap mt-2">
-              <button type="button" id="demoBidderLoginBtn" class="btn btn-primary btn-sm">Instant Demo Collector</button>
-              <button type="button" id="demoAdminLoginBtn" class="btn btn-outline btn-sm">Instant Demo Admin</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Sign in to continue to your account.</p>
 
-    <!-- SECTION 2 / 06: Bidder Login Form -->
-    <section aria-labelledby="loginFormTitle" data-watermark="Credentials">
-      <div class="container-narrow">
-        <div class="section-chapter">
-          <span class="eyebrow">02 · Credential Entry</span>
-          <span class="chapter-index">SECTION 02 / 06</span>
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" class="field-control auth-input" autocomplete="email" placeholder="you@example.com" required>
         </div>
-        <form id="loginForm" class="glass-panel" style="padding:clamp(1.75rem,3vw,2.5rem);display:grid;gap:1.15rem;" novalidate>
-          <h2 id="loginFormTitle" class="display-md">Bidder &amp; <span class="serif-italic">Director</span> Sign In</h2>
-          <div class="field-group">
-            <label class="field-label" for="loginEmail">Registered Email or Executive ID</label>
-            <input id="loginEmail" type="email" class="field-control" placeholder="j.vance@collector-vault.example" required>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="loginPassword">Vault Passphrase</label>
-            <div class="input-with-action">
-              <input id="loginPassword" type="password" class="field-control" placeholder="Minimum 6 characters" required>
-              <button type="button" id="loginPassToggle" class="input-action-btn" aria-label="Show password">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary" data-magnetic>Authenticate into Vault</button>
-        </form>
-      </div>
-    </section>
 
-    <!-- SECTION 3 / 06: Security & Password Visibility Controls -->
-    <section aria-labelledby="loginSecurityTitle" data-watermark="Security">
-      <div class="container-narrow">
-        <div class="section-chapter">
-          <span class="eyebrow">03 · Passphrase Inspection</span>
-          <span class="chapter-index">SECTION 03 / 06</span>
-        </div>
-        <div class="glass-panel grid-2" style="padding:1.75rem;">
-          <div>
-            <h2 id="loginSecurityTitle" class="display-sm">Accessible Visibility &amp; Keychain Hygiene</h2>
-            <p class="muted-copy mt-1">Use the eye toggle on the passphrase input above for keyboard-accessible inspection prior to signing in. Demo credentials remain strictly inside browser storage.</p>
-          </div>
-          <div class="glass-panel" style="padding:1.15rem;">
-            <span class="badge badge-upcoming">Role Routing</span>
-            <p class="muted-copy mt-1">Emails containing <code style="color:var(--gold);">admin</code> or <code style="color:var(--gold);">director</code> open the Executive Admin Console; standard emails enter the Collector Dashboard.</p>
+        <div class="field-group">
+          <label class="field-label" for="loginPassword">Password</label>
+          <div class="input-with-action">
+            <input id="loginPassword" type="password" class="field-control auth-input has-toggle" autocomplete="current-password" placeholder="Enter your password" required>
+            <button type="button" id="loginPassToggle" class="input-action-btn auth-pass-toggle" aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- SECTION 4 / 06: Remember-Me Functionality & Session Preferences -->
-    <section aria-labelledby="loginSessionTitle" data-watermark="Session">
-      <div class="container-narrow">
-        <div class="section-chapter">
-          <span class="eyebrow">04 · Persistent Workstation</span>
-          <span class="chapter-index">SECTION 04 / 06</span>
-        </div>
-        <div class="glass-panel" style="padding:1.75rem;">
-          <h2 id="loginSessionTitle" class="display-sm">Session Persistence &amp; Remember-Me</h2>
-          <label style="display:flex;align-items:center;gap:0.75rem;margin-top:1rem;cursor:pointer;">
-            <input id="loginRemember" form="loginForm" type="checkbox" style="accent-color:var(--gold);">
-            <span>Remember my collector email in LocalStorage on this trusted device.</span>
+        <div class="auth-row">
+          <label class="auth-check" for="loginRemember">
+            <input id="loginRemember" type="checkbox" form="loginForm">
+            <span>Remember me</span>
           </label>
+          <a class="auth-link" href="mailto:concierge@bidvault-vault.example?subject=Password%20recovery">Forgot password?</a>
         </div>
-      </div>
-    </section>
 
-    <!-- SECTION 5 / 06: Validation & Error States Feedback -->
-    <section aria-labelledby="loginStatusTitle" data-watermark="Audit">
-      <div class="container-narrow">
-        <div class="section-chapter">
-          <span class="eyebrow">05 · Authentication Audit</span>
-          <span class="chapter-index">SECTION 05 / 06</span>
-        </div>
-        <h2 id="loginStatusTitle" class="display-sm mb-1">Live Validation &amp; Security Feedback</h2>
-        <div id="loginFeedback" aria-live="polite" class="glass-panel" style="padding:1.35rem;">
-          <span class="muted-copy">Ready for sign-in validation. Try submitting empty fields to inspect inline error reporting, or click an Instant Demo role above.</span>
-        </div>
-      </div>
-    </section>
+        <p id="loginFeedback" class="auth-feedback" aria-live="polite"></p>
 
-    <!-- SECTION 6 / 06: Account Recovery & Registration Navigation -->
-    <section aria-labelledby="loginRecoveryTitle" data-watermark="Recovery">
-      <div class="container-narrow">
-        <div class="section-chapter">
-          <span class="eyebrow">06 · Recovery &amp; Onboarding</span>
-          <span class="chapter-index">SECTION 06 / 06</span>
-        </div>
-        <div class="grid-2">
-          <form id="recoveryForm" class="glass-panel" style="padding:1.65rem;display:grid;gap:0.9rem;">
-            <h2 id="loginRecoveryTitle" class="display-sm">Recover Vault Access</h2>
-            <input id="recoveryEmail" type="email" class="field-control" placeholder="Enter registered collector email">
-            <button type="submit" class="btn btn-outline btn-sm">Send Demo Recovery Dispatch</button>
-          </form>
-          <div class="glass-panel" style="padding:1.65rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
-            <div>
-              <h3 class="display-sm">New to BidVault?</h3>
-              <p class="muted-copy mt-1">Create an account with passphrase strength scoring or apply for a bidding paddle.</p>
-            </div>
-            <div class="flex-wrap-gap">
-              <a href="signup.html" class="btn btn-primary btn-sm">Create Account</a>
-              <a href="registration.html" class="btn btn-outline btn-sm">Paddle Application</a>
-            </div>
-          </div>
-        </div>
+        <button type="submit" class="btn btn-primary auth-submit">Sign In</button>
+      </form>
+
+      <div class="auth-divider"><span>or continue with</span></div>
+
+      <div class="auth-social">
+        <button type="button" class="auth-social-btn" data-auth-social="Google" aria-label="Continue with Google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0012 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 010-4.2V7.06H2.18a11 11 0 000 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.97 10.97 0 0012 1 11 11 0 002.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
+          <span>Google</span>
+        </button>
+        <button type="button" class="auth-social-btn" data-auth-social="Facebook" aria-label="Continue with Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <span>Facebook</span>
+        </button>
       </div>
-    </section>
+
+      <p class="auth-redirect">Don't have an account? <a href="signup.html" class="auth-link">Sign Up</a></p>
+    </div>
   </main>
 
-  <footer id="siteFooter" class="site-footer"></footer>
   <script src="js/data.js"></script>
   <script src="js/state.js"></script>
   <script src="js/core.js"></script>
-  <script src="js/3d-stage.js"></script>
   <script src="js/pages.js"></script>
 </body>
 </html>

@@ -716,7 +716,16 @@
   /* ------------------------------------------------------------------------
      LOGIN PAGE
      ------------------------------------------------------------------------ */
+  function initAuthSocialButtons() {
+    document.querySelectorAll("[data-auth-social]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        UI().showToast(`${btn.dataset.authSocial} sign-in is not available in this demo.`, "info");
+      });
+    });
+  }
+
   function initLogin() {
+    initAuthSocialButtons();
     const emailInput = document.getElementById("loginEmail");
     const passInput = document.getElementById("loginPassword");
     const toggleBtn = document.getElementById("loginPassToggle");
@@ -748,41 +757,22 @@
       }, 550);
     };
 
-    document.getElementById("demoBidderLoginBtn")?.addEventListener("click", () => {
-      signInAndRedirect({
-        id: "USR-BI-01",
-        name: "Julian Vance",
-        email: "j.vance@collector-vault.example",
-        role: "bidder",
-        paddleId: "BV-409",
-        tier: "Private Patron",
-        kycStatus: "Verified",
-      });
-    });
-
-    document.getElementById("demoAdminLoginBtn")?.addEventListener("click", () => {
-      signInAndRedirect({
-        id: "USR-AD-01",
-        name: "Eleanor Sterling",
-        email: "director@bidvault-vault.example",
-        role: "admin",
-        paddleId: "HOUSE-DIR",
-        tier: "Executive Director",
-        kycStatus: "Verified",
-      });
-    });
-
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
       const email = emailInput?.value.trim() || "";
       const pass = passInput?.value || "";
+      if (feedback) feedback.textContent = "";
       if (!email.includes("@") || pass.length < 6) {
         if (feedback) {
-          feedback.innerHTML = `<div class="glass-panel" style="padding:1rem;border-color:var(--status-danger);color:var(--status-danger);">Authentication failed: provide a valid collector email and password (minimum 6 characters).</div>`;
+          feedback.textContent = "Enter a valid email address and a password of at least 6 characters.";
         }
+        emailInput?.classList.toggle("is-invalid", !email.includes("@"));
+        passInput?.classList.toggle("is-invalid", pass.length < 6);
         UI().showToast("Invalid credentials format.", "error");
         return;
       }
+      emailInput?.classList.remove("is-invalid");
+      passInput?.classList.remove("is-invalid");
 
       const isAdmin = email.toLowerCase().includes("admin") || email.toLowerCase().includes("director");
       signInAndRedirect({
@@ -796,39 +786,33 @@
       });
     });
 
-    document.getElementById("recoveryForm")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const recEmail = document.getElementById("recoveryEmail")?.value.trim();
-      if (!recEmail || !recEmail.includes("@")) {
-        UI().showToast("Enter a valid registered email.", "error");
-        return;
-      }
-      UI().showToast(`Demo recovery dispatch prepared for ${recEmail}.`, "success");
-    });
   }
 
   /* ------------------------------------------------------------------------
      SIGNUP PAGE
      ------------------------------------------------------------------------ */
   function initSignup() {
+    initAuthSocialButtons();
     const passInput = document.getElementById("signupPassword");
     const confirmInput = document.getElementById("signupConfirm");
     const toggleBtn = document.getElementById("signupPassToggle");
+    const confirmToggleBtn = document.getElementById("signupConfirmToggle");
     const meterFill = document.getElementById("passwordMeterFill");
     const strengthLabel = document.getElementById("passwordStrengthLabel");
-    const sendCodeBtn = document.getElementById("signupSendCodeBtn");
-    const codeInput = document.getElementById("signupVerifyCode");
     const form = document.getElementById("signupForm");
-    const resultCard = document.getElementById("signupResultCard");
+    const feedback = document.getElementById("signupFeedback");
 
-    let generatedCode = "842910";
-
-    toggleBtn?.addEventListener("click", () => {
-      if (!passInput) return;
-      const hidden = passInput.type === "password";
-      passInput.type = hidden ? "text" : "password";
-      toggleBtn.innerHTML = hidden ? UI().ICONS.eyeOff : UI().ICONS.eye;
-    });
+    const bindVisibilityToggle = (btn, input, label) => {
+      btn?.addEventListener("click", () => {
+        if (!input) return;
+        const hidden = input.type === "password";
+        input.type = hidden ? "text" : "password";
+        btn.innerHTML = hidden ? UI().ICONS.eyeOff : UI().ICONS.eye;
+        btn.setAttribute("aria-label", `${hidden ? "Hide" : "Show"} ${label}`);
+      });
+    };
+    bindVisibilityToggle(toggleBtn, passInput, "password");
+    bindVisibilityToggle(confirmToggleBtn, confirmInput, "confirm password");
 
     const updateStrength = () => {
       const val = passInput?.value || "";
@@ -858,34 +842,41 @@
 
     passInput?.addEventListener("input", updateStrength);
 
-    sendCodeBtn?.addEventListener("click", () => {
-      generatedCode = String(Math.floor(100000 + Math.random() * 899999));
-      if (codeInput) codeInput.value = generatedCode;
-      UI().showToast(`Demo verification code generated: ${generatedCode}`, "success");
-    });
-
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("signupFullName")?.value.trim();
-      const email = document.getElementById("signupEmail")?.value.trim();
+      const nameInput = document.getElementById("signupFullName");
+      const emailInput = document.getElementById("signupEmail");
+      const termsInput = document.getElementById("signupTerms");
+      const name = nameInput?.value.trim();
+      const email = emailInput?.value.trim();
       const pass = passInput?.value || "";
       const conf = confirmInput?.value || "";
-      const terms = document.getElementById("signupTerms")?.checked;
+      const terms = termsInput?.checked;
+
+      if (feedback) feedback.textContent = "";
+      nameInput?.classList.toggle("is-invalid", !name);
+      emailInput?.classList.toggle("is-invalid", !email || !email.includes("@"));
+      passInput?.classList.toggle("is-invalid", updateStrength() < 75);
+      confirmInput?.classList.toggle("is-invalid", pass !== conf);
 
       if (!name || !email || !email.includes("@")) {
+        if (feedback) feedback.textContent = "Enter your full name and a valid email address.";
         UI().showToast("Complete your name and email address.", "error");
         return;
       }
       if (updateStrength() < 75) {
+        if (feedback) feedback.textContent = "Use at least 8 characters with three of: uppercase, number, symbol.";
         UI().showToast("Strengthen password to meet at least 3 security rules.", "error");
         return;
       }
       if (pass !== conf) {
+        if (feedback) feedback.textContent = "Passwords do not match.";
         UI().showToast("Passwords do not match.", "error");
         return;
       }
       if (!terms) {
-        UI().showToast("Accept the Collector Terms & Simulation Disclosure.", "error");
+        if (feedback) feedback.textContent = "Accept the Terms & Conditions and Privacy Policy.";
+        UI().showToast("Accept the Terms & Conditions and Privacy Policy.", "error");
         return;
       }
 
@@ -900,20 +891,10 @@
         kycStatus: "Email Verified (Demo)",
       };
       S().setSession(user);
-
-      if (resultCard) {
-        resultCard.innerHTML = `
-          <div class="paddle-card-3d">
-            <span class="badge badge-completed">Account Activated (Demo)</span>
-            <h3 class="display-md mt-2">${escapeHtml(name)}</h3>
-            <p class="muted-copy" style="color:#d6cbb8;">${escapeHtml(email)} · Paddle ${escapeHtml(paddleId)}</p>
-            <div class="mt-2">
-              <a href="user-dashboard.html" class="btn btn-primary">Enter Collector Dashboard</a>
-            </div>
-          </div>
-        `;
-      }
       UI().showToast("Collector membership activated!", "success");
+      setTimeout(() => {
+        window.location.href = "user-dashboard.html";
+      }, 550);
     });
   }
 
