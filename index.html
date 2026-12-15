@@ -24,7 +24,7 @@
 
   <main id="mainContent">
     <!-- SECTION 1 / 06: Cinematic 3D Luxury Auction Hero -->
-    <section class="hero-3d-section" aria-label="3D Luxury Auction Gallery" data-watermark="BidVault">
+    <section class="hero-3d-section hero-3d-section--home" aria-label="3D Luxury Auction Gallery" data-watermark="BidVault">
       <canvas id="heroParticles" class="gold-particles-canvas" aria-hidden="true"></canvas>
       <svg class="hero-constellation-svg" viewBox="0 0 1440 820" fill="none" aria-hidden="true">
         <g stroke="rgba(222,193,142,0.22)" stroke-width="1">
@@ -43,7 +43,7 @@
         </g>
       </svg>
       <div class="container">
-        <div class="hero-layout">
+        <div class="hero-layout hero-layout--home">
           <div class="hero-copy">
             <span class="eyebrow">01 · Private Saleroom · Geneva &amp; London</span>
             <h1 class="display-hero hero-title">
@@ -51,77 +51,87 @@
               Provenance Meets<br>
               <span class="text-gold-gradient">Living Valuation</span>
             </h1>
-            <p class="lead-copy">
+            <p class="lead-copy hero-lead">
               Step inside an international private auction gallery engineered for architectural estates, Old Masters, imperial antiques, and bespoke horology—curated with museum-grade forensic authentication.
             </p>
             <div class="hero-actions">
               <a href="auctions.html" class="btn btn-primary" data-magnetic>Enter Live Saleroom</a>
               <a href="valuation.html" class="btn btn-outline" data-magnetic>Request Appraisal</a>
             </div>
-            <div class="hero-quick-circles" aria-label="Quick Vault Links">
-              <a href="user-dashboard.html" class="quick-circle-btn" title="Private Watchlist &amp; Vault" aria-label="Open Private Watchlist">♥</a>
-              <a href="categories.html" class="quick-circle-btn" title="Explore 6 Asset Disciplines" aria-label="Explore Asset Categories">◈</a>
-              <a href="contact.html" class="quick-circle-btn" title="Speak with a Specialist" aria-label="Contact Specialist Concierge">✦</a>
-              <span class="muted-copy" style="font-size:0.74rem;letter-spacing:0.08em;">Private Client Shortcuts</span>
-            </div>
             <div class="hero-telemetry">
-              <div>
+              <div class="telemetry-item">
                 <div class="telemetry-value" data-counter="4.8" data-prefix="$" data-suffix="B" data-decimals="1">$4.8B</div>
                 <div class="telemetry-label">Hammer Heritage</div>
               </div>
-              <div>
+              <div class="telemetry-item">
                 <div class="telemetry-value" data-counter="94" data-suffix="%">94%</div>
                 <div class="telemetry-label">Lot Sell-Through</div>
               </div>
-              <div>
+              <div class="telemetry-item">
                 <div class="telemetry-value" data-counter="62">62</div>
                 <div class="telemetry-label">Global Collector Vaults</div>
               </div>
             </div>
           </div>
 
-          <!-- Interactive 3D Circular Gallery Portal Stage (Clean Reference Composition) -->
-          <div>
-            <div class="gallery-3d-viewport" id="heroGalleryViewport">
-              <div class="gallery-3d-stage" id="heroGalleryStage">
-                <div class="vault-arch-outer" aria-hidden="true"></div>
-                <div class="vault-arch-inner" aria-hidden="true"></div>
-                <div class="vault-marble-floor" aria-hidden="true"></div>
+          <!-- Interactive 3D Rotating Cylindrical Pedestal & Hovering Collectibles Slider -->
+          <div class="hero-pedestal-col">
+            <div class="pedestal-3d-viewport" id="heroGalleryViewport">
+              <div class="pedestal-3d-stage" id="heroGalleryStage">
+                <div class="pedestal-ambient-halo" aria-hidden="true"></div>
+                <div class="pedestal-beam-glow" aria-hidden="true"></div>
 
-                <div class="vault-pedestal-wrap">
-                  <div class="vault-showcase-card">
-                    <div class="vault-showcase-media">
-                      <img id="heroStageImg" src="assets/images/jewellery/jewel_star_india.jpg" alt="423ct Ceylon Sapphire Brooch">
+                <!-- Hovering & Rotating Collectible Slider -->
+                <div class="artifact-levitation-wrap">
+                  <div class="artifact-flipper" id="heroArtifactFlipper">
+                    <div class="artifact-face artifact-face--front">
+                      <img id="heroArtifactFrontImg" src="assets/images/new/music.png" alt="1908 Imperial Brass-Horn Gramophone">
+                    </div>
+                    <div class="artifact-face artifact-face--back" aria-hidden="true">
+                      <img id="heroArtifactBackImg" src="assets/images/new/music.png" alt="">
                     </div>
                   </div>
                 </div>
 
-                <div class="floating-token floating-token--coin" aria-hidden="true">
-                  <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
-                    <polygon points="27,12 37,12 41,17 32,25 23,17" fill="#171512"/>
-                    <g transform="translate(29.5, 35) rotate(-38)">
-                      <rect x="-8.5" y="-4.2" width="17" height="8.4" rx="1.8" fill="#171512"/>
-                      <rect x="-11" y="-5.2" width="3" height="10.4" rx="1.2" fill="#171512"/>
-                      <rect x="8" y="-5.2" width="3" height="10.4" rx="1.2" fill="#171512"/>
-                      <rect x="-1.8" y="4.2" width="3.6" height="14.5" rx="1.8" fill="#171512"/>
-                    </g>
-                    <rect x="16" y="46.5" width="18" height="3.2" rx="1.6" fill="#171512"/>
-                  </svg>
-                </div>
-
-                <a href="auction-detail.html" id="heroStageLink" class="floating-token floating-token--plaque">
-                  <div>
-                    <span class="muted-copy num-mono" id="heroStageCode" style="font-size:0.68rem;display:block;">LOT-101 · Geneva</span>
-                    <div class="vault-lot-name" id="heroStageTitle">The Midnight Sovereign Sapphire</div>
+                <!-- Small Rotating 3D Cylindrical Base -->
+                <div class="cylinder-camera-rig" aria-hidden="true">
+                  <div class="cylinder-tilt-plane">
+                    <div class="cylinder-floor-shadow"></div>
+                    <div class="cylinder-hover-shadow" id="heroHoverShadow"></div>
+                    <div class="cylinder-rotor" id="heroPedestalRotor">
+                      <div class="cylinder-top-disc">
+                        <div class="cylinder-top-dial"></div>
+                      </div>
+                      <div class="cylinder-wall" id="heroCylinderWall"></div>
+                      <div class="cylinder-bottom-rim"></div>
+                    </div>
                   </div>
-                  <div class="vault-lot-bid num-mono" id="heroStageBid">$3,450,000</div>
-                </a>
+                  <div class="cylinder-lighting-veil"></div>
+                </div>
               </div>
             </div>
 
-            <div class="stage-dock" aria-label="Switch 3D Showcase Lot">
-              <span class="muted-copy" style="font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;">Pedestal Showcase</span>
-              <div class="stage-dots" id="heroStageDock"></div>
+            <div class="showcase-info-card" id="heroShowcaseCard" aria-live="polite">
+              <div class="showcase-card-top">
+                <span class="showcase-lot-tag" id="heroStageCode">LOT-01 · Acoustic Heritage</span>
+                <span class="showcase-price num-mono" id="heroStageBid">$48,500</span>
+              </div>
+              <h2 class="showcase-title" id="heroStageTitle">1908 Imperial Brass-Horn Gramophone</h2>
+              <p class="showcase-desc" id="heroStageDesc">Hand-embossed floral brass morning-glory horn paired with a quarter-sawn mahogany case and original spring-driven governor.</p>
+
+              <div class="showcase-slider-bar">
+                <div class="showcase-nav-group">
+                  <button type="button" class="showcase-nav-btn" id="heroSlidePrev" aria-label="Previous showcase item">←</button>
+                  <div class="showcase-dots" id="heroStageDock" role="tablist" aria-label="Showcase items"></div>
+                  <button type="button" class="showcase-nav-btn" id="heroSlideNext" aria-label="Next showcase item">→</button>
+                </div>
+                <div class="showcase-progress-meta">
+                  <span class="num-mono showcase-counter" id="heroSlideCounter">01 / 04</span>
+                  <div class="showcase-progress-track" aria-hidden="true">
+                    <div class="showcase-progress-fill" id="heroSlideProgress"></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

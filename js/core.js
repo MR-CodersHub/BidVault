@@ -505,7 +505,7 @@
       const duration = 1250;
       const start = performance.now();
       const tick = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
+        const progress = Math.min(Math.max((now - start) / duration, 0), 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const val = target * eased;
         el.textContent = prefix + (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString("en-US")) + suffix;

@@ -62,82 +62,290 @@
     };
   }
 
+  const HERO_PEDESTAL_ITEMS = [
+    {
+      code: "LOT-01 · Acoustic Heritage",
+      title: "1908 Imperial Brass-Horn Gramophone",
+      description:
+        "Hand-embossed floral brass morning-glory horn paired with a quarter-sawn mahogany case and original spring-driven governor.",
+      price: "$48,500",
+      image: "assets/images/new/music.png",
+      alt: "Vintage brass-horn gramophone on mahogany cabinet",
+      scale: 1,
+      offsetY: "0px",
+    },
+    {
+      code: "LOT-02 · Haute Horlogerie",
+      title: "1894 Savoy Engraved Hunter Pocket Watch",
+      description:
+        "Deeply chased bronze-gilt hunter case opening to an ivory Roman numeral dial, scrollwork center, and original fob chain.",
+      price: "$125,000",
+      image: "assets/images/new/pocket_watch.png",
+      alt: "Antique engraved bronze hunter-case pocket watch with chain",
+      scale: 0.96,
+      offsetY: "0px",
+    },
+    {
+      code: "LOT-03 · High Jewellery",
+      title: "14ct Colombian Emerald Filigree Ring",
+      description:
+        "Octagonal step-cut Muzo emerald haloed by brilliant-cut diamonds atop an 18k yellow gold botanical openwork gallery.",
+      price: "$680,000",
+      image: "assets/images/new/ring.png",
+      alt: "18k yellow gold filigree ring set with emerald-cut green emerald and diamonds",
+      scale: 1.38,
+      offsetY: "2px",
+    },
+    {
+      code: "LOT-04 · Concours Motorcars",
+      title: "1911 Edwardian Brass-Era Tourer",
+      description:
+        "Coachbuilt mahogany and brass-radiator open Phaeton featuring hickory artillery wheels, folding canvas hood, and period headlamps.",
+      price: "$340,000",
+      image: "assets/images/new/vehicle.png",
+      alt: "Early 1910s mahogany and brass-radiator open tourer motorcar",
+      scale: 1.05,
+      offsetY: "4px",
+    },
+  ];
+
+  function buildCylinderWall(wallEl) {
+    if (!wallEl) return;
+    const facets = 28;
+    const radius = 102;
+    const step = 360 / facets;
+    wallEl.innerHTML = Array.from({ length: facets }, (_, i) => {
+      const fluteClass = i % 2 === 1 ? " is-flute" : "";
+      return `<span class="cylinder-facet${fluteClass}" style="transform: rotateY(${(i * step).toFixed(3)}deg) translateZ(${radius}px);"></span>`;
+    }).join("");
+  }
+
+  function applyFaceItem(imgEl, item, isBack) {
+    if (!imgEl || !item) return;
+    imgEl.src = item.image;
+    imgEl.alt = isBack ? "" : item.alt;
+    imgEl.style.setProperty("--item-scale", String(item.scale || 1));
+    imgEl.style.setProperty("--item-offset-y", item.offsetY || "0px");
+  }
+
   function initHero3DGallery() {
     const viewport = document.getElementById("heroGalleryViewport");
     const stage = document.getElementById("heroGalleryStage");
-    if (!viewport || !stage) return;
+    const rotor = document.getElementById("heroPedestalRotor");
+    const wallEl = document.getElementById("heroCylinderWall");
+    const flipper = document.getElementById("heroArtifactFlipper");
+    const frontImg = document.getElementById("heroArtifactFrontImg");
+    const backImg = document.getElementById("heroArtifactBackImg");
+    if (!viewport || !stage || !rotor || !flipper || !frontImg || !backImg) return;
 
-    const lots = (global.BidVaultState?.getLots() || []).slice(0, 4);
-    if (!lots.length) return;
+    const items = HERO_PEDESTAL_ITEMS;
+    items.forEach((item) => {
+      const pre = new Image();
+      pre.src = item.image;
+    });
 
-    const imgEl = document.getElementById("heroStageImg");
-    const titleEl = document.getElementById("heroStageTitle");
-    const bidEl = document.getElementById("heroStageBid");
+    buildCylinderWall(wallEl);
+
+    const cardEl = document.getElementById("heroShowcaseCard");
     const codeEl = document.getElementById("heroStageCode");
-    const linkEl = document.getElementById("heroStageLink");
+    const priceEl = document.getElementById("heroStageBid");
+    const titleEl = document.getElementById("heroStageTitle");
+    const descEl = document.getElementById("heroStageDesc");
     const dockEl = document.getElementById("heroStageDock");
+    const prevBtn = document.getElementById("heroSlidePrev");
+    const nextBtn = document.getElementById("heroSlideNext");
+    const counterEl = document.getElementById("heroSlideCounter");
+    const progressEl = document.getElementById("heroSlideProgress");
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(pointer: fine)").matches;
 
     let activeIdx = 0;
+    let spinAngle = 14;
+    let flipOffset = 0;
+    let flipAnim = null;
+    let autoElapsed = 0;
+    const AUTO_INTERVAL = 5200;
+    const SPIN_DEG_PER_SEC = 24;
 
-    const setStageLot = (idx) => {
-      activeIdx = idx % lots.length;
-      const lot = lots[activeIdx];
-      if (!lot) return;
-      if (imgEl) {
-        imgEl.style.opacity = "0.2";
+    const isFrontFacing = (angleDeg) => {
+      const norm = ((angleDeg % 360) + 360) % 360;
+      return norm <= 90 || norm >= 270;
+    };
+
+    const syncMetadata = (idx, animateText) => {
+      const item = items[idx];
+      if (!item) return;
+
+      const writeCopy = () => {
+        if (codeEl) codeEl.textContent = item.code;
+        if (priceEl) priceEl.textContent = item.price;
+        if (titleEl) titleEl.textContent = item.title;
+        if (descEl) descEl.textContent = item.description;
+        if (counterEl) {
+          counterEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+        }
+      };
+
+      if (animateText && cardEl && !reduced) {
+        cardEl.classList.add("is-updating");
         setTimeout(() => {
-          imgEl.src = lot.image;
-          imgEl.alt = lot.title;
-          imgEl.style.opacity = "1";
-        }, 160);
+          writeCopy();
+          cardEl.classList.remove("is-updating");
+        }, 140);
+      } else {
+        writeCopy();
       }
-      if (titleEl) titleEl.textContent = lot.title;
-      if (bidEl) bidEl.textContent = global.BidVaultState.formatCurrency(lot.currentBid);
-      if (codeEl) codeEl.textContent = `${lot.lotCode} · ${lot.saleroom}`;
-      if (linkEl) linkEl.href = `auction-detail.html?lot=${encodeURIComponent(lot.id)}`;
 
-      dockEl?.querySelectorAll(".stage-dot-btn").forEach((b, i) => {
-        b.classList.toggle("is-active", i === activeIdx);
+      dockEl?.querySelectorAll(".showcase-dot-btn").forEach((btn, i) => {
+        const active = i === idx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
       });
     };
 
     if (dockEl) {
-      dockEl.innerHTML = lots
+      dockEl.innerHTML = items
         .map(
-          (lot, i) =>
-            `<button type="button" class="stage-dot-btn ${i === 0 ? "is-active" : ""}" data-stage-idx="${i}">${lot.lotCode}</button>`
+          (item, i) =>
+            `<button type="button" class="showcase-dot-btn ${i === 0 ? "is-active" : ""}" role="tab" aria-selected="${i === 0}" aria-label="Show ${item.title}" data-stage-idx="${i}"></button>`
         )
         .join("");
 
       dockEl.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-stage-idx]");
         if (!btn) return;
-        setStageLot(Number(btn.dataset.stageIdx));
+        const targetIdx = Number(btn.dataset.stageIdx);
+        if (targetIdx === activeIdx) return;
+        const dir = targetIdx > activeIdx ? 1 : -1;
+        goToSlide(targetIdx, dir);
       });
     }
 
-    setStageLot(0);
+    const goToSlide = (nextIdx, dir = 1) => {
+      const targetIdx = ((nextIdx % items.length) + items.length) % items.length;
+      if (targetIdx === activeIdx && !flipAnim) return;
 
-    // Subtle Pointer 3D Camera Gimbal
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Finalize any in-flight flip cleanly before starting the next flip
+      if (flipAnim) {
+        flipOffset = flipAnim.endOffset % 360;
+        applyFaceItem(frontImg, items[activeIdx], false);
+        applyFaceItem(backImg, items[activeIdx], true);
+        flipAnim = null;
+      }
+
+      const nextItem = items[targetIdx];
+      const currentTotal = spinAngle + flipOffset;
+      const startFront = isFrontFacing(currentTotal);
+
+      if (reduced) {
+        activeIdx = targetIdx;
+        applyFaceItem(frontImg, nextItem, false);
+        applyFaceItem(backImg, nextItem, true);
+        syncMetadata(activeIdx, false);
+        autoElapsed = 0;
+        return;
+      }
+
+      // Load the incoming item on the face currently facing away from the viewer
+      if (startFront) {
+        applyFaceItem(backImg, nextItem, true);
+      } else {
+        applyFaceItem(frontImg, nextItem, false);
+      }
+
+      activeIdx = targetIdx;
+      autoElapsed = 0;
+      if (progressEl) progressEl.style.transform = "scaleX(0)";
+      syncMetadata(activeIdx, true);
+
+      flipAnim = {
+        startTime: performance.now(),
+        duration: 700,
+        startOffset: flipOffset,
+        endOffset: flipOffset + dir * 360,
+        startFront,
+        syncedHiddenFace: false,
+        item: nextItem,
+      };
+    };
+
+    prevBtn?.addEventListener("click", () => goToSlide(activeIdx - 1, -1));
+    nextBtn?.addEventListener("click", () => goToSlide(activeIdx + 1, 1));
+
+    // Initial state
+    applyFaceItem(frontImg, items[0], false);
+    applyFaceItem(backImg, items[0], true);
+    syncMetadata(0, false);
+    rotor.style.transform = `rotateY(${spinAngle}deg)`;
+    flipper.style.transform = `rotateY(${reduced ? 0 : spinAngle}deg)`;
+
+    // Subtle pointer-tracked 3D camera gimbal
     if (fine && !reduced) {
       viewport.addEventListener("mousemove", (e) => {
         const r = viewport.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        stage.style.transform = `rotateY(${nx * 14}deg) rotateX(${ny * -10}deg)`;
+        stage.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(ny * -6).toFixed(2)}deg)`;
       });
       viewport.addEventListener("mouseleave", () => {
         stage.style.transform = "rotateY(0deg) rotateX(0deg)";
       });
     }
 
-    // Gentle auto-cycle every 6.5s unless reduced motion
     if (!reduced) {
-      setInterval(() => {
-        if (!document.hidden) setStageLot((activeIdx + 1) % lots.length);
-      }, 6500);
+      let lastTime = performance.now();
+      const frame = (now) => {
+        const dt = Math.min(now - lastTime, 100);
+        lastTime = now;
+
+        if (!document.hidden) {
+          spinAngle = (spinAngle + (SPIN_DEG_PER_SEC * dt) / 1000) % 360;
+
+          let hopY = 0;
+          let hopScale = 1;
+
+          if (flipAnim) {
+            const p = Math.min(Math.max((now - flipAnim.startTime) / flipAnim.duration, 0), 1);
+            const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+            flipOffset = flipAnim.startOffset + (flipAnim.endOffset - flipAnim.startOffset) * eased;
+            hopY = -16 * Math.sin(Math.PI * p);
+            hopScale = 1 + 0.08 * Math.sin(Math.PI * p);
+
+            // Once rotated past edge-on, sync the outgoing face too so old image never peeks back
+            const nowFront = isFrontFacing(spinAngle + flipOffset);
+            if (!flipAnim.syncedHiddenFace && nowFront !== flipAnim.startFront) {
+              if (flipAnim.startFront) {
+                applyFaceItem(frontImg, flipAnim.item, false);
+              } else {
+                applyFaceItem(backImg, flipAnim.item, true);
+              }
+              flipAnim.syncedHiddenFace = true;
+            }
+
+            if (p >= 1) {
+              flipOffset = ((flipAnim.endOffset % 360) + 360) % 360;
+              applyFaceItem(frontImg, flipAnim.item, false);
+              applyFaceItem(backImg, flipAnim.item, true);
+              flipAnim = null;
+            }
+          } else {
+            autoElapsed += dt;
+            if (progressEl) {
+              progressEl.style.transform = `scaleX(${Math.min(autoElapsed / AUTO_INTERVAL, 1).toFixed(4)})`;
+            }
+            if (autoElapsed >= AUTO_INTERVAL) {
+              goToSlide(activeIdx + 1, 1);
+            }
+          }
+
+          rotor.style.transform = `rotateY(${spinAngle.toFixed(2)}deg)`;
+          flipper.style.transform = `translateY(${hopY.toFixed(2)}px) scale(${hopScale.toFixed(4)}) rotateY(${(spinAngle + flipOffset).toFixed(2)}deg)`;
+        }
+
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
     }
   }
 
